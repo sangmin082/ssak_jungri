@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 감자칩 봉지 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M54 46 L202 46 Q190 136 202 226 L54 226 Q66 136 54 46 Z" fill="#ff8f8f"/>
+  <path d="M172 50 L198 50 Q186 136 198 222 L160 222 Q186 150 172 50 Z" fill="#ea7171"/>
+  <rect x="68" y="64" width="9" height="56" rx="4.5" fill="#fff" opacity=".75"/>
+  <path d="M54 46 L202 46 Q190 136 202 226 L54 226 Q66 136 54 46 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="138" r="50" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <path d="M164 104 A50 50 0 0 1 128 188 Q174 166 164 104 Z" fill="#f0b94a"/>
+  <path d="M96 128 Q100 104 126 104 Q142 108 138 124 Q148 140 130 150 Q106 158 98 144 Q92 138 96 128 Z" fill="#fff1a8" stroke="#4a3426" stroke-width="5"/>
+  <path d="M124 150 Q132 134 152 138 Q166 146 158 162 Q148 176 132 170 Q120 164 124 150 Z" fill="#fff1a8" stroke="#4a3426" stroke-width="5"/>
+  <g fill="#f0b94a"><circle cx="112" cy="124" r="3"/><circle cx="124" cy="138" r="3"/><circle cx="144" cy="154" r="3"/><circle cx="138" cy="164" r="2.5"/></g>
+  <rect x="46" y="26" width="164" height="26" rx="6" fill="#ffd36e" stroke="#4a3426" stroke-width="7"/>
+  <path d="M62 32 L62 46 M80 32 L80 46 M98 32 L98 46 M116 32 L116 46 M134 32 L134 46 M152 32 L152 46 M170 32 L170 46 M188 32 L188 46" stroke="#e0a940" stroke-width="5"/>
+  <rect x="46" y="214" width="164" height="24" rx="6" fill="#ffd36e" stroke="#4a3426" stroke-width="7"/>
+  <path d="M62 220 L62 232 M80 220 L80 232 M98 220 L98 232 M116 220 L116 232 M134 220 L134 232 M152 220 L152 232 M170 220 L170 232 M188 220 L188 232" stroke="#e0a940" stroke-width="5"/>
+  <path d="M178 76 L182 86 L192 90 L182 94 L178 104 L174 94 L164 90 L174 86 Z" fill="#fff4dc"/>
+  </g>
+</svg>

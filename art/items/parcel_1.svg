@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 택배 상자 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="translate(5 0)">
+  <path d="M30 108 L76 80 L218 80 L172 108 Z" fill="#f2c690"/>
+  <path d="M172 108 L218 80 L218 210 L172 238 Z" fill="#d09660"/>
+  <rect x="30" y="108" width="142" height="130" fill="#e8b27a"/>
+  <path d="M150 112 L168 112 L168 234 L120 234 Q156 200 150 112 Z" fill="#d9a066"/>
+  <path d="M40 96 L70 78" stroke="#fff" stroke-width="7" opacity=".7"/>
+  <path d="M38 120 L38 150" stroke="#fff" stroke-width="7" opacity=".55"/>
+  <path d="M30 108 L76 80 L218 80 L172 108 Z M172 108 L218 80 L218 210 L172 238 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="30" y="108" width="142" height="130" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M47 99 L189 99 L202 91 L60 91 Z" fill="#fbe6c0" stroke="#4a3426" stroke-width="4"/>
+  <path d="M90 108 L112 108 L158 80 L136 80 Z" fill="#fbe6c0" stroke="#4a3426" stroke-width="4"/>
+  <path d="M90 108 L112 108 L112 150 L106 145 L101 152 L96 145 L90 150 Z" fill="#fbe6c0" stroke="#4a3426" stroke-width="4"/>
+  <path d="M189 99 L202 91 L202 132 L189 140 Z" fill="#f0d3a2" stroke="#4a3426" stroke-width="4"/>
+  <rect x="40" y="166" width="70" height="56" rx="6" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+  <path d="M50 178 L82 178 M50 190 L98 190" stroke="#c7b7a6" stroke-width="5"/>
+  <path d="M52 202 L52 214 M58 202 L58 214 M66 202 L66 214 M71 202 L71 214 M78 202 L78 214 M86 202 L86 214 M91 202 L91 214 M98 202 L98 214" stroke="#4a3426" stroke-width="3" stroke-linecap="butt"/>
+  <path d="M142 212 C120 199 122 181 133 182 Q139 182 142 190 Q145 182 151 182 C162 181 164 199 142 212 Z" fill="#ff8fb0" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="134" cy="190" r="3" fill="#fff" opacity=".85"/>
+  </g>
+</svg>

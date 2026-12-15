@@ -208,14 +208,8 @@ def window(v):
                     b += flower(gx, gy, 5, "#ffffff", "#f7a8b8", stroke=False)
     # 밸런스(위 덮개)
     top = y0 - 30
-    sc = ''
     n = 8
     wv = (x1 - x0 + 100) / n
-    for i in range(n):
-        sx = x0 - 50 + i * wv
-        sc += f' Q{sx+wv/2:.1f} {top+92} {sx+wv:.1f} {top+68}'
-    b += f'<path d="M{x0-50} {top} L{x1+50} {top} L{x1+50} {top+68} L{x0-50} {top+68}" fill="none"/>'
-    b += f'<path d="M{x0-50} {top} L{x1+50} {top} L{x1+50} {top+68}{"".join([])} L{x1+50} {top+68} Z" fill="none"/>'
     val = f'M{x0-50} {top} L{x1+50} {top} L{x1+50} {top+68}'
     for i in range(n - 1, -1, -1):
         sx = x0 - 50 + i * wv
@@ -478,42 +472,42 @@ def shelf(v):
 def lamp(v):
     x = 500
     if v == 0:  # 엉킨 전선 + 맨 전구
-        b = f'<path d="M{x} 0 L{x} 420 Q{x-30} 450 {x} 470 Q{x+30} 490 {x} 510 L{x} 600" fill="none" stroke="#5e584e" stroke-width="5"/>'
-        b += f'<rect x="{x-12}" y="598" width="24" height="26" rx="4" fill="#8a8070" {S(4)}/>'
-        b += f'<path d="M{x-22} 640 Q{x-22} 622 {x} 622 Q{x+22} 622 {x+22} 640 Q{x+22} 660 {x+8} 672 L{x-8} 672 Q{x-22} 660 {x-22} 640 Z" fill="#e8e0cf" {S(4)}/>'
-        b += f'<rect x="{x-8}" y="672" width="16" height="10" rx="3" fill="#8a8070" {S(3)}/>'
+        b = f'<path d="M{x} 0 L{x} 560 Q{x-30} 590 {x} 610 Q{x+30} 630 {x} 650 L{x} 740" fill="none" stroke="#5e584e" stroke-width="5"/>'
+        b += f'<rect x="{x-12}" y="738" width="24" height="26" rx="4" fill="#8a8070" {S(4)}/>'
+        b += f'<path d="M{x-22} 780 Q{x-22} 762 {x} 762 Q{x+22} 762 {x+22} 780 Q{x+22} 800 {x+8} 812 L{x-8} 812 Q{x-22} 800 {x-22} 780 Z" fill="#e8e0cf" {S(4)}/>'
+        b += f'<rect x="{x-8}" y="812" width="16" height="10" rx="3" fill="#8a8070" {S(3)}/>'
         b += f'<path d="M{x-40} 20 l12 30 m-6 -15 l14 -6" stroke="#9e927b" stroke-width="2" fill="none"/>'
         return b
-    b = f'<line x1="{x}" y1="0" x2="{x}" y2="600" {S(9)}/><line x1="{x}" y1="0" x2="{x}" y2="600" stroke="{["", "#c98f5a", "#fffaf0", "#7cc490"][v]}" stroke-width="3"/>'
-    b += f'<ellipse cx="{x}" cy="720" rx="150" ry="40" fill="#fff3a8" opacity=".3"/>'
+    b = f'<line x1="{x}" y1="0" x2="{x}" y2="740" {S(9)}/><line x1="{x}" y1="0" x2="{x}" y2="740" stroke="{["", "#c98f5a", "#fffaf0", "#7cc490"][v]}" stroke-width="3"/>'
+    b += f'<ellipse cx="{x}" cy="860" rx="150" ry="40" fill="#fff3a8" opacity=".3"/>'
     if v == 1:  # 라탄 돔
-        b += f'<rect x="{x-14}" y="590" width="28" height="22" rx="6" fill="#c98f5a" {S(4)}/>'
-        b += f'<path d="M{x-100} 690 Q{x-100} 600 {x} 600 Q{x+100} 600 {x+100} 690 Z" fill="#e8c38e" {S(5)}/>'
+        b += f'<rect x="{x-14}" y="730" width="28" height="22" rx="6" fill="#c98f5a" {S(4)}/>'
+        b += f'<path d="M{x-100} 830 Q{x-100} 740 {x} 740 Q{x+100} 740 {x+100} 830 Z" fill="#e8c38e" {S(5)}/>'
         for k in range(-80, 90, 22):
-            b += f'<path d="M{x+k*0.5} 604 Q{x+k} 640 {x+k*1.15} 688" fill="none" stroke="#c99a5e" stroke-width="3"/>'
-        for yy in (630, 660):
-            b += f'<path d="M{x-92+(690-yy)*0.15} {yy} Q{x} {yy-10} {x+92-(690-yy)*0.15} {yy}" fill="none" stroke="#c99a5e" stroke-width="3"/>'
-        b += f'<rect x="{x-106}" y="684" width="212" height="12" rx="6" fill="#d9a46c" {S(4)}/>'
-        b += f'<ellipse cx="{x}" cy="698" rx="26" ry="10" fill="#fff3a8" {S(3)}/>'
+            b += f'<path d="M{x+k*0.5} 744 Q{x+k} 780 {x+k*1.15} 828" fill="none" stroke="#c99a5e" stroke-width="3"/>'
+        for yy in (770, 800):
+            b += f'<path d="M{x-92+(830-yy)*0.15} {yy} Q{x} {yy-10} {x+92-(830-yy)*0.15} {yy}" fill="none" stroke="#c99a5e" stroke-width="3"/>'
+        b += f'<rect x="{x-106}" y="824" width="212" height="12" rx="6" fill="#d9a46c" {S(4)}/>'
+        b += f'<ellipse cx="{x}" cy="838" rx="26" ry="10" fill="#fff3a8" {S(3)}/>'
     elif v == 2:  # 하얀 법랑 갓 + 빨간 테두리
-        b += f'<rect x="{x-14}" y="590" width="28" height="24" rx="6" fill="#fffaf0" {S(4)}/>'
-        b += f'<path d="M{x-24} 612 L{x+24} 612 L{x+96} 684 L{x-96} 684 Z" fill="#fffaf0" {S(5)}/>'
-        b += f'<path d="M{x+14} 616 L{x+24} 612 L{x+96} 684 L{x+70} 684 Z" fill="#eadfce"/>'
-        b += f'<rect x="{x-100}" y="680" width="200" height="12" rx="6" fill="#ff8f8f" {S(4)}/>'
-        b += f'<ellipse cx="{x}" cy="694" rx="28" ry="10" fill="#fff3a8" {S(3)}/>'
+        b += f'<rect x="{x-14}" y="730" width="28" height="24" rx="6" fill="#fffaf0" {S(4)}/>'
+        b += f'<path d="M{x-24} 752 L{x+24} 752 L{x+96} 824 L{x-96} 824 Z" fill="#fffaf0" {S(5)}/>'
+        b += f'<path d="M{x+14} 756 L{x+24} 752 L{x+96} 824 L{x+70} 824 Z" fill="#eadfce"/>'
+        b += f'<rect x="{x-100}" y="820" width="200" height="12" rx="6" fill="#ff8f8f" {S(4)}/>'
+        b += f'<ellipse cx="{x}" cy="834" rx="28" ry="10" fill="#fff3a8" {S(3)}/>'
         for dx in (-50, 0, 50):
-            b += f'<circle cx="{x+dx}" cy="652" r="6" fill="#ff8f8f"/>'
+            b += f'<circle cx="{x+dx}" cy="792" r="6" fill="#ff8f8f"/>'
     else:  # 튤립 꽃 등
-        b += f'<path d="M{x} 600 q-30 -20 -50 -6 q20 6 50 6 z" fill="#7cc490" {S(3)}/>'
-        b += f'<path d="M{x-80} 620 Q{x-90} 690 {x-40} 698 Q{x} 708 {x+40} 698 Q{x+90} 690 {x+80} 620 Q{x+50} 640 {x+40} 610 Q{x+20} 636 {x} 600 Q{x-20} 636 {x-40} 610 Q{x-50} 640 {x-80} 620 Z" fill="#ffb3c1" {S(5)}/>'
-        b += f'<path d="M{x-40} 612 Q{x-30} 660 {x-40} 698 M{x+40} 612 Q{x+30} 660 {x+40} 698" fill="none" stroke="#f594a8" stroke-width="5"/>'
-        b += f'<path d="M{x-62} 640 q-4 26 10 44" fill="none" stroke="#ffffff" stroke-width="6" opacity=".7"/>'
-        b += f'<ellipse cx="{x}" cy="704" rx="24" ry="9" fill="#fff3a8" {S(3)}/>'
+        b += f'<path d="M{x} 740 q-30 -20 -50 -6 q20 6 50 6 z" fill="#7cc490" {S(3)}/>'
+        b += f'<path d="M{x-80} 760 Q{x-90} 830 {x-40} 838 Q{x} 848 {x+40} 838 Q{x+90} 830 {x+80} 760 Q{x+50} 780 {x+40} 750 Q{x+20} 776 {x} 740 Q{x-20} 776 {x-40} 750 Q{x-50} 780 {x-80} 760 Z" fill="#ffb3c1" {S(5)}/>'
+        b += f'<path d="M{x-40} 752 Q{x-30} 800 {x-40} 838 M{x+40} 752 Q{x+30} 800 {x+40} 838" fill="none" stroke="#f594a8" stroke-width="5"/>'
+        b += f'<path d="M{x-62} 780 q-4 26 10 44" fill="none" stroke="#ffffff" stroke-width="6" opacity=".7"/>'
+        b += f'<ellipse cx="{x}" cy="844" rx="24" ry="9" fill="#fff3a8" {S(3)}/>'
     return b
 
 
-# ───────────── 식탁 + 의자 두 개 (윗면 y 952~975, x 320~680) ─────────────
-TTOP = 952
+# ───────────── 식탁 + 의자 두 개 (윗면 y 990~1013, x 320~680) ─────────────
+TTOP = 990
 
 
 def chair(cx, side, v):
@@ -524,33 +518,33 @@ def chair(cx, side, v):
     bx = cx + side * 52  # 등받이 기둥 x
     ix = cx - side * 52  # 앞다리 x
     if v == 0:  # 플라스틱 등받이 의자, 금 간 것
-        b += f'<path d="M{bx} 1050 L{bx-side*4} 1190 M{ix} 1050 L{ix+side*6} 1190" {S(12)}/>'
-        b += f'<path d="M{bx} 1050 L{bx-side*4} 1190 M{ix} 1050 L{ix+side*6} 1190" stroke="{col}" stroke-width="6"/>'
-        b += f'<rect x="{bx-10 if side < 0 else bx-12}" y="892" width="22" height="170" rx="8" fill="{col}" {S(5)}/>'
-        b += f'<rect x="{cx-64}" y="1040" width="128" height="26" rx="10" fill="{seat}" {S(5)}/>'
-        b += f'<path d="M{cx-20} 1044 l10 10 l-6 10" fill="none" {S(3)}/>'
+        b += f'<path d="M{bx} 1088 L{bx-side*4} 1228 M{ix} 1088 L{ix+side*6} 1228" {S(12)}/>'
+        b += f'<path d="M{bx} 1088 L{bx-side*4} 1228 M{ix} 1088 L{ix+side*6} 1228" stroke="{col}" stroke-width="6"/>'
+        b += f'<rect x="{bx-10 if side < 0 else bx-12}" y="930" width="22" height="170" rx="8" fill="{col}" {S(5)}/>'
+        b += f'<rect x="{cx-64}" y="1078" width="128" height="26" rx="10" fill="{seat}" {S(5)}/>'
+        b += f'<path d="M{cx-20} 1082 l10 10 l-6 10" fill="none" {S(3)}/>'
         return b
     for lx, dx in ((bx, -side * 4), (ix, side * 6)):
-        b += f'<path d="M{lx} 1056 L{lx+dx} 1190" {S(14)}/><path d="M{lx} 1056 L{lx+dx} 1190" stroke="{deep}" stroke-width="7"/>'
-    b += f'<line x1="{cx-50}" y1="1140" x2="{cx+50}" y2="1140" {S(9)}/><line x1="{cx-50}" y1="1140" x2="{cx+50}" y2="1140" stroke="{deep}" stroke-width="4"/>'
+        b += f'<path d="M{lx} 1094 L{lx+dx} 1228" {S(14)}/><path d="M{lx} 1094 L{lx+dx} 1228" stroke="{deep}" stroke-width="7"/>'
+    b += f'<line x1="{cx-50}" y1="1178" x2="{cx+50}" y2="1178" {S(9)}/><line x1="{cx-50}" y1="1178" x2="{cx+50}" y2="1178" stroke="{deep}" stroke-width="4"/>'
     # 등받이
-    b += f'<rect x="{bx-11}" y="880" width="22" height="180" rx="10" fill="{col}" {S(5)}/>'
+    b += f'<rect x="{bx-11}" y="918" width="22" height="180" rx="10" fill="{col}" {S(5)}/>'
     if v == 1:  # 가로살
-        for yy in (912, 952):
+        for yy in (950, 990):
             b += f'<rect x="{bx-18}" y="{yy}" width="36" height="12" rx="5" fill="{col}" {S(4)}/>'
     elif v == 2:  # 둥근 머리
-        b += f'<circle cx="{bx}" cy="880" r="16" fill="{col}" {S(5)}/>'
-        b += f'<circle cx="{bx-4}" cy="876" r="5" fill="#ffffff" opacity=".7"/>'
+        b += f'<circle cx="{bx}" cy="918" r="16" fill="{col}" {S(5)}/>'
+        b += f'<circle cx="{bx-4}" cy="914" r="5" fill="#ffffff" opacity=".7"/>'
     else:  # 하트 머리
-        b += heart(bx, 878, 14, "#ff8f8f", 4)
+        b += heart(bx, 916, 14, "#ff8f8f", 4)
     # 좌석 + 방석
-    b += f'<rect x="{cx-66}" y="1046" width="132" height="22" rx="8" fill="{col}" {S(5)}/>'
-    b += f'<path d="M{cx-60} 1048 Q{cx-62} 1024 {cx-40} 1024 L{cx+40} 1024 Q{cx+62} 1024 {cx+60} 1048 Z" fill="{seat}" {S(4)}/>'
+    b += f'<rect x="{cx-66}" y="1084" width="132" height="22" rx="8" fill="{col}" {S(5)}/>'
+    b += f'<path d="M{cx-60} 1086 Q{cx-62} 1062 {cx-40} 1062 L{cx+40} 1062 Q{cx+62} 1062 {cx+60} 1086 Z" fill="{seat}" {S(4)}/>'
     if v == 1:
         for k in range(-40, 50, 20):
-            b += f'<line x1="{cx+k}" y1="1028" x2="{cx+k}" y2="1046" stroke="#ffffff" stroke-width="5" opacity=".6"/>'
+            b += f'<line x1="{cx+k}" y1="1066" x2="{cx+k}" y2="1084" stroke="#ffffff" stroke-width="5" opacity=".6"/>'
     if v == 3:
-        b += flower(cx, 1036, 5, "#ffffff", "#ffd36e", stroke=False)
+        b += flower(cx, 1074, 5, "#ffffff", "#ffd36e", stroke=False)
     return b
 
 
@@ -559,8 +553,8 @@ def table(v):
     b = chair(255, -1, v) + chair(745, 1, v)
     if v == 0:  # 접이식 상, 다리 하나는 테이프
         for lx, dx in ((350, -10), (650, 10)):
-            b += f'<path d="M{lx} 990 L{lx+dx} 1180" {S(14)}/><path d="M{lx} 990 L{lx+dx} 1180" stroke="#8a8070" stroke-width="7"/>'
-        b += f'<rect x="{641}" y="1080" width="28" height="24" fill="#e6d9a8" {S(3)}/>'
+            b += f'<path d="M{lx} 1028 L{lx+dx} 1218" {S(14)}/><path d="M{lx} 1028 L{lx+dx} 1218" stroke="#8a8070" stroke-width="7"/>'
+        b += f'<rect x="{641}" y="1118" width="28" height="24" fill="#e6d9a8" {S(3)}/>'
         b += f'<rect x="{x0}" y="{TTOP}" width="{x1-x0}" height="40" rx="6" fill="#c7b9a0" {S(5)}/>'
         b += f'<rect x="{x0}" y="{TTOP+26}" width="{x1-x0}" height="14" rx="4" fill="#ad9f86"/>'
         b += f'<rect x="{x0}" y="{TTOP}" width="{x1-x0}" height="40" rx="6" fill="none" {S(5)}/>'
@@ -570,7 +564,7 @@ def table(v):
     top, side, leg = [None, ("#d9a46c", "#c0864f", "#b8804a"), ("#fffaf0", "#eadfce", "#86cbb0"),
                       ("#c98f5a", "#b07a48", "#a06c3e")][v]
     for lx, dx in ((344, -8), (656, 8)):
-        b += f'<path d="M{lx} 990 L{lx+dx} 1182" {S(20)}/><path d="M{lx} 990 L{lx+dx} 1182" stroke="{leg}" stroke-width="11"/>'
+        b += f'<path d="M{lx} 1028 L{lx+dx} 1220" {S(20)}/><path d="M{lx} 1028 L{lx+dx} 1220" stroke="{leg}" stroke-width="11"/>'
     b += f'<rect x="{x0+16}" y="{TTOP+30}" width="{x1-x0-32}" height="30" rx="6" fill="{side}" {S(4)}/>'
     b += f'<rect x="{x0}" y="{TTOP}" width="{x1-x0}" height="38" rx="10" fill="{top}" {S(5)}/>'
     b += f'<rect x="{x0+4}" y="{TTOP+22}" width="{x1-x0-8}" height="12" rx="6" fill="{side}"/>'
@@ -607,24 +601,27 @@ def rug(v):
     if v == 1:  # 땋은 타원 러그
         b = ''
         for i, (rx, ry, c) in enumerate(((420, 120, "#f3c9a0"), (360, 98, "#ffb3c1"), (296, 76, "#fff1b8"), (230, 56, "#a9e0c8"), (160, 36, "#f3c9a0"))):
-            b += f'<ellipse cx="500" cy="1170" rx="{rx}" ry="{ry}" fill="{c}" {S(5) if i == 0 else ""}/>'
-            b += f'<ellipse cx="500" cy="1170" rx="{rx-6}" ry="{ry-5}" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 10" opacity=".7"/>'
+            b += f'<ellipse cx="500" cy="1200" rx="{rx}" ry="{ry}" fill="{c}" {S(5) if i == 0 else ""}/>'
+            b += f'<ellipse cx="500" cy="1200" rx="{rx-6}" ry="{ry-5}" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 10" opacity=".7"/>'
         return b
     if v == 2:  # 줄무늬 사각 러그 + 술
-        b = f'<rect x="110" y="1060" width="780" height="220" rx="14" fill="#fffaf0" {S(5)}/>'
-        for i, y in enumerate(range(1080, 1270, 38)):
+        b = f'<rect x="110" y="1090" width="780" height="220" rx="14" fill="#fffaf0" {S(5)}/>'
+        for i, y in enumerate(range(1110, 1300, 38)):
             b += f'<rect x="124" y="{y}" width="752" height="16" fill="{["#a9e0c8", "#8ec5ff"][i % 2]}"/>'
         for x in range(120, 890, 26):
-            b += f'<line x1="{x}" y1="1062" x2="{x}" y2="1044" {S(4)}/>'
-            b += f'<line x1="{x}" y1="1280" x2="{x}" y2="1298" {S(4)}/>'
-        b += f'<rect x="110" y="1060" width="780" height="220" rx="14" fill="none" {S(5)}/>'
+            b += f'<line x1="{x}" y1="1092" x2="{x}" y2="1074" {S(4)}/>'
+            b += f'<line x1="{x}" y1="1310" x2="{x}" y2="1328" {S(4)}/>'
+        b += f'<rect x="110" y="1090" width="780" height="220" rx="14" fill="none" {S(5)}/>'
         return b
     # 꽃 모양 러그
     b = ''
-    cx, cy = 500, 1170
-    for a in range(10):
-        b += f'<ellipse cx="{cx}" cy="{cy}" rx="90" ry="46" fill="#ffd0da" {S(5)} transform="translate({cx} {cy}) scale(1 0.42) rotate({a*36}) translate(-{cx} -{cy}) translate(0 -190)"/>'
-    b += f'<ellipse cx="{cx}" cy="{cy}" rx="320" ry="92" fill="#ffd0da"/>'
+    cx, cy = 500, 1200
+    import math
+    for a in range(18):
+        t = a * 2 * math.pi / 18
+        px, py = cx + 330 * math.cos(t), cy + 96 * math.sin(t)
+        b += f'<ellipse cx="{px:.1f}" cy="{py:.1f}" rx="62" ry="30" fill="#ffd0da" {S(5)}/>'
+    b += f'<ellipse cx="{cx}" cy="{cy}" rx="334" ry="100" fill="#ffd0da"/>'
     b += f'<ellipse cx="{cx}" cy="{cy}" rx="230" ry="62" fill="#ffffff" opacity=".6"/>'
     b += f'<ellipse cx="{cx}" cy="{cy}" rx="120" ry="34" fill="#ffd36e" {S(4)}/>'
     return b

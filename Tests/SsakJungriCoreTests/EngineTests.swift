@@ -31,6 +31,16 @@ final class EngineTests: XCTestCase {
         }
     }
 
+    func testEveryRoomIsSolvable() {
+        for room in Rooms.all {
+            XCTAssertEqual(room.layers.count, room.slots.count, room.id)
+            for n in stride(from: 1, through: 120, by: 7) {
+                let level = Generator.level(n, room: room)
+                XCTAssertNotNil(level.solverTrayPeak, "\(room.id) level \(n)")
+            }
+        }
+    }
+
     func testDifficultyGrows() {
         XCTAssertLessThan(Generator.level(3).items.count, Generator.level(30).items.count)
         XCTAssertTrue(LevelSpec.forLevel(15).isHard)
@@ -78,7 +88,8 @@ final class EngineTests: XCTestCase {
         let active = game.activeCategories
         // 아직 상자가 없는 종류 하나를 보관 칸에 2개 넣는다
         let waiting = level.categoryOrder.first { !active.contains($0) }!
-        let ids = level.items.filter { $0.category == waiting }.prefix(2).map(\.id)
+        let ids = level.items.filter { $0.category == waiting && game.canTap($0.id) && !game.dusty.contains($0.id) }.prefix(2).map(\.id)
+        XCTAssertEqual(ids.count, 2)
         for id in ids { _ = game.tap(id) }
         XCTAssertEqual(game.tray.count, 2)
         // 세 번째 상자를 열면 그 종류가 우선 나오고 보관 칸에서 옮겨진다

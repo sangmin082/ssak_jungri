@@ -29,6 +29,12 @@ public enum Catalog {
         Category(id: "hat", name: "모자", size: 124, variants: 5),
         Category(id: "headphones", name: "헤드폰", size: 120, variants: 5),
         Category(id: "ball", name: "공", size: 104, variants: 5),
+        Category(id: "bottle", name: "물병", size: 124, variants: 5),
+        Category(id: "pencil", name: "필기구", size: 118, variants: 5),
+        Category(id: "shoe", name: "신발", size: 124, variants: 5),
+        Category(id: "cosmetic", name: "화장품", size: 112, variants: 5),
+        Category(id: "umbrella", name: "우산", size: 132, variants: 5),
+        Category(id: "snack", name: "과자", size: 112, variants: 5),
     ]
 
     public static func category(_ id: String) -> Category? { all.first { $0.id == id } }

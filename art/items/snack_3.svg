@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 분홍 도넛 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="128" cy="156" rx="104" ry="82" fill="#ffd39a"/>
+  <path d="M196 94 A104 82 0 0 1 128 238 Q222 204 196 94 Z" fill="#f2b877"/>
+  <ellipse cx="128" cy="156" rx="104" ry="82" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M36 144 Q36 82 128 80 Q220 82 220 144 Q220 168 204 176 Q198 196 186 180 Q170 192 154 186 Q146 206 134 190 Q112 196 98 188 Q88 204 78 184 Q44 178 36 144 Z" fill="#ff9fc0"/>
+  <path d="M186 92 Q220 108 220 144 Q220 168 204 176 Q198 196 186 180 Q170 192 154 186 Q196 160 186 92 Z" fill="#ee82a6"/>
+  <path d="M58 122 Q66 98 96 90" fill="none" stroke="#fff" stroke-width="8" opacity=".8"/>
+  <path d="M36 144 Q36 82 128 80 Q220 82 220 144 Q220 168 204 176 Q198 196 186 180 Q170 192 154 186 Q146 206 134 190 Q112 196 98 188 Q88 204 78 184 Q44 178 36 144 Z" fill="none" stroke="#4a3426" stroke-width="6"/>
+  <ellipse cx="128" cy="136" rx="36" ry="23" fill="#f2b877"/>
+  <path d="M92 136 A36 23 0 0 1 164 136 Q128 124 92 136 Z" fill="#c98b5e"/>
+  <ellipse cx="128" cy="136" rx="36" ry="23" fill="none" stroke="#4a3426" stroke-width="6"/>
+  <g stroke-width="7">
+    <path d="M70 130 L80 124" stroke="#fff4dc"/><path d="M96 106 L106 112" stroke="#8ec5ff"/><path d="M134 96 L146 98" stroke="#ffd36e"/>
+    <path d="M170 110 L178 102" stroke="#8fd3b6"/><path d="M186 140 L196 146" stroke="#c7a6ff"/><path d="M84 160 L94 166" stroke="#ffd36e"/>
+    <path d="M160 164 L170 158" stroke="#fff4dc"/><path d="M118 176 L128 172" stroke="#8ec5ff"/><path d="M62 152 L64 162" stroke="#c7a6ff"/>
+    <path d="M176 128 L186 124" stroke="#8fd3b6"/>
+  </g>
+  </g>
+</svg>

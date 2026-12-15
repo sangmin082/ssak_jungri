@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 먼지 뭉치 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M44 236 Q20 230 26 206 Q10 184 28 164 Q20 136 46 128 Q46 100 76 98 Q84 72 112 78 Q130 58 156 74 Q186 66 194 96 Q222 98 222 128 Q242 144 230 168 Q244 190 228 210 Q232 236 206 236 Q168 242 128 236 Q88 242 44 236 Z" fill="#cfc6bd"/>
+  <path d="M200 108 Q220 112 218 132 Q236 148 224 168 Q238 190 222 208 Q226 230 204 230 Q170 236 136 230 Q196 210 200 108 Z" fill="#b9aea3"/>
+  <path d="M56 140 Q58 112 84 110 M90 98 Q100 84 120 90" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/>
+  <circle cx="46" cy="176" r="5" fill="#fff" opacity=".6"/>
+  <path d="M44 236 Q20 230 26 206 Q10 184 28 164 Q20 136 46 128 Q46 100 76 98 Q84 72 112 78 Q130 58 156 74 Q186 66 194 96 Q222 98 222 128 Q242 144 230 168 Q244 190 228 210 Q232 236 206 236 Q168 242 128 236 Q88 242 44 236 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M60 128 Q66 120 74 124 M162 88 Q170 82 178 88 M40 198 Q46 192 52 196 M190 214 Q198 208 206 214" fill="none" stroke="#9c9086" stroke-width="4"/>
+  <g fill="#9c9086">
+    <circle cx="80" cy="150" r="4"/><circle cx="170" cy="126" r="3.5"/><circle cx="66" cy="210" r="3.5"/><circle cx="196" cy="160" r="4"/>
+    <circle cx="140" cy="108" r="3"/><circle cx="104" cy="214" r="3"/><circle cx="178" cy="196" r="3"/><circle cx="110" cy="124" r="2.5"/>
+  </g>
+  <path d="M96 172 Q106 182 116 172 M140 172 Q150 182 160 172" fill="none" stroke="#4a3426" stroke-width="5"/>
+  <ellipse cx="94" cy="188" rx="9" ry="5" fill="#ffb3c7" opacity=".8"/>
+  <ellipse cx="162" cy="188" rx="9" ry="5" fill="#ffb3c7" opacity=".8"/>
+  <path d="M122 190 Q128 194 134 190" fill="none" stroke="#4a3426" stroke-width="4"/>
+  <path d="M20 150 L12 146 M236 120 L244 114 M70 84 L64 76 M196 76 L202 68" stroke="#4a3426" stroke-width="4"/>
+  </g>
+</svg>

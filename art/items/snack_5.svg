@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 딸기우유 팩 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="translate(-4 0)">
+  <path d="M160 96 L200 80 L200 222 L160 238 Z" fill="#ee96ad"/>
+  <path d="M160 96 L114 58 L154 42 L200 80 Z" fill="#ffc9d8"/>
+  <path d="M114 58 L114 40 L154 24 L154 42 Z" fill="#ffb3c7"/>
+  <path d="M68 96 L114 58 L160 96 L160 238 L68 238 Z" fill="#ffb3c7"/>
+  <path d="M68 96 L114 58 L160 96 L160 128 L68 128 Z" fill="#fff4dc"/>
+  <path d="M80 92 L110 68" stroke="#fff" stroke-width="7" opacity=".9"/>
+  <rect x="76" y="138" width="9" height="56" rx="4.5" fill="#fff" opacity=".75"/>
+  <path d="M68 128 L160 128" stroke="#4a3426" stroke-width="5"/>
+  <path d="M160 96 L200 80 L200 222 L160 238 Z M160 96 L114 58 L154 42 L200 80 Z M114 58 L114 40 L154 24 L154 42 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M68 96 L114 58 L160 96 L160 238 L68 238 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M114 210 Q88 190 90 168 Q92 152 114 154 Q136 152 138 168 Q140 190 114 210 Z" fill="#ff6f7f" stroke="#4a3426" stroke-width="5"/>
+  <path d="M130 160 Q136 176 126 192 Q138 182 136 166 Z" fill="#e5576a"/>
+  <g fill="#fff4dc"><circle cx="104" cy="170" r="2.5"/><circle cx="120" cy="168" r="2.5"/><circle cx="112" cy="182" r="2.5"/><circle cx="126" cy="182" r="2.5"/><circle cx="104" cy="188" r="2.5"/><circle cx="116" cy="196" r="2.5"/></g>
+  <path d="M100 156 Q104 144 114 152 Q124 144 128 156 Q114 162 100 156 Z" fill="#8fd3b6" stroke="#4a3426" stroke-width="4"/>
+  </g>
+</svg>
