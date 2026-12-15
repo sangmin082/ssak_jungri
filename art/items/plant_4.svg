@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 튤립 꽃병 -->
+  <defs>
+    <path id="tul" d="M-26 -12 Q-30 -46 -16 -54 L-7 -34 L0 -58 L7 -34 L16 -54 Q30 -46 26 -12 Q22 10 0 10 Q-22 10 -26 -12 Z"/>
+  </defs>
+  <g stroke="#4a3426" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M128 160 L128 70"/>
+    <path d="M120 160 Q100 120 82 98"/>
+    <path d="M136 160 Q156 120 174 94"/>
+  </g>
+  <g stroke="#7cc98f" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M128 160 L128 70"/>
+    <path d="M120 160 Q100 120 82 98"/>
+    <path d="M136 160 Q156 120 174 94"/>
+  </g>
+  <g stroke="#4a3426" stroke-width="6" stroke-linejoin="round" fill="#7cc98f">
+    <path d="M118 166 Q76 150 64 112 Q100 120 124 156 Z"/>
+    <path d="M138 166 Q182 150 194 110 Q156 122 132 156 Z"/>
+  </g>
+  <g transform="translate(128 66)">
+    <use href="#tul" fill="#ff8f8f"/>
+    <path d="M7 -34 L16 -54 Q30 -46 26 -12 Q22 10 0 10 Q16 0 14 -26 Z" fill="#e87474"/>
+    <ellipse cx="-14" cy="-22" rx="4" ry="11" fill="#fff" opacity=".7"/>
+    <use href="#tul" fill="none" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(80 98) rotate(-22) scale(.9)">
+    <use href="#tul" fill="#ffd36e"/>
+    <path d="M7 -34 L16 -54 Q30 -46 26 -12 Q22 10 0 10 Q16 0 14 -26 Z" fill="#f3b94c"/>
+    <ellipse cx="-14" cy="-22" rx="4" ry="11" fill="#fff" opacity=".7"/>
+    <use href="#tul" fill="none" stroke="#4a3426" stroke-width="6.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(176 94) rotate(22) scale(.9)">
+    <use href="#tul" fill="#ff9ec4"/>
+    <path d="M7 -34 L16 -54 Q30 -46 26 -12 Q22 10 0 10 Q16 0 14 -26 Z" fill="#ec82aa"/>
+    <ellipse cx="-14" cy="-22" rx="4" ry="11" fill="#fff" opacity=".7"/>
+    <use href="#tul" fill="none" stroke="#4a3426" stroke-width="6.5" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round">
+    <path d="M100 152 L156 152 L154 172 Q196 192 178 228 Q174 238 162 238 L94 238 Q82 238 78 228 Q60 192 102 172 Z" fill="#8ec5ff"/>
+  </g>
+  <path d="M154 176 Q188 194 172 226 Q169 233 160 233 L148 233 Q178 204 154 176 Z" fill="#6faae8"/>
+  <path d="M92 196 Q84 210 92 222" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+  <rect x="96" y="146" width="64" height="14" rx="7" fill="#8ec5ff" stroke="#4a3426" stroke-width="6"/>
+</svg>

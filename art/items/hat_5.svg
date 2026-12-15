@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 노란 버킷햇 -->
+  <path d="M66 166 Q32 184 20 222 Q128 250 236 222 Q224 184 190 166 Z" fill="#ffd36e"/>
+  <path d="M188 168 Q224 184 236 222 Q214 230 192 234 Q206 200 188 168 Z" fill="#ebb94a"/>
+  <path d="M66 166 Q32 184 20 222 Q128 250 236 222 Q224 184 190 166 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M38 212 Q128 236 218 212" fill="none" stroke="#e3ad40" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/>
+  <path d="M64 176 Q66 120 78 100 Q128 80 178 100 Q190 120 192 176 Q128 192 64 176 Z" fill="#ffd36e"/>
+  <path d="M156 88 Q170 92 178 100 Q190 120 192 176 Q182 179 170 181 Q176 130 156 88 Z" fill="#ebb94a"/>
+  <path d="M64 176 Q66 120 78 100 Q128 80 178 100 Q190 120 192 176 Q128 192 64 176 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M66 150 Q128 166 190 150 L192 176 Q128 192 64 176 Z" fill="#8fd3b6" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M84 132 Q86 112 96 102" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 티백 머그 -->
+  <path d="M172 130 Q216 126 214 166 Q212 204 170 206" fill="none" stroke="#4a3426" stroke-width="32" stroke-linecap="round"/>
+  <path d="M172 130 Q216 126 214 166 Q212 204 170 206" fill="none" stroke="#ffd36e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M42 108 L180 108 L176 216 Q175 238 152 238 L70 238 Q47 238 46 216 Z" fill="#ffd36e"/>
+  <path d="M156 112 L176 112 L172 216 Q171 234 152 234 L144 234 Q160 200 156 112 Z" fill="#e8b84a"/>
+  <rect x="54" y="122" width="9" height="60" rx="4.5" fill="#fff" opacity=".75"/>
+  <path d="M42 108 L180 108 L176 216 Q175 238 152 238 L70 238 Q47 238 46 216 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="111" cy="108" rx="69" ry="15" fill="#ffd36e" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="111" cy="110" rx="56" ry="8" fill="#d98c4e"/>
+  <path d="M146 110 Q152 98 156 112 L154 150" fill="none" stroke="#4a3426" stroke-width="4" stroke-linecap="round"/>
+  <path d="M138 148 L172 148 L172 180 Q172 186 166 186 L144 186 Q138 186 138 180 Z" fill="#8fd3b6" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M155 176 C144 168 146 158 151 159 Q154 159 155 163 Q156 159 159 159 C164 158 166 168 155 176 Z" fill="#fff4dc"/>
+  <path d="M84 92 Q72 72 86 58 Q98 46 88 26" fill="none" stroke="#4a3426" stroke-width="16" stroke-linecap="round"/>
+  <path d="M84 92 Q72 72 86 58 Q98 46 88 26" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120 86 Q110 70 122 58 Q132 48 126 36" fill="none" stroke="#4a3426" stroke-width="16" stroke-linecap="round"/>
+  <path d="M120 86 Q110 70 122 58 Q132 48 126 36" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+</svg>

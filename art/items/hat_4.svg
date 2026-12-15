@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 검정 베레모 -->
+  <path d="M128 100 Q126 80 140 70" fill="none" stroke="#4a3426" stroke-width="16" stroke-linecap="round"/>
+  <path d="M128 100 Q126 80 140 70" fill="none" stroke="#4d4858" stroke-width="5" stroke-linecap="round"/>
+  <path d="M76 196 Q128 214 180 196 L178 226 Q128 242 78 226 Z" fill="#3b3745" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M20 160 Q14 100 128 96 Q242 100 236 160 Q230 206 128 208 Q26 206 20 160 Z" fill="#4d4858"/>
+  <path d="M196 110 Q238 126 236 160 Q230 206 128 208 Q110 208 96 206 Q206 186 196 110 Z" fill="#3b3745"/>
+  <path d="M20 160 Q14 100 128 96 Q242 100 236 160 Q230 206 128 208 Q26 206 20 160 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M40 140 Q54 114 96 108" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <circle cx="186" cy="168" r="15" fill="#ff8f8f" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="181" cy="163" r="4.5" fill="#fff" opacity=".85"/>
+</svg>

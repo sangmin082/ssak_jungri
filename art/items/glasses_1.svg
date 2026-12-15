@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 동그란 뿔테 안경 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<defs><clipPath id="glasses1-clip"><circle cx="72" cy="186" r="35"/><circle cx="184" cy="186" r="35"/></clipPath></defs>
+<path d="M114 176 Q128 162 142 176" fill="none" stroke="#4a3426" stroke-width="20"/><path d="M114 176 Q128 162 142 176" fill="none" stroke="#c07a42" stroke-width="8"/>
+<circle cx="72" cy="186" r="50" fill="#9c5a2c" stroke="#4a3426" stroke-width="7"/><circle cx="69" cy="183" r="46" fill="#c07a42"/><circle cx="40" cy="160" r="6" fill="#6e3a1c"/><circle cx="108" cy="168" r="5" fill="#f0b878"/><circle cx="102" cy="216" r="6" fill="#6e3a1c"/><circle cx="34" cy="206" r="5" fill="#f0b878"/><circle cx="76" cy="142" r="5" fill="#6e3a1c"/><circle cx="64" cy="229" r="4" fill="#f0b878"/><circle cx="72" cy="186" r="35" fill="#eef8ff" stroke="#4a3426" stroke-width="5"/><path d="M54 184 L70 168 M56 200 L84 172" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/>
+<circle cx="184" cy="186" r="50" fill="#9c5a2c" stroke="#4a3426" stroke-width="7"/><circle cx="181" cy="183" r="46" fill="#c07a42"/><circle cx="152" cy="160" r="6" fill="#6e3a1c"/><circle cx="220" cy="168" r="5" fill="#f0b878"/><circle cx="214" cy="216" r="6" fill="#6e3a1c"/><circle cx="146" cy="206" r="5" fill="#f0b878"/><circle cx="188" cy="142" r="5" fill="#6e3a1c"/><circle cx="176" cy="229" r="4" fill="#f0b878"/><circle cx="184" cy="186" r="35" fill="#eef8ff" stroke="#4a3426" stroke-width="5"/><path d="M166 184 L182 168 M168 200 L196 172" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/>
+<g clip-path="url(#glasses1-clip)"><path d="M30 188 L220 210 Q230 212 228 224 M226 188 L36 210 Q26 212 28 224" fill="none" stroke="#4a3426" stroke-width="15"/><path d="M30 188 L220 210 Q230 212 228 224 M226 188 L36 210 Q26 212 28 224" fill="none" stroke="#9c5a2c" stroke-width="6"/></g>
+<circle cx="72" cy="186" r="35" fill="#dff1ff" opacity=".5" stroke="#4a3426" stroke-width="5"/><path d="M54 184 L70 168 M56 200 L84 172" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/>
+<circle cx="184" cy="186" r="35" fill="#dff1ff" opacity=".5" stroke="#4a3426" stroke-width="5"/><path d="M166 184 L182 168 M168 200 L196 172" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 줄무늬 비치볼 -->
+  <defs><clipPath id="c"><circle cx="128" cy="138" r="100"/></clipPath></defs>
+  <circle cx="128" cy="138" r="100" fill="#fffaf0"/>
+  <g clip-path="url(#c)" stroke="#4a3426" stroke-width="5">
+    <path d="M128 38 Q30 138 128 238 L0 238 L0 38 Z" fill="#ff6b6b"/>
+    <path d="M128 38 Q60 138 128 238 Q100 138 128 38 Z" fill="#fffaf0"/>
+    <path d="M128 38 Q100 138 128 238 Q156 138 128 38 Z" fill="#ffd36e"/>
+    <path d="M128 38 Q156 138 128 238 Q196 138 128 38 Z" fill="#fffaf0"/>
+    <path d="M128 38 Q226 138 128 238 L256 238 L256 38 Z" fill="#8ec5ff"/>
+  </g>
+  <path d="M196 64 A100 100 0 0 1 128 238 A100 100 0 0 0 214 150 Z" fill="#4a3426" opacity=".12"/>
+  <circle cx="128" cy="138" r="100" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="128" cy="44" rx="16" ry="9" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+  <path d="M52 112 A80 80 0 0 1 76 74" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+</svg>

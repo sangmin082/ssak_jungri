@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 민트 동그란 크로스백 -->
+  <path d="M72 150 L116 30 Q128 18 140 30 L184 150" fill="none" stroke="#4a3426" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 150 L116 30 Q128 18 140 30 L184 150" fill="none" stroke="#e8955a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="170" r="68" fill="#8fd3b6"/>
+  <path d="M176 122 A68 68 0 0 1 128 238 A68 68 0 0 0 186 170 Z" fill="#72bd9c"/>
+  <circle cx="128" cy="170" r="68" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M61 158 A68 68 0 0 1 195 158 Q192 184 160 190 Q128 196 96 190 Q64 184 61 158 Z" fill="#b2e6cf" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M174 118 A62 62 0 0 1 190 158 Q188 178 166 186 Q180 160 174 118 Z" fill="#98d8bc"/>
+  <path d="M84 132 A56 56 0 0 1 112 110" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+  <circle cx="128" cy="190" r="12" fill="#ffb648" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="125" cy="187" r="3.5" fill="#fff" opacity=".8"/>
+</svg>

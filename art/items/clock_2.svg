@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 대리석 벽난로 시계 -->
+  <ellipse cx="66" cy="230" rx="14" ry="9" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <ellipse cx="190" cy="230" rx="14" ry="9" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <circle cx="128" cy="32" r="11" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <path d="M62 196 L62 112 Q62 44 128 44 Q194 44 194 112 L194 196 Z" fill="#8fd3b6"/>
+  <path d="M168 60 Q194 80 194 112 L194 196 L170 196 Z" fill="#72b99b"/>
+  <g fill="none" stroke="#5fa688" stroke-width="4" stroke-linecap="round">
+    <path d="M70 176 Q86 168 84 150 Q82 136 94 128"/>
+    <path d="M150 62 Q160 72 176 70"/>
+    <path d="M160 190 Q170 176 186 178"/>
+  </g>
+  <path d="M74 106 Q78 70 110 58" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+  <path d="M62 196 L62 112 Q62 44 128 44 Q194 44 194 112 L194 196 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="44" y="192" width="168" height="32" rx="10" fill="#8fd3b6"/>
+  <rect x="44" y="208" width="168" height="16" rx="8" fill="#72b99b"/>
+  <rect x="56" y="199" width="30" height="7" rx="3.5" fill="#fff" opacity=".8"/>
+  <rect x="44" y="192" width="168" height="32" rx="10" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="124" r="50" fill="#ffd36e" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="124" r="37" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+  <g fill="#4a3426">
+    <circle cx="128" cy="96" r="4.5"/><circle cx="156" cy="124" r="4.5"/><circle cx="128" cy="152" r="4.5"/><circle cx="100" cy="124" r="4.5"/>
+  </g>
+  <g stroke="#4a3426" stroke-linecap="round" stroke-width="6">
+    <path d="M128 124 L128 102"/><path d="M128 124 L146 134"/>
+  </g>
+  <circle cx="128" cy="124" r="6" fill="#ff8f8f" stroke="#4a3426" stroke-width="4"/>
+  <path d="M104 104 A34 34 0 0 1 118 94" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
+</svg>

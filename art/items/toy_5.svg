@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 고양이 인형 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<path d="M168 222 Q226 220 222 170 Q220 142 196 140" fill="none" stroke="#4a3426" stroke-width="34"/>
+<path d="M168 222 Q226 220 222 170 Q220 142 196 140" fill="none" stroke="#e8923c" stroke-width="20"/>
+<path d="M200 200 L218 206 M206 172 L224 170" stroke="#e0802e" stroke-width="6" fill="none"/>
+<g><ellipse cx="124" cy="186" rx="56" ry="50" fill="#e8923c" stroke="#4a3426" stroke-width="7"/><ellipse cx="119.7" cy="182.2" rx="48.2" ry="43" fill="#ffb060"/></g>
+<ellipse cx="124" cy="196" rx="28" ry="28" fill="#fff4dc"/>
+<g><ellipse cx="100" cy="226" rx="21" ry="13" fill="#f0dcb8" stroke="#4a3426" stroke-width="6"/><ellipse cx="98.4" cy="225" rx="18.1" ry="11.2" fill="#fff4dc"/></g>
+<g><ellipse cx="148" cy="226" rx="21" ry="13" fill="#f0dcb8" stroke="#4a3426" stroke-width="6"/><ellipse cx="146.4" cy="225" rx="18.1" ry="11.2" fill="#fff4dc"/></g>
+<path d="M70 96 L70 34 L118 66 Z" fill="#ffb060" stroke="#4a3426" stroke-width="7"/><path d="M178 96 L178 34 L130 66 Z" fill="#e8923c" stroke="#4a3426" stroke-width="7"/>
+<path d="M80 72 L80 50 L98 64 Z" fill="#ffb3c7"/><path d="M168 72 L168 50 L150 64 Z" fill="#ffb3c7"/>
+<g><ellipse cx="124" cy="112" rx="64" ry="52" fill="#e8923c" stroke="#4a3426" stroke-width="7"/><ellipse cx="119.1" cy="108" rx="55" ry="44.7" fill="#ffb060"/></g>
+<ellipse cx="84" cy="90" rx="13" ry="7" fill="#fff" opacity="0.75" transform="rotate(-35 84 90)"/>
+<path d="M110 64 L112 78 M124 62 L124 78 M138 64 L136 78" fill="none" stroke="#e0802e" stroke-width="6"/>
+<path d="M92 108 Q102 98 112 108" fill="none" stroke="#4a3426" stroke-width="6"/>
+<path d="M136 108 Q146 98 156 108" fill="none" stroke="#4a3426" stroke-width="6"/>
+<ellipse cx="86" cy="126" rx="11" ry="7" fill="#ff9b9b" opacity=".85"/>
+<ellipse cx="162" cy="126" rx="11" ry="7" fill="#ff9b9b" opacity=".85"/>
+<path d="M118 118 L130 118 L124 125 Z" fill="#ff8fa8" stroke="#4a3426" stroke-width="4"/>
+<path d="M124 126 Q118 134 112 129 M124 126 Q130 134 136 129" fill="none" stroke="#4a3426" stroke-width="4"/>
+<path d="M74 118 L52 114 M74 128 L54 132 M174 118 L196 114 M174 128 L194 132" fill="none" stroke="#4a3426" stroke-width="4"/>
+<path d="M98 158 Q124 170 150 158" fill="none" stroke="#ff6f91" stroke-width="8"/><circle cx="124" cy="166" r="8" fill="#ffd36e" stroke="#4a3426" stroke-width="4"/>
+  </g>
+</svg>

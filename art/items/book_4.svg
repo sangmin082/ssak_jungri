@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 스프링 노트 -->
+  <rect x="66" y="22" width="148" height="216" rx="14" fill="#fff4dc" stroke="#4a3426" stroke-width="7"/>
+  <rect x="58" y="18" width="148" height="216" rx="14" fill="#ffb648"/>
+  <path d="M184 22 L192 22 Q202 22 202 32 L202 220 Q202 230 192 230 L184 230 Z" fill="#e89a2e"/>
+  <rect x="90" y="58" width="84" height="50" rx="10" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+  <path d="M104 76 L160 76 M104 90 L144 90" stroke="#8ec5ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132 186 L138 172 L152 172 L141 163 L145 149 L132 157 L119 149 L123 163 L112 172 L126 172 Z" fill="#fff1a8" stroke="#4a3426" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="90" y="124" width="8" height="40" rx="4" fill="#fff" opacity=".7"/>
+  <rect x="160" y="18" width="16" height="216" fill="#ff8f8f"/>
+  <path d="M160 18 L160 234 M176 18 L176 234" stroke="#4a3426" stroke-width="5"/>
+  <rect x="58" y="18" width="148" height="216" rx="14" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <g fill="none" stroke="#4a3426" stroke-width="12" stroke-linecap="round">
+    <path d="M72 40 L48 40"/><path d="M72 72 L48 72"/><path d="M72 104 L48 104"/><path d="M72 136 L48 136"/><path d="M72 168 L48 168"/><path d="M72 200 L48 200"/>
+  </g>
+  <g fill="none" stroke="#c9d3dd" stroke-width="5" stroke-linecap="round">
+    <path d="M72 40 L48 40"/><path d="M72 72 L48 72"/><path d="M72 104 L48 104"/><path d="M72 136 L48 136"/><path d="M72 168 L48 168"/><path d="M72 200 L48 200"/>
+  </g>
+</svg>

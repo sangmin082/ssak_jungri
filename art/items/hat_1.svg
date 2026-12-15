@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 리본 밀짚모자 -->
+  <ellipse cx="128" cy="182" rx="114" ry="48" fill="#f6d08a"/>
+  <path d="M220 154 Q242 168 242 182 Q242 214 182 226 Q212 200 220 154 Z" fill="#dfb468"/>
+  <ellipse cx="128" cy="182" rx="114" ry="48" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M60 176 Q60 76 128 76 Q196 76 196 176 Q128 200 60 176 Z" fill="#f6d08a"/>
+  <path d="M166 88 Q196 108 196 176 Q182 182 168 184 Q178 130 166 88 Z" fill="#dfb468"/>
+  <path d="M60 176 Q60 76 128 76 Q196 76 196 176 Q128 200 60 176 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M62 146 Q128 166 194 146 L196 174 Q128 196 60 174 Z" fill="#ff8fa8" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M164 168 L150 214 L166 206 L174 220 L180 170 Z" fill="#ff8fa8" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M180 170 L206 210 L210 194 L226 196 L188 160 Z" fill="#ef7690" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M174 164 Q150 140 146 158 Q144 176 174 168 Z" fill="#ff8fa8" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M178 164 Q200 140 206 156 Q210 174 178 168 Z" fill="#ff8fa8" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="176" cy="165" r="8" fill="#ef7690" stroke="#4a3426" stroke-width="5"/>
+  <path d="M80 132 Q82 100 106 90" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+  <path d="M30 186 Q34 204 62 214" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 검은 리모컨 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(30 128 131)"><rect x="98" y="22" width="60" height="218" rx="24" fill="#33313d" stroke="#4a3426" stroke-width="7"/><rect x="98" y="22" width="50" height="206" rx="21" fill="#4a4756"/><circle cx="128" cy="50" r="11" fill="#ff6f6f" stroke="#4a3426" stroke-width="5"/><circle cx="124.7" cy="46.7" r="3.3" fill="#fff" opacity=".6"/><circle cx="128" cy="100" r="24" fill="#6b6878" stroke="#4a3426" stroke-width="5"/><circle cx="128" cy="100" r="10" fill="#33313d" stroke="#4a3426" stroke-width="4"/><g fill="#c9c6d4"><rect x="108" y="138" width="14" height="10" rx="5"/><rect x="134" y="138" width="14" height="10" rx="5"/><rect x="108" y="158" width="14" height="10" rx="5"/><rect x="134" y="158" width="14" height="10" rx="5"/><rect x="108" y="178" width="14" height="10" rx="5"/><rect x="134" y="178" width="14" height="10" rx="5"/></g><rect x="112" y="202" width="32" height="20" rx="10" fill="#6b6878"/><rect x="106" y="34" width="8" height="40" rx="4" fill="#fff" opacity=".45"/></g>
+  </g>
+</svg>

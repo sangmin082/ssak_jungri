@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 라탄 바구니 가방 -->
+  <path d="M84 112 C84 30 172 30 172 112" fill="none" stroke="#4a3426" stroke-width="20" stroke-linecap="round"/>
+  <path d="M84 112 C84 30 172 30 172 112" fill="none" stroke="#b9774a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 118 L208 118 L198 212 Q194 238 168 238 L88 238 Q62 238 58 212 Z" fill="#f6d08a"/>
+  <path d="M176 118 L208 118 L198 212 Q194 238 168 238 L160 238 Q180 200 176 118 Z" fill="#dfb468"/>
+  <g stroke="#cf9f52" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M54 160 L202 160"/><path d="M58 198 L198 198"/>
+    <path d="M76 132 L76 148"/><path d="M106 132 L106 148"/><path d="M136 132 L136 148"/><path d="M166 132 L166 148"/><path d="M194 132 L194 148"/>
+    <path d="M90 172 L90 188"/><path d="M120 172 L120 188"/><path d="M150 172 L150 188"/><path d="M180 172 L180 188"/>
+    <path d="M76 210 L76 224"/><path d="M106 210 L106 226"/><path d="M136 210 L136 226"/><path d="M166 210 L166 224"/>
+  </g>
+  <path d="M48 118 L208 118 L198 212 Q194 238 168 238 L88 238 Q62 238 58 212 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="40" y="102" width="176" height="28" rx="14" fill="#e8bb6c" stroke="#4a3426" stroke-width="7"/>
+  <rect x="54" y="109" width="44" height="7" rx="3.5" fill="#fff" opacity=".7"/>
+  <rect x="62" y="140" width="9" height="34" rx="4.5" fill="#fff" opacity=".6"/>
+  <g stroke="#4a3426" stroke-width="5" stroke-linejoin="round">
+    <circle cx="168" cy="176" r="12" fill="#ff8f8f"/>
+    <circle cx="192" cy="176" r="12" fill="#ff8f8f"/>
+    <circle cx="180" cy="158" r="12" fill="#ff8f8f"/>
+    <circle cx="180" cy="194" r="12" fill="#ff8f8f"/>
+    <circle cx="180" cy="176" r="9" fill="#ffd36e"/>
+  </g>
+</svg>

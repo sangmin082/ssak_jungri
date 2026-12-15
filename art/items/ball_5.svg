@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 뜨개질 털실 공 -->
+  <g stroke-linecap="round">
+    <path d="M40 40 L206 210" stroke="#4a3426" stroke-width="16"/>
+    <path d="M40 40 L206 210" stroke="#d9a066" stroke-width="5"/>
+    <path d="M216 40 L50 210" stroke="#4a3426" stroke-width="16"/>
+    <path d="M216 40 L50 210" stroke="#d9a066" stroke-width="5"/>
+  </g>
+  <circle cx="40" cy="40" r="11" fill="#8ec5ff" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="216" cy="40" r="11" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="128" cy="146" r="86" fill="#ff9fb8"/>
+  <path d="M182 80 A86 86 0 0 1 128 232 A86 86 0 0 0 196 150 Z" fill="#ef83a0"/>
+  <g fill="none" stroke="#e0708e" stroke-width="5" stroke-linecap="round">
+    <path d="M56 110 Q110 120 150 64"/>
+    <path d="M48 140 Q130 150 176 74"/>
+    <path d="M60 196 Q130 120 194 110"/>
+    <path d="M84 220 Q140 160 210 150"/>
+    <path d="M110 62 Q150 140 120 230"/>
+  </g>
+  <circle cx="128" cy="146" r="86" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M184 216 Q220 238 240 222" fill="none" stroke="#4a3426" stroke-width="14" stroke-linecap="round"/>
+  <path d="M184 216 Q220 238 240 222" fill="none" stroke="#ff9fb8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M66 112 A66 66 0 0 1 92 80" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 양장본 책 -->
+  <rect x="70" y="30" width="128" height="208" rx="12" fill="#ea7171" stroke="#4a3426" stroke-width="7"/>
+  <rect x="70" y="26" width="120" height="204" rx="6" fill="#fff4dc" stroke="#4a3426" stroke-width="6"/>
+  <g stroke="#e3cfa8" stroke-width="3"><path d="M186 40 L186 216"/><path d="M180 36 L180 220"/></g>
+  <rect x="56" y="18" width="128" height="208" rx="12" fill="#ff8f8f"/>
+  <rect x="56" y="18" width="26" height="208" rx="10" fill="#ea7171"/>
+  <path d="M164 22 L172 22 Q180 22 180 30 L180 214 Q180 222 172 222 L164 222 Z" fill="#ea7171"/>
+  <rect x="96" y="56" width="66" height="40" rx="8" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+  <path d="M110 70 L148 70 M110 82 L136 82" stroke="#d9b98a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M129 176 C108 162 112 142 122 143 Q127 143 129 150 Q131 143 136 143 C146 142 150 162 129 176 Z" fill="#ffd36e" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="94" y="110" width="8" height="40" rx="4" fill="#fff" opacity=".7"/>
+  <rect x="56" y="18" width="128" height="208" rx="12" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M82 22 L82 222" stroke="#4a3426" stroke-width="5"/>
+  <path d="M150 226 L150 244 L158 236 L166 244 L166 226" fill="#8ec5ff" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+</svg>

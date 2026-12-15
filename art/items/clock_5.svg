@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 네모 탁상시계 -->
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="66" y="218" width="26" height="20" rx="6" fill="#5f9fe0"/>
+    <rect x="164" y="218" width="26" height="20" rx="6" fill="#5f9fe0"/>
+    <rect x="104" y="30" width="48" height="22" rx="8" fill="#ff8f8f"/>
+  </g>
+  <rect x="38" y="46" width="180" height="176" rx="36" fill="#8ec5ff"/>
+  <path d="M190 50 Q214 56 214 82 L214 190 Q214 218 186 218 L60 218 Q190 200 190 50 Z" fill="#6fa8e6"/>
+  <path d="M54 92 Q56 66 80 60" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".85"/>
+  <rect x="38" y="46" width="180" height="176" rx="36" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="64" y="72" width="128" height="124" rx="24" fill="#fffaf0" stroke="#4a3426" stroke-width="6"/>
+  <path d="M172 76 Q188 80 188 98 L188 172 Q188 192 168 192 L150 192 Q176 180 172 76 Z" fill="#f3e6cc"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linecap="round">
+    <path d="M128 84 L128 96"/><path d="M180 134 L168 134"/><path d="M128 184 L128 172"/><path d="M76 134 L88 134"/>
+  </g>
+  <g stroke="#4a3426" stroke-linecap="round" stroke-width="7"><path d="M128 134 L128 104"/><path d="M128 134 L152 148"/></g>
+  <circle cx="128" cy="134" r="7" fill="#ffd36e" stroke="#4a3426" stroke-width="4"/>
+</svg>

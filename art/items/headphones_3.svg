@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 검정 스튜디오 헤드폰 -->
+  <path d="M52 150 L52 122 A76 76 0 0 1 204 122 L204 150" fill="none" stroke="#4a3426" stroke-width="20" stroke-linecap="round"/>
+  <path d="M52 150 L52 122 A76 76 0 0 1 204 122 L204 150" fill="none" stroke="#8a8596" stroke-width="7" stroke-linecap="round"/>
+  <path d="M74 62 Q128 18 182 62" fill="none" stroke="#4a3426" stroke-width="34" stroke-linecap="round"/>
+  <path d="M74 62 Q128 18 182 62" fill="none" stroke="#4d4858" stroke-width="20" stroke-linecap="round"/>
+  <path d="M90 46 Q108 36 124 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <rect x="20" y="134" width="70" height="94" rx="24" fill="#4d4858"/>
+  <path d="M62 136 L66 136 Q90 136 90 160 L90 204 Q90 228 66 228 L60 228 Q72 180 62 136 Z" fill="#3b3745"/>
+  <rect x="20" y="134" width="70" height="94" rx="24" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="166" y="134" width="70" height="94" rx="24" fill="#4d4858"/>
+  <path d="M208 136 L212 136 Q236 136 236 160 L236 204 Q236 228 212 228 L206 228 Q218 180 208 136 Z" fill="#3b3745"/>
+  <rect x="166" y="134" width="70" height="94" rx="24" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="82" y="148" width="20" height="66" rx="8" fill="#6f6a7c" stroke="#4a3426" stroke-width="6"/>
+  <rect x="154" y="148" width="20" height="66" rx="8" fill="#6f6a7c" stroke="#4a3426" stroke-width="6"/>
+  <circle cx="55" cy="181" r="16" fill="#ff8f8f" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="201" cy="181" r="16" fill="#ff8f8f" stroke="#4a3426" stroke-width="5"/>
+  <rect x="30" y="146" width="8" height="26" rx="4" fill="#fff" opacity=".55"/>
+  <rect x="176" y="146" width="8" height="26" rx="4" fill="#fff" opacity=".55"/>
+</svg>

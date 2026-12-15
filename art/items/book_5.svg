@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 낡은 가죽 책 -->
+  <rect x="62" y="30" width="146" height="208" rx="12" fill="#a8693f" stroke="#4a3426" stroke-width="7"/>
+  <rect x="62" y="26" width="140" height="204" rx="6" fill="#fff4dc" stroke="#4a3426" stroke-width="6"/>
+  <rect x="46" y="18" width="146" height="208" rx="12" fill="#c98a5a"/>
+  <path d="M170 22 L180 22 Q188 22 188 30 L188 214 Q188 222 180 222 L170 222 Z" fill="#b0764a"/>
+  <rect x="46" y="18" width="24" height="208" rx="10" fill="#a8693f"/>
+  <g stroke="#4a3426" stroke-width="5" stroke-linecap="round"><path d="M50 56 L68 56"/><path d="M50 188 L68 188"/></g>
+  <rect x="90" y="40" width="80" height="164" rx="8" fill="none" stroke="#ffd36e" stroke-width="5"/>
+  <path d="M130 86 L154 122 L130 158 L106 122 Z" fill="#ffd36e" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="130" cy="122" r="9" fill="#ff8f8f" stroke="#4a3426" stroke-width="4"/>
+  <rect x="80" y="60" width="8" height="40" rx="4" fill="#fff" opacity=".55"/>
+  <rect x="46" y="18" width="146" height="208" rx="12" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <g fill="#ffd36e" stroke="#4a3426" stroke-width="5" stroke-linejoin="round">
+    <path d="M160 18 L180 18 Q192 18 192 30 L192 50 Z"/>
+    <path d="M160 226 L180 226 Q192 226 192 214 L192 194 Z"/>
+  </g>
+  <rect x="172" y="106" width="44" height="34" rx="8" fill="#8a5636" stroke="#4a3426" stroke-width="6"/>
+  <rect x="190" y="110" width="22" height="26" rx="6" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="201" cy="123" r="4" fill="#4a3426"/>
+</svg>

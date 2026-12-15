@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 파스텔 게임 컨트롤러 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 120 Q128 108 196 120 Q232 126 238 176 Q244 222 216 230 Q196 236 180 210 Q168 192 150 192 L106 192 Q88 192 76 210 Q60 236 40 230 Q12 222 18 176 Q24 126 60 120 Z" fill="#f09fbe" stroke="#4a3426" stroke-width="7"/><path d="M60 120 Q128 108 196 120 Q232 126 238 176 Q244 222 216 230 Q196 236 180 210 Q168 192 150 192 L106 192 Q88 192 76 210 Q60 236 40 230 Q12 222 18 176 Q24 126 60 120 Z" fill="#ffc2d8" transform="translate(7.6 12.8) scale(0.88)"/>
+<ellipse cx="54" cy="140" rx="16" ry="7" fill="#fff" opacity="0.75" transform="rotate(-20 54 140)"/>
+<path d="M58 146 L74 146 L74 160 L88 160 L88 176 L74 176 L74 190 L58 190 L58 176 L44 176 L44 160 L58 160 Z" fill="#c7a6ff" stroke="#4a3426" stroke-width="5"/>
+<circle cx="196" cy="150" r="9" fill="#8fd3b6" stroke="#4a3426" stroke-width="4"/><circle cx="193.3" cy="147.3" r="2.6999999999999997" fill="#fff" opacity=".6"/>
+<circle cx="214" cy="168" r="9" fill="#ffd36e" stroke="#4a3426" stroke-width="4"/><circle cx="211.3" cy="165.3" r="2.6999999999999997" fill="#fff" opacity=".6"/>
+<circle cx="178" cy="168" r="9" fill="#8ec5ff" stroke="#4a3426" stroke-width="4"/><circle cx="175.3" cy="165.3" r="2.6999999999999997" fill="#fff" opacity=".6"/>
+<circle cx="196" cy="186" r="9" fill="#ff8f8f" stroke="#4a3426" stroke-width="4"/><circle cx="193.3" cy="183.3" r="2.6999999999999997" fill="#fff" opacity=".6"/>
+<circle cx="104" cy="170" r="13" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/><circle cx="152" cy="170" r="13" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+<rect x="114" y="134" width="12" height="7" rx="3.5" fill="#4a3426"/><rect x="132" y="134" width="12" height="7" rx="3.5" fill="#4a3426"/>
+  </g>
+</svg>

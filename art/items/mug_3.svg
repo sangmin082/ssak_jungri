@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 곰돌이 머그 -->
+  <path d="M174 118 Q214 114 212 156 Q210 196 172 196" fill="none" stroke="#4a3426" stroke-width="32" stroke-linecap="round"/>
+  <path d="M174 118 Q214 114 212 156 Q210 196 172 196" fill="none" stroke="#d9a066" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="64" cy="74" r="22" fill="#d9a066" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="64" cy="74" r="10" fill="#ffb3c7"/>
+  <circle cx="160" cy="74" r="22" fill="#d9a066" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="160" cy="74" r="10" fill="#ffb3c7"/>
+  <path d="M42 92 L182 92 L182 214 Q182 238 158 238 L66 238 Q42 238 42 214 Z" fill="#d9a066"/>
+  <path d="M160 96 L178 96 L178 214 Q178 234 158 234 L146 234 Q162 200 160 96 Z" fill="#bf8650"/>
+  <rect x="52" y="108" width="9" height="56" rx="4.5" fill="#fff" opacity=".7"/>
+  <path d="M42 92 L182 92 L182 214 Q182 238 158 238 L66 238 Q42 238 42 214 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="112" cy="92" rx="70" ry="15" fill="#d9a066" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="112" cy="94" rx="57" ry="8" fill="#8a5636"/>
+  <circle cx="86" cy="150" r="7" fill="#4a3426"/><circle cx="138" cy="150" r="7" fill="#4a3426"/>
+  <circle cx="88" cy="147" r="2.5" fill="#fff"/><circle cx="140" cy="147" r="2.5" fill="#fff"/>
+  <ellipse cx="112" cy="182" rx="28" ry="21" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+  <ellipse cx="112" cy="174" rx="9" ry="6" fill="#4a3426"/>
+  <path d="M112 180 L112 188 M102 190 Q112 198 122 190" fill="none" stroke="#4a3426" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="68" cy="174" r="8" fill="#ff9fb8"/><circle cx="156" cy="174" r="8" fill="#ff9fb8"/>
+</svg>

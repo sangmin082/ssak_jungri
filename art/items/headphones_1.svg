@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 분홍 헤드폰 -->
+  <path d="M46 160 L46 128 A82 82 0 0 1 210 128 L210 160" fill="none" stroke="#4a3426" stroke-width="26" stroke-linecap="round"/>
+  <path d="M46 160 L46 128 A82 82 0 0 1 210 128 L210 160" fill="none" stroke="#ff9fb8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M70 70 A70 70 0 0 1 110 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <rect x="22" y="138" width="62" height="100" rx="31" fill="#ff9fb8"/>
+  <path d="M60 142 Q84 150 84 186 L84 208 Q84 236 58 238 Q72 200 60 142 Z" fill="#ef83a0"/>
+  <rect x="22" y="138" width="62" height="100" rx="31" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="172" y="138" width="62" height="100" rx="31" fill="#ff9fb8"/>
+  <path d="M210 142 Q234 150 234 186 L234 208 Q234 236 208 238 Q222 200 210 142 Z" fill="#ef83a0"/>
+  <rect x="172" y="138" width="62" height="100" rx="31" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="72" y="154" width="22" height="70" rx="11" fill="#fff4dc" stroke="#4a3426" stroke-width="6"/>
+  <rect x="162" y="154" width="22" height="70" rx="11" fill="#fff4dc" stroke="#4a3426" stroke-width="6"/>
+  <rect x="34" y="160" width="9" height="30" rx="4.5" fill="#fff" opacity=".8"/>
+  <rect x="184" y="160" width="9" height="30" rx="4.5" fill="#fff" opacity=".8"/>
+  <path d="M53 196 C45 191 42 186 44 182 C46 179 51 180 53 184 C55 180 60 179 62 182 C64 186 61 191 53 196 Z" fill="#fff" opacity=".9"/>
+  <path d="M203 196 C195 191 192 186 194 182 C196 179 201 180 203 184 C205 180 210 179 212 182 C214 186 211 191 203 196 Z" fill="#fff" opacity=".9"/>
+</svg>

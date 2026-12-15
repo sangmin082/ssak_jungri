@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 티라이트 세 개 -->
+  <defs>
+    <g id="tl">
+      <path d="M-40 -34 L40 -34 L36 -4 Q35 0 30 0 L-30 0 Q-35 0 -36 -4 Z" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-34" rx="40" ry="10" fill="#fff4dc" stroke="#4a3426" stroke-width="6"/>
+      <path d="M0 -36 L0 -46" stroke="#4a3426" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 -88 Q17 -68 13 -58 Q9 -48 0 -48 Q-9 -48 -13 -58 Q-17 -68 0 -88 Z" fill="#ffb648" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0 -72 Q8 -63 6 -58 Q4 -53 0 -53 Q-4 -53 -6 -58 Q-8 -63 0 -72 Z" fill="#fff1a8"/>
+    </g>
+  </defs>
+  <g transform="translate(128 178) scale(1.2)">
+    <use href="#tl" fill="#8fd3b6"/>
+    <path d="M18 -23 L34 -23 L32 -6 L18 -6 Z" fill="#72b99b"/>
+    <rect x="-30" y="-22" width="6" height="14" rx="3" fill="#fff" opacity=".8"/>
+  </g>
+  <g transform="translate(76 236) scale(1.2)">
+    <use href="#tl" fill="#ff9fb8"/>
+    <path d="M18 -23 L34 -23 L32 -6 L18 -6 Z" fill="#e8829d"/>
+    <rect x="-30" y="-22" width="6" height="14" rx="3" fill="#fff" opacity=".8"/>
+  </g>
+  <g transform="translate(180 236) scale(1.2)">
+    <use href="#tl" fill="#8ec5ff"/>
+    <path d="M18 -23 L34 -23 L32 -6 L18 -6 Z" fill="#6fa8e6"/>
+    <rect x="-30" y="-22" width="6" height="14" rx="3" fill="#fff" opacity=".8"/>
+  </g>
+</svg>

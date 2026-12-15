@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 파란 야구모자 -->
+  <path d="M146 178 Q222 162 246 204 Q248 234 214 232 Q184 224 140 232 Z" fill="#5f9ee8"/>
+  <path d="M200 172 Q236 182 246 204 Q248 234 214 232 Q206 230 198 229 Q214 200 200 172 Z" fill="#4a86d0"/>
+  <path d="M146 178 Q222 162 246 204 Q248 234 214 232 Q184 224 140 232 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M20 216 Q12 80 112 72 Q200 68 200 210 Q110 232 20 216 Z" fill="#8ec5ff"/>
+  <path d="M156 82 Q200 106 200 210 Q182 216 162 220 Q176 140 156 82 Z" fill="#70aeee"/>
+  <path d="M20 216 Q12 80 112 72 Q200 68 200 210 Q110 232 20 216 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M112 74 Q92 140 100 222" fill="none" stroke="#4a3426" stroke-width="5" stroke-linecap="round"/>
+  <rect x="98" y="60" width="28" height="14" rx="7" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="148" cy="150" r="24" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+  <path d="M148 163 C137 156 133 150 136 143 C139 138 146 139 148 145 C150 139 157 138 160 143 C163 150 159 156 148 163 Z" fill="#ff8f8f"/>
+  <path d="M40 132 Q50 100 82 86" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+</svg>

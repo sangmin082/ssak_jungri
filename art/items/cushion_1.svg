@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 분홍 하트 쿠션 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-7 128 140)"><path d="M50 46 Q128 62 206 42 Q222 40 220 56 Q208 136 222 214 Q224 230 208 228 Q128 214 48 232 Q32 234 34 218 Q50 138 36 60 Q34 44 50 46 Z" fill="#ea8099" stroke="#4a3426" stroke-width="7"/><path d="M50 46 Q128 62 206 42 Q222 40 220 56 Q208 136 222 214 Q224 230 208 228 Q128 214 48 232 Q32 234 34 218 Q50 138 36 60 Q34 44 50 46 Z" fill="#ff9fb5" transform="translate(6.4 7.4) scale(0.88)"/><path d="M128 182 Q84 152 84 120 Q84 96 106 96 Q120 96 128 110 Q136 96 150 96 Q172 96 172 120 Q172 152 128 182 Z" fill="#ff5f7e" stroke="#4a3426" stroke-width="6"/><ellipse cx="102" cy="114" rx="8" ry="5" fill="#fff" opacity=".7" transform="rotate(-40 102 114)"/><path d="M50 46 Q128 62 206 42 Q222 40 220 56 Q208 136 222 214 Q224 230 208 228 Q128 214 48 232 Q32 234 34 218 Q50 138 36 60 Q34 44 50 46 Z" fill="none" stroke="#4a3426" stroke-width="7"/><ellipse cx="70" cy="76" rx="16" ry="8" fill="#fff" opacity="0.75" transform="rotate(-30 70 76)"/></g>
+  </g>
+</svg>

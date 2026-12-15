@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 복슬복슬 핑크 슬리퍼 -->
+  <defs>
+    <g id="s">
+      <path d="M0 100 C34 100 42 60 40 20 C38 -20 34 -50 34 -70 C34 -96 18 -104 0 -104 C-18 -104 -34 -96 -34 -70 C-34 -50 -38 -20 -40 20 C-42 60 -34 100 0 100 Z" fill="#ff9ec4" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M0 100 C34 100 42 60 40 20 C38 -20 34 -50 34 -70 C34 -96 18 -104 0 -104 C-18 -104 -34 -96 -34 -70 C-34 -50 -38 -20 -40 20 C-42 60 -34 100 0 100 Z" fill="#ffe3ee" transform="translate(0 -6) scale(.74 .84)"/>
+      <path d="M14 -84 Q26 -76 26 -56 C26 -40 30 -20 30 10 L14 10 Q20 -30 14 -84 Z" fill="#ffd0e2"/>
+      <path d="M-46 12 C-50 70 -36 108 0 108 C36 108 50 70 46 12 Q0 -4 -46 12 Z" fill="#ff9ec4"/>
+      <path d="M26 10 Q38 9 46 12 C50 70 36 108 0 108 C30 92 36 50 26 10 Z" fill="#ec82aa"/>
+      <ellipse cx="-28" cy="40" rx="6" ry="14" fill="#fff" opacity=".7" transform="rotate(15 -28 40)"/>
+      <path d="M-46 12 C-50 70 -36 108 0 108 C36 108 50 70 46 12 Q0 -4 -46 12 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+      <g fill="#4a3426"><circle cx="-44" cy="14" r="16.5"/><circle cx="-30" cy="6" r="16.5"/><circle cx="-14" cy="2" r="16.5"/><circle cx="0" cy="1" r="16.5"/><circle cx="14" cy="2" r="16.5"/><circle cx="30" cy="6" r="16.5"/><circle cx="44" cy="14" r="16.5"/></g>
+      <g fill="#fff0f6"><circle cx="-44" cy="14" r="13"/><circle cx="-30" cy="6" r="13"/><circle cx="-14" cy="2" r="13"/><circle cx="0" cy="1" r="13"/><circle cx="14" cy="2" r="13"/><circle cx="30" cy="6" r="13"/><circle cx="44" cy="14" r="13"/></g>
+      <circle cx="0" cy="54" r="19" fill="#fff0f6" stroke="#4a3426" stroke-width="6"/>
+      <path d="M12 44 A16 16 0 0 1 -6 70 Q14 64 12 44 Z" fill="#ffd0e2"/>
+      <circle cx="-6" cy="47" r="5" fill="#fff"/>
+    </g>
+  </defs>
+  <use href="#s" transform="translate(74 130) rotate(-3)"/>
+  <use href="#s" transform="translate(182 130) rotate(3)"/>
+</svg>

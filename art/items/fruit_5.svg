@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 보라 포도송이 -->
+  <g transform="translate(0 7)">
+  <defs>
+    <g id="g">
+      <circle r="26" fill="#bd9af5"/>
+      <path d="M18 -16 A22 22 0 0 1 -16 18 Q18 14 18 -16 Z" fill="#9d78df"/>
+      <ellipse cx="-9" cy="-9" rx="5" ry="9" fill="#fff" opacity=".75" transform="rotate(45 -9 -9)"/>
+      <circle r="26" fill="none" stroke="#4a3426" stroke-width="6"/>
+    </g>
+  </defs>
+  <path d="M128 70 Q126 44 140 26" stroke="#4a3426" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <path d="M128 70 Q126 44 140 26" stroke="#8fbf62" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M136 40 Q160 14 200 28 Q180 66 136 40 Z" fill="#a9d86e" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M146 38 Q168 32 186 32" stroke="#4a3426" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <use href="#g" x="62" y="90"/><use href="#g" x="106" y="84"/><use href="#g" x="150" y="84"/><use href="#g" x="194" y="90"/>
+  <use href="#g" x="84" y="126"/><use href="#g" x="128" y="122"/><use href="#g" x="172" y="126"/>
+  <use href="#g" x="106" y="162"/><use href="#g" x="150" y="162"/>
+  <use href="#g" x="128" y="200"/>
+  </g>
+</svg>
