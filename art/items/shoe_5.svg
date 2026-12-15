@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 리본 플랫슈즈 -->
+  <defs>
+    <clipPath id="shoe_5-u"><path d="M26 214 Q20 162 66 150 Q100 142 120 138 L200 128 Q226 126 230 152 L232 214 Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M26 214 Q20 162 66 150 Q100 142 120 138 L200 128 Q226 126 230 152 L232 214 Z" fill="#9fdcc4"/>
+    <g clip-path="url(#shoe_5-u)">
+      <path d="M204 124 L240 124 L240 220 L206 220 Q216 170 204 124 Z" fill="#7ec7ab"/>
+      <path d="M20 196 L240 196 L240 220 L20 220 Z" fill="#7ec7ab"/>
+    </g>
+    <path d="M112 142 Q160 118 224 134 Q222 152 200 156 Q150 162 112 142 Z" fill="#ffd0dc" stroke="#4a3426" stroke-width="5"/>
+    <path d="M190 140 Q212 136 220 140 Q216 150 200 152 Z" fill="#f6b3c6"/>
+    <ellipse cx="54" cy="172" rx="12" ry="6" fill="#fff" opacity=".85" transform="rotate(-18 54 172)"/>
+    <rect x="140" y="170" width="44" height="8" rx="4" fill="#fff" opacity=".5"/>
+    <path d="M26 214 Q20 162 66 150 Q100 142 120 138 L200 128 Q226 126 230 152 L232 214 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    <path d="M96 146 Q70 124 66 144 Q64 162 96 146 Z" fill="#ff8fae" stroke="#4a3426" stroke-width="5"/>
+    <path d="M96 146 Q118 120 126 138 Q130 156 96 146 Z" fill="#ff8fae" stroke="#4a3426" stroke-width="5"/>
+    <path d="M94 148 L82 172 L92 170 M98 148 L112 170 L102 170" fill="#ff8fae" stroke="#4a3426" stroke-width="5"/>
+    <circle cx="96" cy="146" r="8" fill="#f27097" stroke="#4a3426" stroke-width="5"/>
+    <path d="M20 208 L236 208 L236 224 Q236 238 220 238 L44 238 Q20 238 20 222 Z" fill="#f2cfa2" stroke="#4a3426" stroke-width="7"/>
+    <path d="M24 228 Q30 234 44 234 L220 234 Q230 234 232 228 Z" fill="#dfb486"/>
+  </g>
+</svg>

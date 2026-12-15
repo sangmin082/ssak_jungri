@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 립스틱 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M96 132 L96 76 Q96 60 110 53 L156 30 Q162 27 162 34 L162 132 Z" fill="#ff6f91"/>
+  <path d="M144 40 L160 32 L160 132 L144 132 Z" fill="#e5577a"/>
+  <rect x="104" y="72" width="9" height="50" rx="4.5" fill="#fff" opacity=".75"/>
+  <path d="M96 132 L96 76 Q96 60 110 53 L156 30 Q162 27 162 34 L162 132 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="86" y="122" width="86" height="32" rx="7" fill="#ffd36e"/>
+  <rect x="152" y="125" width="17" height="26" rx="4" fill="#f0b94a"/>
+  <rect x="94" y="128" width="22" height="7" rx="3.5" fill="#fff" opacity=".8"/>
+  <rect x="86" y="122" width="86" height="32" rx="7" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="74" y="148" width="110" height="90" rx="16" fill="#c7a6ff"/>
+  <path d="M158 152 L168 152 Q180 152 180 166 L180 220 Q180 234 166 234 L150 234 Q164 210 158 152 Z" fill="#ab88ea"/>
+  <rect x="86" y="164" width="9" height="50" rx="4.5" fill="#fff" opacity=".75"/>
+  <path d="M129 214 C109 202 111 186 121 187 Q126 187 129 194 Q132 187 137 187 C147 186 149 202 129 214 Z" fill="#fff4dc" stroke="#4a3426" stroke-width="4"/>
+  <rect x="74" y="148" width="110" height="90" rx="16" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

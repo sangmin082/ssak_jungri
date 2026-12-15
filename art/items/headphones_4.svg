@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 민트 레트로 헤드폰 -->
+  <path d="M58 150 L58 116 A70 70 0 0 1 198 116 L198 150" fill="none" stroke="#4a3426" stroke-width="16" stroke-linecap="round"/>
+  <path d="M58 150 L58 116 A70 70 0 0 1 198 116 L198 150" fill="none" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M86 72 Q128 40 170 72" fill="none" stroke="#4a3426" stroke-width="24" stroke-linecap="round"/>
+  <path d="M86 72 Q128 40 170 72" fill="none" stroke="#8fd3b6" stroke-width="11" stroke-linecap="round"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round">
+    <rect x="22" y="144" width="40" height="92" rx="16" fill="#8fd3b6"/>
+    <rect x="194" y="144" width="40" height="92" rx="16" fill="#8fd3b6"/>
+  </g>
+  <path d="M46 148 Q58 150 58 162 L58 218 Q58 232 46 232 Q52 190 46 148 Z" fill="#72bd9c"/>
+  <path d="M218 148 Q230 150 230 162 L230 218 Q230 232 218 232 Q224 190 218 148 Z" fill="#72bd9c"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round" fill="none">
+    <rect x="22" y="144" width="40" height="92" rx="16"/>
+    <rect x="194" y="144" width="40" height="92" rx="16"/>
+  </g>
+  <ellipse cx="78" cy="190" rx="24" ry="44" fill="#ffa25a" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="178" cy="190" rx="24" ry="44" fill="#ffa25a" stroke="#4a3426" stroke-width="7"/>
+  <path d="M90 160 Q100 190 88 226 Q102 210 100 186 Q98 168 90 160 Z" fill="#e8873e"/>
+  <path d="M190 160 Q200 190 188 226 Q202 210 200 186 Q198 168 190 160 Z" fill="#e8873e"/>
+  <g fill="#e8873e">
+    <circle cx="74" cy="176" r="4"/><circle cx="82" cy="196" r="4"/><circle cx="72" cy="212" r="4"/>
+    <circle cx="174" cy="176" r="4"/><circle cx="182" cy="196" r="4"/><circle cx="172" cy="212" r="4"/>
+  </g>
+  <rect x="30" y="156" width="7" height="28" rx="3.5" fill="#fff" opacity=".8"/>
+  <rect x="202" y="156" width="7" height="28" rx="3.5" fill="#fff" opacity=".8"/>
+  <ellipse cx="70" cy="164" rx="5" ry="9" fill="#fff" opacity=".7"/>
+  <ellipse cx="170" cy="164" rx="5" ry="9" fill="#fff" opacity=".7"/>
+</svg>

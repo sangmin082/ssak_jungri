@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 파우치에 든 미니 우산 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="translate(4 0) rotate(-22 128 150)">
+  <path d="M136 40 Q160 6 178 22 Q190 38 148 52" fill="none" stroke="#4a3426" stroke-width="13"/>
+  <path d="M136 40 Q160 6 178 22 Q190 38 148 52" fill="none" stroke="#c7a6ff" stroke-width="4"/>
+  <rect x="112" y="14" width="32" height="54" rx="14" fill="#ff8f8f"/>
+  <rect x="131" y="18" width="10" height="46" rx="5" fill="#ea7171"/>
+  <rect x="117" y="24" width="6" height="24" rx="3" fill="#fff" opacity=".75"/>
+  <rect x="112" y="14" width="32" height="54" rx="14" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M94 124 Q90 96 104 76 Q118 64 128 64 Q138 64 152 76 Q166 96 162 124 Z" fill="#c7a6ff"/>
+  <path d="M140 68 Q152 76 158 90 Q164 104 162 124 L146 124 Q150 96 140 68 Z" fill="#ab88ea"/>
+  <path d="M108 84 Q102 98 102 114" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
+  <path d="M120 70 Q114 96 116 124 M136 70 Q142 96 140 124" fill="none" stroke="#4a3426" stroke-width="4"/>
+  <path d="M94 124 Q90 96 104 76 Q118 64 128 64 Q138 64 152 76 Q166 96 162 124 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M80 130 Q80 114 96 114 L160 114 Q176 114 176 130 L178 212 Q178 238 152 238 L104 238 Q78 238 78 212 Z" fill="#8fd3b6"/>
+  <path d="M156 118 L160 118 Q172 118 172 132 L174 212 Q174 234 150 234 L140 234 Q164 200 156 118 Z" fill="#6fbb98"/>
+  <rect x="88" y="134" width="8" height="50" rx="4" fill="#fff" opacity=".75"/>
+  <path d="M80 130 Q80 114 96 114 L160 114 Q176 114 176 130 L178 212 Q178 238 152 238 L104 238 Q78 238 78 212 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M100 186 Q100 156 128 154 Q156 156 156 186 Q149 180 142 186 Q135 180 128 186 Q121 180 114 186 Q107 180 100 186 Z" fill="#fff4dc" stroke="#4a3426" stroke-width="4"/>
+  <path d="M128 186 L128 208 Q128 216 120 216 Q114 216 114 210" fill="none" stroke="#4a3426" stroke-width="4"/>
+  <path d="M176 128 Q194 136 192 156" fill="none" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="192" cy="160" r="8" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  </g>
+</svg>

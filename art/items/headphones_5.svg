@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 열린 무선 이어폰 케이스 -->
+  <path d="M50 132 Q42 76 128 72 Q214 76 206 132 Z" fill="#c7a6ff"/>
+  <path d="M176 78 Q210 90 206 132 L186 132 Q192 100 176 78 Z" fill="#ab88ea"/>
+  <path d="M50 132 Q42 76 128 72 Q214 76 206 132 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M68 128 Q64 92 128 90 Q192 92 188 128 Z" fill="#e6d8ff" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M62 102 Q72 86 96 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+  <g transform="translate(98 150) rotate(-16)" stroke="#4a3426" stroke-width="6" stroke-linejoin="round">
+    <rect x="-10" y="-80" width="20" height="90" rx="10" fill="#ffffff"/>
+    <path d="M-10 -84 A22 22 0 1 1 10 -64 L10 -70 Q-4 -70 -10 -84 Z" fill="#ffffff"/>
+  </g>
+  <g transform="translate(158 150) rotate(16) scale(-1 1)" stroke="#4a3426" stroke-width="6" stroke-linejoin="round">
+    <rect x="-10" y="-80" width="20" height="90" rx="10" fill="#ffffff"/>
+    <path d="M-10 -84 A22 22 0 1 1 10 -64 L10 -70 Q-4 -70 -10 -84 Z" fill="#ffffff"/>
+  </g>
+  <path d="M42 136 Q42 126 52 126 L204 126 Q214 126 214 136 L214 178 Q214 238 154 238 L102 238 Q42 238 42 178 Z" fill="#c7a6ff"/>
+  <path d="M186 128 L204 128 Q214 128 214 138 L214 178 Q214 238 154 238 L146 238 Q196 214 186 128 Z" fill="#ab88ea"/>
+  <path d="M42 136 Q42 126 52 126 L204 126 Q214 126 214 136 L214 178 Q214 238 154 238 L102 238 Q42 238 42 178 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="128" cy="182" r="7" fill="#8fd3b6" stroke="#4a3426" stroke-width="4"/>
+  <rect x="56" y="142" width="9" height="40" rx="4.5" fill="#fff" opacity=".75"/>
+</svg>

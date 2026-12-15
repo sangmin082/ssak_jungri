@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 라일락 숄더백 -->
+  <path d="M76 126 C70 20 186 20 180 126" fill="none" stroke="#4a3426" stroke-width="20" stroke-linecap="round"/>
+  <path d="M76 126 C70 20 186 20 180 126" fill="none" stroke="#c7a6ff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M44 150 Q44 118 76 118 L180 118 Q212 118 212 150 L206 216 Q204 238 182 238 L74 238 Q52 238 50 216 Z" fill="#c7a6ff"/>
+  <path d="M172 190 Q200 184 208 170 L206 216 Q204 238 182 238 L160 238 Q178 220 172 190 Z" fill="#ab88ea"/>
+  <path d="M44 150 Q44 118 76 118 L180 118 Q212 118 212 150 L206 216 Q204 238 182 238 L74 238 Q52 238 50 216 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M46 140 Q48 118 76 118 L180 118 Q208 118 210 140 L204 170 Q128 208 52 170 Z" fill="#d8c0ff"/>
+  <path d="M170 128 L180 128 Q202 128 204 142 L200 168 Q186 178 170 184 Z" fill="#bd9df5"/>
+  <path d="M46 140 Q48 118 76 118 L180 118 Q208 118 210 140 L204 170 Q128 208 52 170 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="62" y="130" width="40" height="9" rx="4.5" fill="#fff" opacity=".75"/>
+  <circle cx="128" cy="186" r="14" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="124" cy="182" r="4" fill="#fff" opacity=".8"/>
+</svg>

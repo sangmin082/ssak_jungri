@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 축구공 -->
+  <defs><clipPath id="c"><circle cx="128" cy="138" r="100"/></clipPath></defs>
+  <circle cx="128" cy="138" r="100" fill="#fffaf0"/>
+  <g clip-path="url(#c)">
+    <path d="M196 64 A100 100 0 0 1 128 238 A100 100 0 0 0 214 150 Z" fill="#eadfcd"/>
+    <g stroke="#4a3426" stroke-width="5" stroke-linejoin="round">
+      <path d="M128 104 L161 128 L148 167 L108 167 L95 128 Z" fill="#4d4858"/>
+      <path d="M128 104 L128 66 M161 128 L196 116 M148 167 L170 198 M108 167 L86 198 M95 128 L60 116" fill="none"/>
+      <path d="M100 30 L156 30 L150 64 L128 66 L106 64 Z" fill="#4d4858"/>
+      <path d="M196 116 L210 86 L240 104 L236 150 L214 156 Z" fill="#4d4858"/>
+      <path d="M60 116 L46 86 L16 104 L20 150 L42 156 Z" fill="#4d4858"/>
+      <path d="M170 198 L204 196 L210 240 L160 244 Z" fill="#4d4858"/>
+      <path d="M86 198 L52 196 L46 240 L96 244 Z" fill="#4d4858"/>
+    </g>
+  </g>
+  <circle cx="128" cy="138" r="100" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M60 110 A72 72 0 0 1 84 76" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="114" cy="122" rx="5" ry="9" fill="#fff" opacity=".5" transform="rotate(30 114 122)"/>
+</svg>

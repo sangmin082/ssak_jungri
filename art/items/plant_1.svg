@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 꽃 핀 동글 선인장 -->
+  <circle cx="128" cy="112" r="62" fill="#8fd3b6" stroke="#4a3426" stroke-width="7"/>
+  <path d="M169 70 A58 58 0 0 1 128 170 Q172 148 169 70 Z" fill="#72bd9c"/>
+  <g stroke="#4a3426" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M128 56 L128 166"/>
+    <path d="M102 62 Q84 112 102 162"/>
+    <path d="M154 62 Q172 112 154 162"/>
+  </g>
+  <ellipse cx="90" cy="88" rx="7" ry="15" fill="#fff" opacity=".7" transform="rotate(30 90 88)"/>
+  <g stroke="#4a3426" stroke-width="5" stroke-linejoin="round" fill="#ff9ec4">
+    <circle cx="128" cy="26" r="13"/>
+    <circle cx="143" cy="38" r="13"/>
+    <circle cx="137" cy="55" r="13"/>
+    <circle cx="119" cy="55" r="13"/>
+    <circle cx="113" cy="38" r="13"/>
+  </g>
+  <circle cx="128" cy="42" r="9" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 178 L178 178 L168 228 Q166 238 156 238 L100 238 Q90 238 88 228 Z" fill="#c7a6ff"/>
+  </g>
+  <path d="M150 182 L173 182 L164 226 Q162 234 154 234 L142 234 Z" fill="#a987e6"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round">
+    <rect x="62" y="158" width="132" height="28" rx="11" fill="#c7a6ff"/>
+  </g>
+  <path d="M160 162 L182 162 Q190 162 190 170 L190 174 Q190 182 182 182 L160 182 Z" fill="#a987e6"/>
+  <rect x="74" y="165" width="34" height="8" rx="4" fill="#fff" opacity=".7"/>
+  <rect x="98" y="194" width="9" height="28" rx="4.5" fill="#fff" opacity=".6"/>
+</svg>

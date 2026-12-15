@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 민트 동그란 스피커 리모컨 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 130 L26 160 Q26 236 128 236 Q230 236 230 160 L230 130 Z" fill="#6fbb99" stroke="#4a3426" stroke-width="7"/>
+<path d="M42 178 Q66 218 120 222" fill="none" stroke="#fff" stroke-width="7" opacity=".45"/>
+<g><ellipse cx="128" cy="136" rx="102" ry="80" fill="#6fbb99" stroke="#4a3426" stroke-width="7"/><ellipse cx="123.5" cy="132.5" rx="93.8" ry="73.6" fill="#8fd3b6"/></g>
+<g transform="translate(0 6)"><ellipse cx="128" cy="130" rx="74" ry="56" fill="#fff4dc" stroke="#4a3426" stroke-width="6"/>
+<ellipse cx="128" cy="130" rx="36" ry="28" fill="#ff9fb5" stroke="#4a3426" stroke-width="6"/>
+<path d="M120 118 L140 130 L120 142 Z" fill="#fff" stroke="#4a3426" stroke-width="4"/>
+<path d="M68 130 L80 130 M176 130 L188 130 M182 124 L182 136" fill="none" stroke="#4a3426" stroke-width="5"/>
+<path d="M120 88 L128 82 L136 88 M120 172 L128 178 L136 172" fill="none" stroke="#4a3426" stroke-width="5"/></g>
+<ellipse cx="58" cy="92" rx="18" ry="8" fill="#fff" opacity="0.75" transform="rotate(-25 58 92)"/>
+  </g>
+</svg>

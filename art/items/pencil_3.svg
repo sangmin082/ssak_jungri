@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 크레파스 세 자루 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-24 128 232)">
+      <path d="M107 66 L118 36 Q128 29 138 36 L149 66 Z" fill="#8ec5ff" stroke="#4a3426" stroke-width="7"/>
+      <path d="M134 38 Q136 38 138 40 L149 66 L138 66 Z" fill="#5f9fe6"/>
+      <path d="M107 66 L149 66 L149 226 Q149 234 141 234 L115 234 Q107 234 107 226 Z" fill="#8ec5ff"/>
+      <rect x="107" y="96" width="42" height="66" fill="#cfe6ff"/>
+      <rect x="136" y="66" width="13" height="168" fill="#5f9fe6" opacity=".85"/>
+      <path d="M107 84 L149 84 M107 174 L149 174 M107 96 L149 96 M107 162 L149 162" stroke="#4a3426" stroke-width="4"/>
+      <path d="M110 130 L118 120 L128 138 L138 120 L146 130" fill="none" stroke="#5f9fe6" stroke-width="5"/>
+      <rect x="113" y="184" width="7" height="36" rx="3.5" fill="#fff" opacity=".75"/>
+      <rect x="113" y="102" width="7" height="14" rx="3.5" fill="#fff" opacity=".85"/>
+      <path d="M107 66 L149 66 L149 226 Q149 234 141 234 L115 234 Q107 234 107 226 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    </g>
+    <g transform="rotate(24 128 232)">
+      <path d="M107 66 L118 36 Q128 29 138 36 L149 66 Z" fill="#ffd35c" stroke="#4a3426" stroke-width="7"/>
+      <path d="M134 38 Q136 38 138 40 L149 66 L138 66 Z" fill="#eaa82a"/>
+      <path d="M107 66 L149 66 L149 226 Q149 234 141 234 L115 234 Q107 234 107 226 Z" fill="#ffd35c"/>
+      <rect x="107" y="96" width="42" height="66" fill="#fff0b8"/>
+      <rect x="136" y="66" width="13" height="168" fill="#eaa82a" opacity=".85"/>
+      <path d="M107 84 L149 84 M107 174 L149 174 M107 96 L149 96 M107 162 L149 162" stroke="#4a3426" stroke-width="4"/>
+      <path d="M110 130 L118 120 L128 138 L138 120 L146 130" fill="none" stroke="#eaa82a" stroke-width="5"/>
+      <rect x="113" y="184" width="7" height="36" rx="3.5" fill="#fff" opacity=".75"/>
+      <rect x="113" y="102" width="7" height="14" rx="3.5" fill="#fff" opacity=".85"/>
+      <path d="M107 66 L149 66 L149 226 Q149 234 141 234 L115 234 Q107 234 107 226 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    </g>
+    <g transform="rotate(0 128 232)">
+      <path d="M107 66 L118 36 Q128 29 138 36 L149 66 Z" fill="#ff8f8f" stroke="#4a3426" stroke-width="7"/>
+      <path d="M134 38 Q136 38 138 40 L149 66 L138 66 Z" fill="#e26a6a"/>
+      <path d="M107 66 L149 66 L149 226 Q149 234 141 234 L115 234 Q107 234 107 226 Z" fill="#ff8f8f"/>
+      <rect x="107" y="96" width="42" height="66" fill="#ffd0d0"/>
+      <rect x="136" y="66" width="13" height="168" fill="#e26a6a" opacity=".85"/>
+      <path d="M107 84 L149 84 M107 174 L149 174 M107 96 L149 96 M107 162 L149 162" stroke="#4a3426" stroke-width="4"/>
+      <path d="M110 130 L118 120 L128 138 L138 120 L146 130" fill="none" stroke="#e26a6a" stroke-width="5"/>
+      <rect x="113" y="184" width="7" height="36" rx="3.5" fill="#fff" opacity=".75"/>
+      <rect x="113" y="102" width="7" height="14" rx="3.5" fill="#fff" opacity=".85"/>
+      <path d="M107 66 L149 66 L149 226 Q149 234 141 234 L115 234 Q107 234 107 226 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    </g>
+  </g>
+</svg>

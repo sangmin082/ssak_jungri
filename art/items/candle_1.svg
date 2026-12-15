@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 기둥 양초 -->
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 96 Q78 84 92 84 L164 84 Q178 84 178 96 L178 226 Q178 238 164 238 L92 238 Q78 238 78 226 Z" fill="#fff4dc"/>
+  </g>
+  <path d="M150 88 L164 88 Q174 88 174 98 L174 224 Q174 234 164 234 L150 234 Z" fill="#f3dfb8"/>
+  <path d="M82 98 Q84 90 96 89 L128 89 Q130 104 122 110 Q118 124 112 112 Q108 104 100 108 Q96 122 90 114 Q84 108 82 98 Z" fill="#fffaf0"/>
+  <rect x="92" y="130" width="10" height="70" rx="5" fill="#ffffff" opacity=".7"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M78 98 Q92 104 100 100 Q104 116 112 116 Q118 116 120 104 Q140 110 156 100 Q160 112 166 108 Q174 104 178 98"/>
+  </g>
+  <path d="M128 84 L128 66" stroke="#4a3426" stroke-width="6" stroke-linecap="round"/>
+  <path d="M128 20 Q150 44 144 58 Q138 72 128 72 Q118 72 112 58 Q106 44 128 20 Z" fill="#ffb648" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 40 Q138 52 134 60 Q131 66 128 66 Q125 66 122 60 Q118 52 128 40 Z" fill="#fff1a8"/>
+</svg>

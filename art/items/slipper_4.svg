@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 줄무늬 파랑 슬리퍼 -->
+  <defs>
+    <clipPath id="strapclip"><path d="M-50 8 Q0 -4 50 8 L48 66 Q0 58 -48 66 Z"/></clipPath>
+    <g id="s">
+      <path d="M0 100 C34 100 42 60 40 20 C38 -20 34 -50 34 -70 C34 -96 18 -104 0 -104 C-18 -104 -34 -96 -34 -70 C-34 -50 -38 -20 -40 20 C-42 60 -34 100 0 100 Z" fill="#5f9be0" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M0 100 C34 100 42 60 40 20 C38 -20 34 -50 34 -70 C34 -96 18 -104 0 -104 C-18 -104 -34 -96 -34 -70 C-34 -50 -38 -20 -40 20 C-42 60 -34 100 0 100 Z" fill="#e4f1ff" transform="translate(0 -4) scale(.8 .9)"/>
+      <path d="M14 -84 Q26 -76 28 -56 C30 -20 32 30 26 70 Q20 86 10 90 Q22 40 14 -84 Z" fill="#cfe3fb"/>
+      <ellipse cx="-14" cy="-60" rx="5" ry="14" fill="#fff" opacity=".9"/>
+      <path d="M-50 8 Q0 -4 50 8 L48 66 Q0 58 -48 66 Z" fill="#8ec5ff"/>
+      <g clip-path="url(#strapclip)">
+        <rect x="-60" y="18" width="120" height="13" fill="#fffaf0"/>
+        <rect x="-60" y="42" width="120" height="13" fill="#fffaf0"/>
+        <rect x="26" y="-10" width="40" height="90" fill="#000" opacity=".1"/>
+      </g>
+      <path d="M-50 8 Q0 -4 50 8 L48 66 Q0 58 -48 66 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <use href="#s" transform="translate(74 130) rotate(-3)"/>
+  <use href="#s" transform="translate(182 130) rotate(3)"/>
+</svg>

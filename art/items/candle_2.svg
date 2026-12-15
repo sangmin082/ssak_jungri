@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 유리병 캔들 -->
+  <path d="M68 112 L188 112 L188 220 Q188 238 170 238 L86 238 Q68 238 68 220 Z" fill="#d8f0ff"/>
+  <path d="M164 116 L184 116 L184 220 Q184 234 170 234 L164 234 Z" fill="#b9e0f7"/>
+  <path d="M78 136 L178 136 L178 216 Q178 228 166 228 L90 228 Q78 228 78 216 Z" fill="#c7a6ff"/>
+  <path d="M156 140 L174 140 L174 216 Q174 224 166 224 L156 224 Z" fill="#a98be6"/>
+  <path d="M78 136 L178 136 L178 216 Q178 228 166 228 L90 228 Q78 228 78 216 Z" fill="none" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="98" y="164" width="60" height="44" rx="10" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+  <path d="M128 198 C108 186 110 170 120 171 Q125 171 128 178 Q131 171 136 171 C146 170 148 186 128 198 Z" fill="#ff8f8f" stroke="#4a3426" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="80" y="122" width="9" height="86" rx="4.5" fill="#ffffff" opacity=".8"/>
+  <path d="M68 112 L188 112 L188 220 Q188 238 170 238 L86 238 Q68 238 68 220 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M128 136 L128 104" stroke="#4a3426" stroke-width="6" stroke-linecap="round"/>
+  <rect x="60" y="96" width="136" height="22" rx="11" fill="#ffb3c7" stroke="#4a3426" stroke-width="7"/>
+  <rect x="160" y="100" width="30" height="14" rx="7" fill="#ee96ad"/>
+  <rect x="70" y="101" width="26" height="7" rx="3.5" fill="#ffffff" opacity=".8"/>
+  <path d="M128 28 Q154 58 148 76 Q142 94 128 94 Q114 94 108 76 Q102 58 128 28 Z" fill="#ffb648" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 52 Q140 66 136 76 Q133 84 128 84 Q123 84 120 76 Q116 66 128 52 Z" fill="#fff1a8"/>
+</svg>

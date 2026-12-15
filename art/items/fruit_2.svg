@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 초록 서양배 -->
+  <path d="M128 50 Q126 34 138 20" stroke="#4a3426" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <path d="M128 50 Q126 34 138 20" stroke="#a5703f" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M134 34 Q112 10 80 22 Q100 50 134 34 Z" fill="#8fd3b6" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M126 32 Q106 26 92 26" stroke="#4a3426" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M128 42 C152 42 154 74 162 96 C178 124 202 150 198 190 C194 226 162 238 128 238 C94 238 62 226 58 190 C54 150 78 124 94 96 C102 74 104 42 128 42 Z" fill="#c4e07a"/>
+  <path d="M150 58 C156 76 158 92 166 104 C182 128 198 154 193 190 C189 222 160 233 128 233 C172 220 196 160 150 58 Z" fill="#a6c95c"/>
+  <ellipse cx="94" cy="160" rx="10" ry="24" fill="#fff" opacity=".7" transform="rotate(15 94 160)"/>
+  <circle cx="110" cy="82" r="5" fill="#fff" opacity=".6"/>
+  <ellipse cx="158" cy="196" rx="14" ry="9" fill="#ffaa8f" opacity=".6"/>
+  <path d="M128 42 C152 42 154 74 162 96 C178 124 202 150 198 190 C194 226 162 238 128 238 C94 238 62 226 58 190 C54 150 78 124 94 96 C102 74 104 42 128 42 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 라떼 유리잔 -->
+  <path d="M140 66 L162 18 L190 22" fill="none" stroke="#4a3426" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 66 L162 18 L190 22" fill="none" stroke="#ff8fb3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 54 L178 54 L168 222 Q167 238 150 238 L106 238 Q89 238 88 222 Z" fill="#e3f4ff"/>
+  <path d="M84 128 L172 128 L167 218 Q166 230 152 230 L104 230 Q90 230 89 218 Z" fill="#c08a5e"/>
+  <path d="M82 96 Q104 104 128 96 Q152 88 174 96 L172 130 Q150 122 128 130 Q106 138 84 130 Z" fill="#fff4dc"/>
+  <path d="M82 76 L174 76 L174 96 Q152 88 128 96 Q104 104 82 96 Z" fill="#ffffff"/>
+  <path d="M152 132 L170 132 L166 218 Q165 228 152 228 L146 228 Q156 190 152 132 Z" fill="#a8734a"/>
+  <rect x="92" y="140" width="8" height="70" rx="4" fill="#fff" opacity=".6"/>
+  <rect x="88" y="64" width="8" height="40" rx="4" fill="#fff" opacity=".9"/>
+  <g fill="none" stroke="#4a3426" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 96 Q104 104 128 96 Q152 88 174 96"/>
+    <path d="M84 130 Q106 138 128 130 Q150 122 172 130"/>
+  </g>
+  <path d="M78 54 L178 54 L168 222 Q167 238 150 238 L106 238 Q89 238 88 222 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M74 54 L182 54" stroke="#4a3426" stroke-width="7" stroke-linecap="round"/>
+</svg>

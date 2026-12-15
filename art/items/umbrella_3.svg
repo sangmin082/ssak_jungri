@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 노란 오리 어린이 우산 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="rotate(-10 128 200)">
+  <rect x="123" y="120" width="10" height="64" rx="3" fill="#ddd6c8" stroke="#4a3426" stroke-width="5"/>
+  <path d="M36 126 Q32 40 128 36 Q224 40 220 126 Q198 150 174 126 Q151 150 128 126 Q105 150 82 126 Q58 150 36 126 Z" fill="#ffd36e"/>
+  <path d="M174 126 Q182 70 148 40 Q222 48 220 126 Q198 150 174 126 Z" fill="#f0b94a"/>
+  <path d="M46 122 Q58 138 72 128 M92 128 Q105 140 118 128 M138 128 Q151 140 164 128" fill="none" stroke="#fff4dc" stroke-width="5"/>
+  <path d="M54 92 Q62 60 96 48" fill="none" stroke="#fff" stroke-width="7" opacity=".75"/>
+  <path d="M128 38 Q100 70 82 126 M128 38 Q156 70 174 126 M128 38 L128 126" fill="none" stroke="#4a3426" stroke-width="4"/>
+  <path d="M36 126 Q32 40 128 36 Q224 40 220 126 Q198 150 174 126 Q151 150 128 126 Q105 150 82 126 Q58 150 36 126 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="28" r="7" fill="#ff9f5a" stroke="#4a3426" stroke-width="5"/>
+  <path d="M118 174 Q114 160 124 162 Q122 150 132 156" fill="none" stroke="#4a3426" stroke-width="5"/>
+  <circle cx="128" cy="204" r="32" fill="#ffe27a"/>
+  <path d="M150 181 A32 32 0 0 1 128 236 Q162 218 150 181 Z" fill="#f0c24a"/>
+  <circle cx="114" cy="192" r="6" fill="#fff" opacity=".8"/>
+  <circle cx="128" cy="204" r="32" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M154 200 Q178 192 190 203 Q180 218 154 214 Z" fill="#ff9f5a" stroke="#4a3426" stroke-width="5"/>
+  <path d="M156 207 L186 207" stroke="#4a3426" stroke-width="3"/>
+  <circle cx="140" cy="196" r="5" fill="#4a3426"/>
+  <circle cx="141.7" cy="194.3" r="1.5" fill="#fff"/>
+  <ellipse cx="132" cy="212" rx="7" ry="4" fill="#ff9f9f" opacity=".8"/>
+  </g>
+</svg>

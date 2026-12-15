@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 행잉 스킨답서스 -->
+  <defs>
+    <g id="hl">
+      <path d="M0 18 C-24 6 -22 -18 -7 -17 Q0 -16 0 -10 Q0 -16 7 -17 C22 -18 24 6 0 18 Z" fill="#a9d86e"/>
+      <path d="M0 18 C12 10 18 0 16 -10 Q20 2 0 18 Z" fill="#8cbf52"/>
+      <path d="M0 18 C-24 6 -22 -18 -7 -17 Q0 -16 0 -10 Q0 -16 7 -17 C22 -18 24 6 0 18 Z" fill="none" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="-8" cy="-6" rx="3" ry="5" fill="#fff" opacity=".7"/>
+    </g>
+  </defs>
+  <g stroke="#4a3426" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M128 30 L76 110"/>
+    <path d="M128 30 L180 110"/>
+    <path d="M128 30 L128 106"/>
+  </g>
+  <circle cx="128" cy="22" r="10" fill="none" stroke="#4a3426" stroke-width="6"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M88 150 Q62 180 74 230"/>
+    <path d="M168 150 Q196 176 180 222"/>
+    <path d="M118 160 Q112 190 122 204"/>
+  </g>
+  <g stroke="#5fa560" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M88 150 Q62 180 74 230"/>
+    <path d="M168 150 Q196 176 180 222"/>
+    <path d="M118 160 Q112 190 122 204"/>
+  </g>
+  <use href="#hl" transform="translate(76 166) rotate(30)"/>
+  <use href="#hl" transform="translate(68 196) rotate(-20)"/>
+  <use href="#hl" transform="translate(78 226) rotate(10) scale(1.1)"/>
+  <use href="#hl" transform="translate(186 172) rotate(-30)"/>
+  <use href="#hl" transform="translate(186 204) rotate(20) scale(1.1)"/>
+  <use href="#hl" transform="translate(118 196) rotate(10)"/>
+  <use href="#hl" transform="translate(92 84) rotate(-30) scale(1.1)"/>
+  <use href="#hl" transform="translate(128 78) scale(1.15)"/>
+  <use href="#hl" transform="translate(164 84) rotate(30) scale(1.1)"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round">
+    <path d="M70 104 L186 104 Q186 160 128 162 Q70 160 70 104 Z" fill="#fff4dc"/>
+  </g>
+  <path d="M160 108 L182 108 Q180 150 136 158 Q168 140 160 108 Z" fill="#f3dfb8"/>
+  <path d="M84 116 Q88 136 102 146" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9"/>
+  <path d="M74 126 Q128 140 182 126" stroke="#8ec5ff" stroke-width="7" fill="none"/>
+  <use href="#hl" transform="translate(84 118) rotate(-40)"/>
+  <use href="#hl" transform="translate(172 116) rotate(40)"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 흰색 에어컨 리모컨 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(14 128 236)"><path d="M82 60 Q82 32 128 30 Q174 32 174 60 L174 218 Q174 238 154 238 L102 238 Q82 238 82 218 Z" fill="#ddd6c8" stroke="#4a3426" stroke-width="7"/><path d="M82 60 Q82 32 128 30 Q168 32 168 60 L168 214 Q168 230 150 230 L102 230 Q82 230 82 214 Z" fill="#fbf8f1"/><rect x="98" y="52" width="60" height="44" rx="8" fill="#bfe8d4" stroke="#4a3426" stroke-width="5"/><path d="M108 64 L108 84 M116 64 L116 84 M126 74 L148 74" stroke="#5aa786" stroke-width="6"/><path d="M137 64 L137 84" stroke="#5aa786" stroke-width="6"/><circle cx="128" cy="126" r="17" fill="#8ec5ff" stroke="#4a3426" stroke-width="5"/><circle cx="122.9" cy="120.9" r="5.1" fill="#fff" opacity=".6"/><rect x="98" y="158" width="26" height="40" rx="13" fill="#ffb3a6" stroke="#4a3426" stroke-width="5"/><rect x="132" y="158" width="26" height="40" rx="13" fill="#ffb3a6" stroke="#4a3426" stroke-width="5"/><path d="M104 170 L118 170 M111 163 L111 177 M138 186 L152 186" fill="none" stroke="#4a3426" stroke-width="4"/><rect x="100" y="210" width="56" height="10" rx="5" fill="#ddd6c8"/><rect x="90" y="62" width="7" height="60" rx="3.5" fill="#fff" opacity=".9"/></g>
+  </g>
+</svg>

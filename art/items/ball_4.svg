@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 테니스공 -->
+  <defs><clipPath id="c"><circle cx="128" cy="144" r="91"/></clipPath></defs>
+  <circle cx="128" cy="144" r="94" fill="#e6ef5a"/>
+  <path d="M190 74 A94 94 0 0 1 128 238 A94 94 0 0 0 208 158 Z" fill="#cdd844"/>
+  <g fill="none" stroke-linecap="round" clip-path="url(#c)">
+    <path d="M48 76 Q124 144 48 212" stroke="#4a3426" stroke-width="20"/>
+    <path d="M208 76 Q132 144 208 212" stroke="#4a3426" stroke-width="20"/>
+    <path d="M48 76 Q124 144 48 212" stroke="#fffaf0" stroke-width="8"/>
+    <path d="M208 76 Q132 144 208 212" stroke="#fffaf0" stroke-width="8"/>
+  </g>
+  <circle cx="128" cy="144" r="94" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M92 70 A80 80 0 0 1 128 60" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+</svg>

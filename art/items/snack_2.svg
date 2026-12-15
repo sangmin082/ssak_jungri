@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 반쯤 깐 초콜릿 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="rotate(10 128 238)">
+  <path d="M78 140 L78 48 Q78 30 96 30 L136 30 A15 15 0 0 0 158 40 A15 15 0 0 0 178 58 L178 140 Z" fill="#a0694a"/>
+  <path d="M150 48 L172 58 L174 140 L150 140 Z" fill="#87553a"/>
+  <g fill="#b47b55" stroke="#87553a" stroke-width="3">
+    <rect x="90" y="44" width="34" height="34" rx="6"/><rect x="132" y="62" width="34" height="18" rx="6"/>
+    <rect x="90" y="90" width="34" height="34" rx="6"/><rect x="132" y="90" width="34" height="34" rx="6"/>
+  </g>
+  <rect x="95" y="49" width="8" height="18" rx="4" fill="#fff" opacity=".5"/>
+  <path d="M78 140 L78 48 Q78 30 96 30 L136 30 A15 15 0 0 0 158 40 A15 15 0 0 0 178 58 L178 140 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M70 160 L70 130 L82 140 L94 126 L106 140 L118 126 L130 140 L142 126 L154 140 L166 126 L178 140 L186 128 L186 160 Z" fill="#e6e6ee" stroke="#4a3426" stroke-width="6"/>
+  <path d="M150 140 L166 126 L178 140 L186 128 L186 160 L150 160 Z" fill="#c9c9d6"/>
+  <path d="M64 162 Q64 150 76 150 L180 150 Q192 150 192 162 L192 226 Q192 238 180 238 L76 238 Q64 238 64 226 Z" fill="#8fd3b6"/>
+  <path d="M166 154 L180 154 Q188 154 188 164 L188 224 Q188 234 178 234 L150 234 Q170 210 166 154 Z" fill="#6fbb98"/>
+  <rect x="74" y="160" width="8" height="50" rx="4" fill="#fff" opacity=".75"/>
+  <path d="M64 176 L192 176 M64 214 L192 214" stroke="#fff4dc" stroke-width="6" opacity=".9"/>
+  <path d="M128 208 C108 196 110 178 120 179 Q125 179 128 186 Q131 179 136 179 C146 178 148 196 128 208 Z" fill="#ff8fb0" stroke="#4a3426" stroke-width="4"/>
+  <path d="M64 162 Q64 150 76 150 L180 150 Q192 150 192 162 L192 226 Q192 238 180 238 L76 238 Q64 238 64 226 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

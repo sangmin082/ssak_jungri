@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 보라 별 쿠션 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(8 128 140)"><path d="M50 46 Q128 62 206 42 Q222 40 220 56 Q208 136 222 214 Q224 230 208 228 Q128 214 48 232 Q32 234 34 218 Q50 138 36 60 Q34 44 50 46 Z" fill="#a988e8" stroke="#4a3426" stroke-width="7"/><path d="M50 46 Q128 62 206 42 Q222 40 220 56 Q208 136 222 214 Q224 230 208 228 Q128 214 48 232 Q32 234 34 218 Q50 138 36 60 Q34 44 50 46 Z" fill="#c7a6ff" transform="translate(6.4 7.4) scale(0.88)"/><path d="M128 86 L143.3 119 L179.4 123.3 L152.7 148 L159.7 183.7 L128 166 L96.3 183.7 L103.3 148 L76.6 123.3 L112.7 119 Z" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/><ellipse cx="114" cy="122" rx="7" ry="4" fill="#fff" opacity=".8" transform="rotate(-40 114 122)"/><circle cx="70" cy="190" r="7" fill="#fff4dc"/><circle cx="190" cy="84" r="7" fill="#fff4dc"/><circle cx="186" cy="194" r="5" fill="#fff4dc"/><circle cx="74" cy="104" r="5" fill="#fff4dc"/><path d="M50 46 Q128 62 206 42 Q222 40 220 56 Q208 136 222 214 Q224 230 208 228 Q128 214 48 232 Q32 234 34 218 Q50 138 36 60 Q34 44 50 46 Z" fill="none" stroke="#4a3426" stroke-width="7"/><ellipse cx="70" cy="76" rx="16" ry="8" fill="#fff" opacity="0.75" transform="rotate(-30 70 76)"/></g>
+  </g>
+</svg>

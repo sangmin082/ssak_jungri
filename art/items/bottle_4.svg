@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 오렌지 주스병 -->
+  <defs>
+    <clipPath id="bottle_4-b"><path d="M108 56 L148 56 L148 74 Q182 90 182 132 L182 222 Q182 238 166 238 L90 238 Q74 238 74 222 L74 132 Q74 90 108 74 Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M108 56 L148 56 L148 74 Q182 90 182 132 L182 222 Q182 238 166 238 L90 238 Q74 238 74 222 L74 132 Q74 90 108 74 Z" fill="#ffb648"/>
+    <g clip-path="url(#bottle_4-b)">
+      <path d="M156 50 L188 50 L188 244 L150 244 Q166 200 164 140 Q162 100 146 86 Z" fill="#f09a2a"/>
+      <rect x="70" y="134" width="116" height="70" fill="#fff4dc"/>
+      <path d="M160 134 L186 134 L186 204 L158 204 Q164 170 160 134 Z" fill="#f3dfb8"/>
+    </g>
+    <path d="M74 134 L182 134 M74 204 L182 204" stroke="#4a3426" stroke-width="5"/>
+    <circle cx="128" cy="169" r="24" fill="#ffa53a" stroke="#4a3426" stroke-width="5"/>
+    <circle cx="128" cy="169" r="16" fill="#ffd27a"/>
+    <path d="M128 155 L128 183 M114 169 L142 169 M118 159 L138 179 M138 159 L118 179" stroke="#ffa53a" stroke-width="3"/>
+    <circle cx="128" cy="169" r="3.5" fill="#fff4dc"/>
+    <path d="M150 150 Q160 140 168 146 Q160 156 150 150 Z" fill="#8ed081" stroke="#4a3426" stroke-width="4"/>
+    <rect x="86" y="100" width="9" height="26" rx="4.5" fill="#fff" opacity=".8"/>
+    <rect x="86" y="212" width="9" height="14" rx="4.5" fill="#fff" opacity=".8"/>
+    <path d="M108 56 L148 56 L148 74 Q182 90 182 132 L182 222 Q182 238 166 238 L90 238 Q74 238 74 222 L74 132 Q74 90 108 74 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    <rect x="100" y="28" width="56" height="32" rx="9" fill="#8ed081" stroke="#4a3426" stroke-width="7"/>
+    <path d="M140 32 L148 32 Q152 32 152 38 L152 52 Q152 56 148 56 L140 56 Z" fill="#6fb863"/>
+    <path d="M114 36 L114 52 M128 36 L128 52 M142 36 L142 52" stroke="#4a3426" stroke-width="4" opacity=".45"/>
+    <path d="M128 28 Q132 10 150 10 Q148 26 128 28 Z" fill="#8ed081" stroke="#4a3426" stroke-width="5"/>
+  </g>
+</svg>

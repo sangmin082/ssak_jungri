@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 하트 통통 양초 -->
+  <path d="M52 128 Q52 112 70 112 L186 112 Q204 112 204 128 L204 222 Q204 238 186 238 L70 238 Q52 238 52 222 Z" fill="#8fd3b6"/>
+  <path d="M174 116 L186 116 Q200 116 200 130 L200 222 Q200 234 186 234 L174 234 Z" fill="#72b99b"/>
+  <path d="M56 126 Q58 116 72 116 L184 116 Q198 116 200 126 Q200 140 192 138 Q186 136 184 150 Q182 164 174 162 Q166 160 166 140 Q160 132 150 138 Q144 142 140 136 Q130 132 120 140 Q118 158 108 160 Q98 160 98 142 Q90 132 80 138 Q76 156 66 154 Q58 150 56 126 Z" fill="#d4f3e5"/>
+  <path d="M128 216 C92 194 96 164 114 166 Q123 166 128 178 Q133 166 142 166 C160 164 164 194 128 216 Z" fill="#ff8f8f" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="114" cy="178" rx="5" ry="7" fill="#fff" opacity=".7"/>
+  <circle cx="78" cy="196" r="7" fill="#ffb3c7"/>
+  <circle cx="178" cy="196" r="7" fill="#ffb3c7"/>
+  <rect x="62" y="170" width="9" height="40" rx="4.5" fill="#ffffff" opacity=".7"/>
+  <path d="M52 128 Q52 112 70 112 L186 112 Q204 112 204 128 L204 222 Q204 238 186 238 L70 238 Q52 238 52 222 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M53 126 Q58 150 66 154 Q76 156 80 138 Q90 132 98 142 Q98 160 108 160 Q118 158 120 140 Q130 132 140 136 Q144 142 150 138 Q160 132 166 140 Q166 160 174 162 Q182 164 184 150 Q186 136 192 138 Q200 140 203 126" fill="none" stroke="#4a3426" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M128 114 L128 96" stroke="#4a3426" stroke-width="6" stroke-linecap="round"/>
+  <path d="M128 26 Q156 58 148 78 Q141 94 128 94 Q115 94 108 78 Q100 58 128 26 Z" fill="#ffb648" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 52 Q140 66 136 76 Q133 84 128 84 Q123 84 120 76 Q116 66 128 52 Z" fill="#fff1a8"/>
+</svg>

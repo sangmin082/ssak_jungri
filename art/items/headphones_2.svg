@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 고양이 귀 헤드폰 -->
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round">
+    <path d="M62 82 L54 22 L106 50 Z" fill="#fffaf0"/>
+    <path d="M194 82 L202 22 L150 50 Z" fill="#fffaf0"/>
+  </g>
+  <path d="M66 66 L62 38 L88 54 Z" fill="#ff9fb8"/>
+  <path d="M190 66 L194 38 L168 54 Z" fill="#ff9fb8"/>
+  <path d="M46 160 L46 128 A82 82 0 0 1 210 128 L210 160" fill="none" stroke="#4a3426" stroke-width="28" stroke-linecap="round"/>
+  <path d="M46 160 L46 128 A82 82 0 0 1 210 128 L210 160" fill="none" stroke="#fffaf0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M176 76 A70 70 0 0 1 204 120" fill="none" stroke="#eadfcd" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="54" cy="188" r="44" fill="#fffaf0"/>
+  <path d="M78 152 A44 44 0 0 1 54 232 A44 44 0 0 0 90 188 Z" fill="#eadfcd"/>
+  <circle cx="54" cy="188" r="44" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="202" cy="188" r="44" fill="#fffaf0"/>
+  <path d="M226 152 A44 44 0 0 1 202 232 A44 44 0 0 0 238 188 Z" fill="#eadfcd"/>
+  <circle cx="202" cy="188" r="44" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <g fill="#ff9fb8" stroke="#4a3426" stroke-width="4">
+    <ellipse cx="54" cy="196" rx="12" ry="10"/>
+    <circle cx="38" cy="178" r="6"/><circle cx="50" cy="170" r="6"/><circle cx="64" cy="172" r="6"/><circle cx="72" cy="184" r="6"/>
+    <ellipse cx="202" cy="196" rx="12" ry="10"/>
+    <circle cx="186" cy="178" r="6"/><circle cx="198" cy="170" r="6"/><circle cx="212" cy="172" r="6"/><circle cx="220" cy="184" r="6"/>
+  </g>
+  <path d="M28 196 A30 30 0 0 1 36 162" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+</svg>

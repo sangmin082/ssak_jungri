@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 꽈배기 초 -->
+  <path d="M184 206 Q214 202 212 220 Q210 232 190 230" fill="none" stroke="#4a3426" stroke-width="7" stroke-linecap="round"/>
+  <path d="M100 72 L156 72 L156 196 L100 196 Z" fill="#ffb3cf"/>
+  <g fill="#ef8fb3">
+    <path d="M100 94 L156 76 L156 94 L100 112 Z"/>
+    <path d="M100 128 L156 110 L156 128 L100 146 Z"/>
+    <path d="M100 162 L156 144 L156 162 L100 180 Z"/>
+    <path d="M100 196 L156 178 L156 196 L100 196 Z"/>
+  </g>
+  <rect x="107" y="84" width="7" height="96" rx="3.5" fill="#ffffff" opacity=".7"/>
+  <path d="M100 196 L100 82 Q100 70 112 70 L144 70 Q156 70 156 82 L156 196" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M128 70 L128 54" stroke="#4a3426" stroke-width="6" stroke-linecap="round"/>
+  <path d="M128 10 Q150 34 144 48 Q138 62 128 62 Q118 62 112 48 Q106 34 128 10 Z" fill="#ffb648" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 30 Q138 42 134 50 Q131 56 128 56 Q125 56 122 50 Q118 42 128 30 Z" fill="#fff1a8"/>
+  <path d="M90 192 L166 192 L156 218 L100 218 Z" fill="#ffd36e" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M146 196 L160 196 L152 214 L144 214 Z" fill="#e8b84a"/>
+  <path d="M46 226 Q46 212 128 212 Q210 212 210 226 Q210 238 128 238 Q46 238 46 226 Z" fill="#ffd36e"/>
+  <path d="M168 216 Q204 218 204 228 Q202 234 160 236 Z" fill="#e8b84a"/>
+  <ellipse cx="80" cy="222" rx="18" ry="4" fill="#ffffff" opacity=".8"/>
+  <path d="M46 226 Q46 212 128 212 Q210 212 210 226 Q210 238 128 238 Q46 238 46 226 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="84" y="184" width="88" height="14" rx="7" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+</svg>

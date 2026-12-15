@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 곰돌이 필통 -->
+  <defs>
+    <clipPath id="pencil_5-c"><path d="M40 150 Q40 116 76 116 L180 116 Q216 116 216 150 L216 206 Q216 238 184 238 L72 238 Q40 238 40 206 Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-14 110 130)">
+      <path d="M98 64 L110 36 L122 64 Z" fill="#f2cfa2" stroke="#4a3426" stroke-width="6"/>
+      <path d="M105 48 L110 36 L115 48 Z" fill="#4a3426"/>
+      <rect x="98" y="64" width="24" height="70" fill="#ffd35c" stroke="#4a3426" stroke-width="7"/>
+      <rect x="114" y="68" width="5" height="62" fill="#f0b23a"/>
+    </g>
+    <g transform="rotate(12 150 130)">
+      <rect x="136" y="48" width="28" height="90" rx="12" fill="#8ec5ff" stroke="#4a3426" stroke-width="7"/>
+      <rect x="154" y="52" width="7" height="80" rx="3" fill="#68a8ea"/>
+      <path d="M164 58 L172 58 L172 96" fill="none" stroke="#4a3426" stroke-width="5"/>
+    </g>
+    <circle cx="70" cy="112" r="24" fill="#f0a0b8" stroke="#4a3426" stroke-width="7"/>
+    <circle cx="70" cy="112" r="11" fill="#fff4dc"/>
+    <circle cx="186" cy="112" r="24" fill="#f0a0b8" stroke="#4a3426" stroke-width="7"/>
+    <circle cx="186" cy="112" r="11" fill="#fff4dc"/>
+    <path d="M40 150 Q40 116 76 116 L180 116 Q216 116 216 150 L216 206 Q216 238 184 238 L72 238 Q40 238 40 206 Z" fill="#ffb8cc"/>
+    <g clip-path="url(#pencil_5-c)">
+      <path d="M190 110 L222 110 L222 244 L150 244 Q196 220 190 110 Z" fill="#f096b0"/>
+    </g>
+    <path d="M44 136 Q128 128 212 136" fill="none" stroke="#4a3426" stroke-width="5"/>
+    <path d="M60 134 L60 140 M74 133 L74 139 M88 132 L88 138 M102 131 L102 137 M116 131 L116 137 M130 131 L130 137 M144 131 L144 137 M158 131 L158 137 M172 132 L172 138 M186 133 L186 139 M200 134 L200 140" stroke="#4a3426" stroke-width="3.5"/>
+    <path d="M196 136 L206 160" stroke="#4a3426" stroke-width="5"/>
+    <rect x="198" y="156" width="16" height="22" rx="7" fill="#ffd35c" stroke="#4a3426" stroke-width="5"/>
+    <circle cx="100" cy="176" r="7" fill="#4a3426"/><circle cx="156" cy="176" r="7" fill="#4a3426"/>
+    <circle cx="102" cy="173" r="2.5" fill="#fff"/><circle cx="158" cy="173" r="2.5" fill="#fff"/>
+    <ellipse cx="128" cy="200" rx="26" ry="19" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+    <ellipse cx="128" cy="193" rx="9" ry="6" fill="#4a3426"/>
+    <path d="M128 198 L128 205 M119 206 Q128 213 137 206" fill="none" stroke="#4a3426" stroke-width="4"/>
+    <ellipse cx="80" cy="198" rx="11" ry="7" fill="#ff8fae"/><ellipse cx="176" cy="198" rx="11" ry="7" fill="#ff8fae"/>
+    <rect x="54" y="150" width="9" height="40" rx="4.5" fill="#fff" opacity=".75"/>
+    <path d="M40 150 Q40 116 76 116 L180 116 Q216 116 216 150 L216 206 Q216 238 184 238 L72 238 Q40 238 40 206 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

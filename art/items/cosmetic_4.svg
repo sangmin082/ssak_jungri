@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 민트 매니큐어 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <rect x="108" y="112" width="40" height="22" rx="4" fill="#e8f8ff" stroke="#4a3426" stroke-width="6"/>
+  <rect x="98" y="26" width="60" height="94" rx="14" fill="#7a6496"/>
+  <rect x="136" y="30" width="18" height="86" rx="8" fill="#655080"/>
+  <rect x="106" y="38" width="9" height="60" rx="4.5" fill="#fff" opacity=".55"/>
+  <rect x="98" y="26" width="60" height="94" rx="14" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M58 156 Q58 130 84 130 L172 130 Q198 130 198 156 L198 212 Q198 238 172 238 L84 238 Q58 238 58 212 Z" fill="#e8f8ff"/>
+  <path d="M70 158 Q70 142 86 142 L170 142 Q186 142 186 158 L186 210 Q186 226 170 226 L86 226 Q70 226 70 210 Z" fill="#8fd3b6"/>
+  <path d="M160 146 L170 146 Q182 146 182 160 L182 208 Q182 222 168 222 L150 222 Q166 196 160 146 Z" fill="#6fbb98"/>
+  <path d="M106 172 L110 182 L120 186 L110 190 L106 200 L102 190 L92 186 L102 182 Z" fill="#fff" opacity=".9"/>
+  <circle cx="138" cy="200" r="4" fill="#fff" opacity=".8"/>
+  <rect x="76" y="150" width="8" height="42" rx="4" fill="#fff" opacity=".85"/>
+  <path d="M58 156 Q58 130 84 130 L172 130 Q198 130 198 156 L198 212 Q198 238 172 238 L84 238 Q58 238 58 212 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

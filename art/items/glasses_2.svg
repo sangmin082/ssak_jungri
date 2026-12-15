@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 검은 사각 안경 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+<defs><clipPath id="glasses2-clip"><rect x="34" y="158" width="76" height="60" rx="9"/><rect x="146" y="158" width="76" height="60" rx="9"/></clipPath></defs>
+<path d="M110 170 L146 170" fill="none" stroke="#4a3426" stroke-width="22"/><path d="M110 170 L146 170" fill="none" stroke="#45414f" stroke-width="10"/>
+<rect x="20" y="144" width="104" height="88" rx="18" fill="#2f2c38" stroke="#4a3426" stroke-width="7"/><rect x="20" y="144" width="98" height="82" rx="16" fill="#45414f"/><rect x="34" y="158" width="76" height="60" rx="9" fill="#eef6ff" stroke="#4a3426" stroke-width="5"/><path d="M54 186 L70 170 M56 202 L84 174" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/><path d="M32 152 L58 152" stroke="#fff" stroke-width="5" opacity=".45"/>
+<rect x="132" y="144" width="104" height="88" rx="18" fill="#2f2c38" stroke="#4a3426" stroke-width="7"/><rect x="132" y="144" width="98" height="82" rx="16" fill="#45414f"/><rect x="146" y="158" width="76" height="60" rx="9" fill="#eef6ff" stroke="#4a3426" stroke-width="5"/><path d="M166 186 L182 170 M168 202 L196 174" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/><path d="M144 152 L170 152" stroke="#fff" stroke-width="5" opacity=".45"/>
+<g clip-path="url(#glasses2-clip)"><path d="M22 186 L228 208 Q238 210 236 222 M234 186 L28 208 Q18 210 20 222" fill="none" stroke="#4a3426" stroke-width="15"/><path d="M22 186 L228 208 Q238 210 236 222 M234 186 L28 208 Q18 210 20 222" fill="none" stroke="#6b6878" stroke-width="6"/></g>
+<rect x="34" y="158" width="76" height="60" rx="9" fill="#e4f3ff" opacity=".5" stroke="#4a3426" stroke-width="5"/><path d="M54 186 L70 170 M56 202 L84 174" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/>
+<rect x="146" y="158" width="76" height="60" rx="9" fill="#e4f3ff" opacity=".5" stroke="#4a3426" stroke-width="5"/><path d="M166 186 L182 170 M168 202 L196 174" stroke="#fff" stroke-width="7" opacity=".85" fill="none"/>
+  </g>
+</svg>

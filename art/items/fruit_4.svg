@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 오렌지와 한 조각 -->
+  <g transform="translate(-7 0)">
+  <circle cx="110" cy="126" r="80" fill="#ffb648"/>
+  <path d="M168 70 A76 76 0 0 1 110 202 Q176 172 168 70 Z" fill="#f2962f"/>
+  <ellipse cx="66" cy="96" rx="10" ry="22" fill="#fff" opacity=".75" transform="rotate(30 66 96)"/>
+  <g fill="#e08626" opacity=".7">
+    <circle cx="88" cy="150" r="3.5"/><circle cx="120" cy="170" r="3.5"/><circle cx="104" cy="118" r="3.5"/><circle cx="140" cy="104" r="3.5"/><circle cx="72" cy="176" r="3.5"/>
+  </g>
+  <circle cx="110" cy="126" r="80" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M110 48 Q130 24 162 30 Q150 58 110 48 Z" fill="#8fd3b6" stroke="#4a3426" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="110" cy="48" r="6" fill="#7a5638" stroke="#4a3426" stroke-width="4"/>
+  <path d="M130 236 A56 56 0 0 1 242 236 Z" fill="#ffb648" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M146 232 A40 40 0 0 1 226 232 Z" fill="#ffe08f" stroke="#ffd06a" stroke-width="2"/>
+  <g stroke="#ffb648" stroke-width="5" stroke-linecap="round">
+    <path d="M186 228 L186 196"/>
+    <path d="M186 228 L162 208"/>
+    <path d="M186 228 L210 208"/>
+  </g>
+  <circle cx="186" cy="230" r="5" fill="#fff4dc"/>
+  <path d="M146 232 A40 40 0 0 1 226 232" fill="none" stroke="#4a3426" stroke-width="4"/>
+  <path d="M150 214 Q156 198 170 192" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+  </g>
+</svg>

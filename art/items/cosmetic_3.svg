@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 분홍 향수병 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="translate(8 0)">
+  <path d="M120 80 Q92 58 64 70" fill="none" stroke="#4a3426" stroke-width="14"/>
+  <path d="M120 80 Q92 58 64 70" fill="none" stroke="#ff8fb0" stroke-width="5"/>
+  <path d="M50 108 L44 132 M50 108 L50 134 M50 108 L56 132" stroke="#4a3426" stroke-width="5"/>
+  <path d="M50 108 L44 130 M50 108 L50 132 M50 108 L56 130" stroke="#ffd36e" stroke-width="2"/>
+  <ellipse cx="50" cy="80" rx="22" ry="27" fill="#ff8fb0"/>
+  <path d="M64 60 Q78 84 60 105 Q54 108 50 107 Q70 86 64 60 Z" fill="#e8769a"/>
+  <ellipse cx="42" cy="70" rx="5" ry="9" fill="#fff" opacity=".75"/>
+  <ellipse cx="50" cy="80" rx="22" ry="27" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="110" y="66" width="36" height="28" rx="7" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <rect x="104" y="90" width="48" height="24" rx="6" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <rect x="134" y="94" width="13" height="16" rx="3" fill="#f0b94a"/>
+  <path d="M70 140 Q70 110 100 110 L156 110 Q186 110 186 140 L186 208 Q186 238 156 238 L100 238 Q70 238 70 208 Z" fill="#ffc9d8"/>
+  <path d="M80 150 L176 150 L176 206 Q176 228 154 228 L102 228 Q80 228 80 206 Z" fill="#ff9fbc"/>
+  <path d="M164 114 Q184 118 184 140 L184 208 Q184 234 156 234 L140 234 Q172 214 164 114 Z" fill="#ee86a8" opacity=".8"/>
+  <rect x="82" y="120" width="9" height="56" rx="4.5" fill="#fff" opacity=".85"/>
+  <path d="M128 208 C106 195 108 177 119 178 Q125 178 128 186 Q131 178 137 178 C148 177 150 195 128 208 Z" fill="#fff4dc" stroke="#4a3426" stroke-width="4"/>
+  <path d="M70 140 Q70 110 100 110 L156 110 Q186 110 186 140 L186 208 Q186 238 156 238 L100 238 Q70 238 70 208 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

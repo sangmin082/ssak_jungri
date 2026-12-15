@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 물방울무늬 머그 -->
+  <path d="M164 104 Q216 98 214 146 Q212 192 160 194" fill="none" stroke="#4a3426" stroke-width="32" stroke-linecap="round"/>
+  <path d="M164 104 Q216 98 214 146 Q212 192 160 194" fill="none" stroke="#ff8f8f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M38 70 L172 70 L166 218 Q165 238 144 238 L66 238 Q45 238 44 218 Z" fill="#ff8f8f"/>
+  <path d="M146 74 L168 74 L162 218 Q161 234 144 234 L136 234 Q148 200 146 74 Z" fill="#ea7171"/>
+  <g fill="#fff4dc">
+    <circle cx="70" cy="110" r="11"/><circle cx="118" cy="104" r="11"/><circle cx="94" cy="148" r="11"/>
+    <circle cx="142" cy="146" r="11"/><circle cx="70" cy="190" r="11"/><circle cx="118" cy="194" r="11"/><circle cx="154" cy="104" r="9"/>
+  </g>
+  <rect x="50" y="128" width="9" height="40" rx="4.5" fill="#fff" opacity=".7"/>
+  <path d="M38 70 L172 70 L166 218 Q165 238 144 238 L66 238 Q45 238 44 218 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="105" cy="70" rx="67" ry="16" fill="#ff8f8f" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="105" cy="72" rx="54" ry="9" fill="#a0694a"/>
+  <ellipse cx="90" cy="70" rx="16" ry="3" fill="#fff" opacity=".5"/>
+</svg>

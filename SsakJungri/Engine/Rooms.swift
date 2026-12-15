@@ -1,0 +1,136 @@
+import Foundation
+
+/// 물건을 놓을 수 있는 자리. 물건의 바닥 가운데 점이 이 사각형 안에 온다 (방 단위, 너비 1000 × 높이 1350).
+public struct Surface: Sendable {
+    public let x0, x1, y0, y1: Double
+    /// 자리 고를 때의 비중 (넓을수록 크게)
+    public let weight: Double
+    /// 물건 크기 배율 (선반·창턱처럼 높은 곳은 조금 작게)
+    public let scale: Double
+}
+
+/// 꾸미기 한 칸: 스타일 0은 낡은 상태, 1...3은 고를 수 있는 스타일
+public struct DecorSlot: Sendable {
+    public let id: String
+    public let name: String
+    public let cost: Int
+    public let styleNames: [String]
+
+    public func art(room: String, style: Int) -> String { "room_\(room)_\(id)_\(style)" }
+}
+
+public struct Room: Sendable {
+    public let id: String
+    public let name: String
+    public let owner: String
+    /// 그리는 순서 (뒤 → 앞)
+    public let layers: [String]
+    /// 꾸미는 순서
+    public let slots: [DecorSlot]
+    public let surfaces: [Surface]
+
+    public static let width = 1000.0
+    public static let height = 1350.0
+
+    public var totalCost: Int { slots.reduce(0) { $0 + $1.cost } }
+    /// 방마다 배치가 달라지게 씨앗에 섞는 값 (첫 방은 0)
+    public var seedSalt: UInt64 {
+        id == "living" ? 0 : id.utf8.reduce(UInt64(1469598103934665603)) { ($0 ^ UInt64($1)) &* 1099511628211 }
+    }
+    public func slot(_ id: String) -> DecorSlot? { slots.first { $0.id == id } }
+}
+
+public enum Rooms {
+    public static let living = Room(
+        id: "living",
+        name: "자취방 거실",
+        owner: "막 이사 온 하루",
+        layers: ["wall", "floor", "window", "frame", "shelf", "lamp", "sofa", "plant", "rug", "table"],
+        slots: [
+            DecorSlot(id: "sofa", name: "소파", cost: 2, styleNames: ["하늘색", "개나리", "벨벳 핑크"]),
+            DecorSlot(id: "table", name: "탁자", cost: 2, styleNames: ["원목", "하얀 원형", "민트 서랍"]),
+            DecorSlot(id: "wall", name: "벽지", cost: 3, styleNames: ["크림 줄무늬", "민트 물방울", "핑크 꽃"]),
+            DecorSlot(id: "floor", name: "바닥", cost: 3, styleNames: ["원목 마루", "헤링본", "체크 타일"]),
+            DecorSlot(id: "window", name: "커튼", cost: 2, styleNames: ["핑크", "체크 노랑", "라일락 전구"]),
+            DecorSlot(id: "rug", name: "러그", cost: 3, styleNames: ["동그란 베이지", "민트 줄무늬", "우주"]),
+            DecorSlot(id: "lamp", name: "스탠드", cost: 2, styleNames: ["크림 갓", "삼각대", "버섯"]),
+            DecorSlot(id: "frame", name: "액자", cost: 2, styleNames: ["하트", "산", "고양이"]),
+            DecorSlot(id: "shelf", name: "선반", cost: 3, styleNames: ["하얀 선반", "아이비", "알전구"]),
+            DecorSlot(id: "plant", name: "큰 화분", cost: 3, styleNames: ["고무나무", "산세베리아", "야자"]),
+        ],
+        surfaces: [
+            Surface(x0: 620, x1: 880, y0: 428, y1: 432, weight: 0.5, scale: 0.85),  // 선반 위
+            Surface(x0: 110, x1: 380, y0: 446, y1: 450, weight: 0.5, scale: 0.85),  // 창턱
+            Surface(x0: 220, x1: 780, y0: 770, y1: 805, weight: 2.2, scale: 1.0),   // 소파 위
+            Surface(x0: 120, x1: 880, y0: 950, y1: 985, weight: 2.0, scale: 1.0),   // 소파 앞 바닥
+            Surface(x0: 300, x1: 700, y0: 990, y1: 1005, weight: 1.6, scale: 0.95), // 탁자 위
+            Surface(x0: 40, x1: 250, y0: 1060, y1: 1330, weight: 1.6, scale: 1.05), // 왼쪽 바닥
+            Surface(x0: 750, x1: 960, y0: 1060, y1: 1330, weight: 1.6, scale: 1.05), // 오른쪽 바닥
+            Surface(x0: 250, x1: 750, y0: 1215, y1: 1335, weight: 1.8, scale: 1.05), // 탁자 앞 바닥
+        ]
+    )
+
+    public static let bedroom = Room(
+        id: "bedroom",
+        name: "대학생 침실",
+        owner: "꿈 많은 대학생 소라",
+        layers: ["wall", "floor", "window", "frame", "wardrobe", "desk", "bed", "lamp", "rug", "plant"],
+        slots: [
+            DecorSlot(id: "bed", name: "침대", cost: 3, styleNames: ["핑크 하트", "별무늬 이불", "체크 퀼트"]),
+            DecorSlot(id: "wall", name: "벽지", cost: 3, styleNames: ["별밤 라벤더", "구름 하늘", "복숭아 체크"]),
+            DecorSlot(id: "floor", name: "바닥", cost: 3, styleNames: ["꿀색 마루", "화이트 우드", "다이아 타일"]),
+            DecorSlot(id: "wardrobe", name: "옷장", cost: 3, styleNames: ["화이트 골드", "민트 하트", "라일락 아치"]),
+            DecorSlot(id: "desk", name: "책상", cost: 2, styleNames: ["원목 크림", "화이트 핑크", "하늘 노랑"]),
+            DecorSlot(id: "window", name: "커튼", cost: 2, styleNames: ["레이스", "밤하늘 별", "민트 가랜드"]),
+            DecorSlot(id: "rug", name: "러그", cost: 3, styleNames: ["동그란 크림", "구름", "별"]),
+            DecorSlot(id: "lamp", name: "무드등", cost: 2, styleNames: ["버섯 램프", "달 무드등", "구름 조명"]),
+            DecorSlot(id: "frame", name: "액자", cost: 2, styleNames: ["달과 별", "폴라로이드", "무지개"]),
+            DecorSlot(id: "plant", name: "화분", cost: 2, styleNames: ["몬스테라", "선인장", "튤립"]),
+        ],
+        surfaces: [
+            Surface(x0: 45, x1: 180, y0: 158, y1: 162, weight: 0.5, scale: 0.85),    // 옷장 위
+            Surface(x0: 745, x1: 925, y0: 396, y1: 400, weight: 0.5, scale: 0.85),   // 창턱
+            Surface(x0: 770, x1: 950, y0: 548, y1: 553, weight: 1.2, scale: 0.9),    // 책상 위
+            Surface(x0: 292, x1: 326, y0: 578, y1: 582, weight: 0.5, scale: 0.85),   // 협탁 위
+            Surface(x0: 370, x1: 690, y0: 785, y1: 880, weight: 2.3, scale: 1.0),    // 침대 이불 위
+            Surface(x0: 45, x1: 250, y0: 765, y1: 860, weight: 1.4, scale: 1.0),     // 옷장·협탁 앞 바닥
+            Surface(x0: 800, x1: 940, y0: 920, y1: 1320, weight: 2.0, scale: 1.05),  // 오른쪽 바닥
+            Surface(x0: 290, x1: 740, y0: 1060, y1: 1320, weight: 3.2, scale: 1.05), // 침대 앞 바닥
+        ]
+    )
+
+    public static let kitchen = Room(
+        id: "kitchen",
+        name: "할머니 주방",
+        owner: "요리하는 할머니 순자",
+        layers: ["wall", "floor", "rug", "window", "cabinet", "counter", "fridge", "shelf", "table", "lamp"],
+        slots: [
+            DecorSlot(id: "counter", name: "조리대", cost: 3, styleNames: ["원목 상판", "민트 대리석", "체리 레몬"]),
+            DecorSlot(id: "fridge", name: "냉장고", cost: 3, styleNames: ["민트 레트로", "딸기 우유", "하늘 스티커"]),
+            DecorSlot(id: "wall", name: "타일 벽", cost: 3, styleNames: ["크림 서브웨이", "하늘 꽃타일", "레몬 체크"]),
+            DecorSlot(id: "table", name: "식탁", cost: 2, styleNames: ["깅엄 식탁보", "민트 런너", "레이스 원목"]),
+            DecorSlot(id: "floor", name: "바닥", cost: 3, styleNames: ["원목 마루", "테라코타 타일", "하늘 다이아"]),
+            DecorSlot(id: "window", name: "카페 커튼", cost: 2, styleNames: ["빨간 깅엄", "레몬 레이스", "민트 꽃무늬"]),
+            DecorSlot(id: "cabinet", name: "찬장", cost: 2, styleNames: ["크림 원목", "민트 유리문", "핑크 하트"]),
+            DecorSlot(id: "lamp", name: "펜던트 등", cost: 2, styleNames: ["라탄 돔", "법랑 갓", "튤립"]),
+            DecorSlot(id: "rug", name: "러그", cost: 3, styleNames: ["무지개 땋은 러그", "줄무늬 러그", "꽃잎 러그"]),
+            DecorSlot(id: "shelf", name: "선반", cost: 2, styleNames: ["원목 컵걸이", "허브 다발", "하트 가랜드"]),
+        ],
+        surfaces: [
+            Surface(x0: 290, x1: 570, y0: 388, y1: 392, weight: 0.6, scale: 0.85),   // 창턱
+            Surface(x0: 625, x1: 745, y0: 246, y1: 250, weight: 0.4, scale: 0.85),   // 선반 윗칸
+            Surface(x0: 625, x1: 745, y0: 406, y1: 410, weight: 0.4, scale: 0.85),   // 선반 아랫칸
+            Surface(x0: 805, x1: 950, y0: 168, y1: 172, weight: 0.5, scale: 0.85),   // 냉장고 위
+            Surface(x0: 30, x1: 300, y0: 525, y1: 535, weight: 1.2, scale: 0.95),    // 조리대 왼쪽
+            Surface(x0: 545, x1: 760, y0: 525, y1: 535, weight: 1.0, scale: 0.95),   // 조리대 오른쪽
+            Surface(x0: 345, x1: 655, y0: 998, y1: 1008, weight: 1.5, scale: 0.95),  // 식탁 위
+            Surface(x0: 40, x1: 350, y0: 805, y1: 850, weight: 1.2, scale: 1.0),     // 조리대 앞 바닥
+            Surface(x0: 650, x1: 960, y0: 805, y1: 850, weight: 1.0, scale: 1.0),    // 냉장고 앞 바닥
+            Surface(x0: 40, x1: 150, y0: 920, y1: 1330, weight: 1.3, scale: 1.05),   // 왼쪽 바닥
+            Surface(x0: 850, x1: 960, y0: 920, y1: 1330, weight: 1.3, scale: 1.05),  // 오른쪽 바닥
+            Surface(x0: 230, x1: 770, y0: 1250, y1: 1335, weight: 1.7, scale: 1.05), // 식탁 앞 바닥
+        ]
+    )
+
+    public static let all: [Room] = [living, bedroom, kitchen]
+}

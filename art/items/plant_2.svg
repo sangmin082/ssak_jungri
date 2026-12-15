@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 몬스테라 화분 -->
+  <defs>
+    <path id="leaf" d="M0 40 Q-12 30 -22 36 Q-40 34 -46 18 L-16 10 L-48 2 Q-50 -14 -42 -24 L-14 -12 L-34 -38 Q-20 -52 0 -54 Q20 -52 34 -38 L14 -12 L42 -24 Q50 -14 48 2 L16 10 L46 18 Q40 34 22 36 Q12 30 0 40 Z"/>
+    <g id="mleaf">
+      <use href="#leaf" fill="#6cc48f"/>
+      <path d="M0 -54 Q20 -52 34 -38 L14 -12 L42 -24 Q50 -14 48 2 L16 10 L46 18 Q40 34 22 36 Q12 30 0 40 Z" fill="#55ab77"/>
+      <ellipse cx="-24" cy="-26" rx="5" ry="10" fill="#fff" opacity=".6" transform="rotate(40 -24 -26)"/>
+      <use href="#leaf" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M0 36 L0 -42" stroke="#4a3426" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" fill="none">
+    <path d="M128 176 Q110 160 98 150" stroke="#4a3426" stroke-width="15"/>
+    <path d="M128 176 Q146 160 158 150" stroke="#4a3426" stroke-width="15"/>
+    <path d="M128 176 L128 130" stroke="#4a3426" stroke-width="15"/>
+    <path d="M128 176 Q110 160 98 150" stroke="#55ab77" stroke-width="5"/>
+    <path d="M128 176 Q146 160 158 150" stroke="#55ab77" stroke-width="5"/>
+    <path d="M128 176 L128 130" stroke="#55ab77" stroke-width="5"/>
+  </g>
+  <use href="#mleaf" transform="translate(80 120) rotate(-46)"/>
+  <use href="#mleaf" transform="translate(176 120) rotate(46)"/>
+  <use href="#mleaf" transform="translate(128 86) scale(1.15)"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round">
+    <path d="M80 184 L176 184 L166 228 Q164 238 154 238 L102 238 Q92 238 90 228 Z" fill="#ee9a6c"/>
+    <rect x="66" y="164" width="124" height="28" rx="10" fill="#ee9a6c"/>
+  </g>
+  <path d="M150 196 L171 196 L162 228 Q160 234 152 234 L142 234 Z" fill="#d47f53"/>
+  <path d="M158 168 L178 168 Q186 168 186 176 L186 180 Q186 188 178 188 L158 188 Z" fill="#d47f53"/>
+  <rect x="78" y="171" width="32" height="8" rx="4" fill="#fff" opacity=".6"/>
+  <rect x="100" y="200" width="9" height="22" rx="4.5" fill="#fff" opacity=".5"/>
+</svg>

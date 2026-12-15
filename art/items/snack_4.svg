@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 쿠키 단지 -->
+  <defs><clipPath id="snack_4-jar"><path d="M70 108 Q42 110 42 146 L42 206 Q42 238 76 238 L180 238 Q214 238 214 206 L214 146 Q214 110 186 108 Z"/></clipPath></defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M70 108 Q42 110 42 146 L42 206 Q42 238 76 238 L180 238 Q214 238 214 206 L214 146 Q214 110 186 108 Z" fill="#e2f4ff"/>
+  <g clip-path="url(#snack_4-jar)" stroke="#4a3426" stroke-width="5">
+    <circle cx="86" cy="212" r="32" fill="#e8b27a"/><circle cx="168" cy="214" r="32" fill="#e8b27a"/>
+    <circle cx="128" cy="186" r="32" fill="#f2c690"/><circle cx="80" cy="152" r="28" fill="#e8b27a"/><circle cx="176" cy="156" r="28" fill="#f2c690"/>
+    <g fill="#7a5638" stroke="none">
+      <circle cx="76" cy="204" r="5"/><circle cx="96" cy="218" r="4.5"/><circle cx="158" cy="206" r="5"/><circle cx="176" cy="222" r="4.5"/>
+      <circle cx="118" cy="178" r="5"/><circle cx="138" cy="194" r="5"/><circle cx="134" cy="172" r="3.5"/><circle cx="74" cy="146" r="4.5"/><circle cx="88" cy="160" r="3.5"/>
+      <circle cx="170" cy="150" r="4.5"/><circle cx="184" cy="164" r="4"/>
+    </g>
+  </g>
+  <path d="M196 116 Q210 124 210 146 L210 206 Q210 230 190 232 Q202 206 196 116 Z" fill="#fff" opacity=".55"/>
+  <rect x="54" y="124" width="10" height="74" rx="5" fill="#fff" opacity=".9"/>
+  <path d="M70 108 Q42 110 42 146 L42 206 Q42 238 76 238 L180 238 Q214 238 214 206 L214 146 Q214 110 186 108 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <rect x="64" y="94" width="128" height="20" rx="6" fill="#e2f4ff" stroke="#4a3426" stroke-width="6"/>
+  <path d="M54 76 Q54 60 70 60 L186 60 Q202 60 202 76 L202 82 Q202 98 186 98 L70 98 Q54 98 54 82 Z" fill="#ff8f8f"/>
+  <path d="M172 64 L186 64 Q198 64 198 76 L198 82 Q198 94 186 94 L166 94 Q178 82 172 64 Z" fill="#ea7171"/>
+  <rect x="66" y="68" width="34" height="7" rx="3.5" fill="#fff" opacity=".8"/>
+  <path d="M54 76 Q54 60 70 60 L186 60 Q202 60 202 76 L202 82 Q202 98 186 98 L70 98 Q54 98 54 82 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="128" cy="46" rx="18" ry="16" fill="#ff8f8f" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="122" cy="41" r="4.5" fill="#fff" opacity=".8"/>
+  </g>
+</svg>

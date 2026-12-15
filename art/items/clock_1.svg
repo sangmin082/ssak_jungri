@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 자명종 -->
+  <g stroke="#4a3426" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 214 L52 238" fill="none"/>
+    <path d="M186 214 L204 238" fill="none"/>
+    <path d="M40 74 A34 34 0 0 1 92 40 Z" fill="#ff8f8f"/>
+    <path d="M216 74 A34 34 0 0 0 164 40 Z" fill="#ff8f8f"/>
+    <path d="M128 50 L128 36"/>
+    <circle cx="128" cy="30" r="9" fill="#ffd36e"/>
+    <circle cx="128" cy="142" r="90" fill="#ff8f8f"/>
+  </g>
+  <path d="M190 78 A90 90 0 0 1 128 232 A90 90 0 0 0 206 120 Z" fill="#ea7171"/>
+  <circle cx="128" cy="142" r="68" fill="#fffaf0" stroke="#4a3426" stroke-width="7"/>
+  <path d="M84 106 A60 60 0 0 1 112 84" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g fill="#4a3426">
+    <circle cx="128" cy="90" r="5"/><circle cx="180" cy="142" r="5"/><circle cx="128" cy="194" r="5"/><circle cx="76" cy="142" r="5"/>
+  </g>
+  <g stroke="#4a3426" stroke-linecap="round">
+    <path d="M128 142 L128 104" stroke-width="7"/>
+    <path d="M128 142 L156 158" stroke-width="7"/>
+  </g>
+  <circle cx="128" cy="142" r="8" fill="#ffd36e" stroke="#4a3426" stroke-width="4"/>
+  <ellipse cx="62" cy="110" rx="7" ry="14" fill="#fff" opacity=".55" transform="rotate(30 62 110)"/>
+</svg>

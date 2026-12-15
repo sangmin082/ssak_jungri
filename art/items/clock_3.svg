@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 나무 탁상시계 -->
+  <path d="M70 238 Q70 208 128 208 Q186 208 186 238 Z" fill="#c08550" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="128" cy="120" r="96" fill="#e0a86e"/>
+  <path d="M190 48 A96 96 0 0 1 128 216 A96 96 0 0 0 210 128 Z" fill="#c98f56"/>
+  <g fill="none" stroke="#c08550" stroke-width="5" stroke-linecap="round">
+    <path d="M52 152 Q46 120 56 92"/>
+    <path d="M96 34 Q120 28 140 30"/>
+    <path d="M150 206 Q176 198 192 180"/>
+  </g>
+  <path d="M60 86 A80 80 0 0 1 96 40" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+  <circle cx="128" cy="120" r="96" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="120" r="68" fill="#fff4dc" stroke="#4a3426" stroke-width="7"/>
+  <path d="M176 72 A68 68 0 0 1 128 188 A68 68 0 0 0 188 120 Z" fill="#f3dfb8"/>
+  <g stroke="#4a3426" stroke-width="7" stroke-linecap="round">
+    <path d="M128 60 L128 72"/><path d="M188 120 L176 120"/><path d="M128 180 L128 168"/><path d="M68 120 L80 120"/>
+  </g>
+  <g fill="#c08550">
+    <circle cx="158" cy="68" r="4"/><circle cx="180" cy="90" r="4"/><circle cx="180" cy="150" r="4"/><circle cx="158" cy="172" r="4"/>
+    <circle cx="98" cy="172" r="4"/><circle cx="76" cy="150" r="4"/><circle cx="76" cy="90" r="4"/><circle cx="98" cy="68" r="4"/>
+  </g>
+  <g stroke="#4a3426" stroke-linecap="round">
+    <path d="M128 120 L104 96" stroke-width="7"/>
+    <path d="M128 120 L128 80" stroke-width="6"/>
+  </g>
+  <circle cx="128" cy="120" r="8" fill="#8fd3b6" stroke="#4a3426" stroke-width="4"/>
+</svg>

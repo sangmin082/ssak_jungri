@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 줄무늬 머그 -->
+  <path d="M176 104 L204 104 Q214 104 214 114 L214 178 Q214 192 200 192 L176 192" fill="none" stroke="#4a3426" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 104 L204 104 Q214 104 214 114 L214 178 Q214 192 200 192 L176 192" fill="none" stroke="#8ec5ff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M46 68 L176 68 L176 220 Q176 238 158 238 L64 238 Q46 238 46 220 Z" fill="#8ec5ff"/>
+  <g fill="#fff4dc">
+    <rect x="46" y="96" width="130" height="18"/><rect x="46" y="138" width="130" height="18"/><rect x="46" y="180" width="130" height="18"/>
+  </g>
+  <path d="M152 72 L172 72 L172 220 Q172 234 158 234 L152 234 Z" fill="#5f9fe0" opacity=".55"/>
+  <rect x="56" y="84" width="9" height="90" rx="4.5" fill="#fff" opacity=".7"/>
+  <path d="M46 68 L176 68 L176 220 Q176 238 158 238 L64 238 Q46 238 46 220 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="111" cy="68" rx="65" ry="16" fill="#8ec5ff" stroke="#4a3426" stroke-width="7"/>
+  <ellipse cx="111" cy="70" rx="52" ry="9" fill="#fff4dc"/>
+  <ellipse cx="96" cy="68" rx="14" ry="3" fill="#fff" opacity=".9"/>
+</svg>

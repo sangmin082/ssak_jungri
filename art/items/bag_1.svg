@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 머스타드 코듀로이 토트백 -->
+  <path d="M96 104 C96 26 176 26 176 104" fill="none" stroke="#4a3426" stroke-width="22" stroke-linecap="round"/>
+  <path d="M96 104 C96 26 176 26 176 104" fill="none" stroke="#d9a032" stroke-width="8" stroke-linecap="round"/>
+  <path d="M58 100 L198 100 L210 224 Q211 238 197 238 L59 238 Q45 238 46 224 Z" fill="#ffc94f"/>
+  <path d="M170 100 L198 100 L210 224 Q211 238 197 238 L172 238 Z" fill="#e8ad33"/>
+  <g stroke="#e9ad35" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M80 114 L76 222"/><path d="M104 114 L102 222"/><path d="M152 114 L154 222"/>
+  </g>
+  <g stroke="#d49a26" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M178 114 L182 222"/>
+  </g>
+  <path d="M80 100 C80 22 160 22 160 100" fill="none" stroke="#4a3426" stroke-width="22" stroke-linecap="round"/>
+  <path d="M80 100 C80 22 160 22 160 100" fill="none" stroke="#ffc94f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M88 76 Q92 52 108 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <path d="M58 100 L198 100 L210 224 Q211 238 197 238 L59 238 Q45 238 46 224 Z" fill="none" stroke="#4a3426" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M100 150 L156 150 L156 192 Q156 206 142 206 L114 206 Q100 206 100 192 Z" fill="#fff4dc" stroke="#4a3426" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M128 192 C116 184 110 178 114 170 C118 164 126 166 128 172 C130 166 138 164 142 170 C146 178 140 184 128 192 Z" fill="#ff8f8f" stroke="#4a3426" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="62" y="114" width="9" height="44" rx="4.5" fill="#fff" opacity=".7"/>
+</svg>
