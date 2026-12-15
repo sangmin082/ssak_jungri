@@ -3,8 +3,14 @@ name: iOS
 on:
   push:
     branches: [main, 'claude/**']
+    paths-ignore: ['docs/**', '**.md']
   pull_request:
   workflow_dispatch:
+
+# 같은 브랜치에 새로 푸시하면 이전 실행은 취소
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # 엔진·AI 단위 테스트 (Package.swift — 앱 UI 없이 규칙과 AI만 검증)
