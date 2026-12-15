@@ -156,7 +156,7 @@ def ensure_internal_testers(app_id):
 IAP_PRODUCTS = [
     # (id 꼬리, 종류, 가격(원), 한국어 이름, 한국어 설명, 영어 이름, 영어 설명)
     (".removeads", "NON_CONSUMABLE", "3300", "광고 제거", "배너·전면 광고를 없애고 채우기·이어하기·하트를 광고 없이 받습니다.",
-     "Remove Ads", "Removes banner and full-screen ads. Rewards come without an ad."),
+     "Remove Ads", "No banner or full-screen ads. Rewards without ads."),
     (".coins1000", "CONSUMABLE", "1500", "코인 1,000", "게임 코인 1,000개", "1,000 Coins", "1,000 game coins"),
     (".coins4500", "CONSUMABLE", "5500", "코인 4,500", "게임 코인 4,500개", "4,500 Coins", "4,500 game coins"),
     (".coins10000", "CONSUMABLE", "11000", "코인 10,000", "게임 코인 10,000개", "10,000 Coins", "10,000 game coins"),
