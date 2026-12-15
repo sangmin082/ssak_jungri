@@ -152,16 +152,28 @@ def ensure_internal_testers(app_id):
         print(f"::warning::내부 테스터 추가 실패(업로드는 계속합니다): {str(e)[:300]}")
 
 
-REMOVE_ADS_ID_SUFFIX = ".removeads"
-REMOVE_ADS_KRW = "3300"
+# 앱의 인앱결제 상품 (SsakJungri/Store/Store.swift와 같아야 한다)
+IAP_PRODUCTS = [
+    # (id 꼬리, 종류, 가격(원), 한국어 이름, 한국어 설명, 영어 이름, 영어 설명)
+    (".removeads", "NON_CONSUMABLE", "3300", "광고 제거", "배너·전면 광고를 없애고 채우기·이어하기·하트를 광고 없이 받습니다.",
+     "Remove Ads", "Removes banner and full-screen ads. Rewards come without an ad."),
+    (".coins1000", "CONSUMABLE", "1500", "코인 1,000", "게임 코인 1,000개", "1,000 Coins", "1,000 game coins"),
+    (".coins4500", "CONSUMABLE", "5500", "코인 4,500", "게임 코인 4,500개", "4,500 Coins", "4,500 game coins"),
+    (".coins10000", "CONSUMABLE", "11000", "코인 10,000", "게임 코인 10,000개", "10,000 Coins", "10,000 game coins"),
+]
 
 
-def ensure_remove_ads_iap(app_id, bundle_id):
-    """광고 제거 인앱결제(비소모성)가 없으면 만든다: 이름·설명(한/영), 가격 ₩3,300, 전 지역 판매.
+def ensure_iaps(app_id, bundle_id):
+    for suffix, kind, krw, ko_name, ko_desc, en_name, en_desc in IAP_PRODUCTS:
+        ensure_iap(app_id, bundle_id + suffix, kind, krw, ((("ko", ko_name, ko_desc)), ("en-US", en_name, en_desc)))
+
+
+def ensure_iap(app_id, product_id, kind, krw, texts):
+    """인앱결제 상품이 없으면 만든다: 이름·설명(한/영), 가격, 전 지역 판매.
 
     심사용 스크린샷은 API로 여기서 올리지 않는다. 실패해도 업로드는 계속한다.
     """
-    product_id = bundle_id + REMOVE_ADS_ID_SUFFIX
+    REMOVE_ADS_KRW = krw
     try:
         found = call("GET", f"/v1/apps/{app_id}/inAppPurchasesV2",
                      {"filter[productId]": product_id, "limit": 10}, soft=True)["data"]
@@ -170,8 +182,8 @@ def ensure_remove_ads_iap(app_id, bundle_id):
             return
         iap = call("POST", "/v2/inAppPurchases", soft=True, body={"data": {
             "type": "inAppPurchases",
-            "attributes": {"name": "광고 제거", "productId": product_id,
-                           "inAppPurchaseType": "NON_CONSUMABLE", "familySharable": True},
+            "attributes": {"name": texts[0][1], "productId": product_id,
+                           "inAppPurchaseType": kind, "familySharable": kind == "NON_CONSUMABLE"},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
         }})["data"]["id"]
         print(f"인앱결제 {product_id}를 만들었습니다")
@@ -181,8 +193,7 @@ def ensure_remove_ads_iap(app_id, bundle_id):
 
     link = {"data": {"type": "inAppPurchases", "id": iap}}
     steps = []
-    for locale, name, description in (("ko", "광고 제거", "배너·전면 광고를 없애고 힌트를 광고 없이 받습니다."),
-                                      ("en-US", "Remove Ads", "Removes all ads. Hints come without an ad.")):
+    for locale, name, description in texts:
         steps.append((f"설명({locale})", lambda locale=locale, name=name, description=description: call(
             "POST", "/v1/inAppPurchaseLocalizations", soft=True, body={"data": {
                 "type": "inAppPurchaseLocalizations",
@@ -275,7 +286,7 @@ def main():
 
     ensure_app_name(app["id"], args.name)
     ensure_internal_testers(app["id"])
-    ensure_remove_ads_iap(app["id"], args.bundle_id)
+    ensure_iaps(app["id"], args.bundle_id)
 
     build = next_build_number(app["id"], args.min_build)
     print(f"앱 ID {app['id']}, 다음 빌드 번호 {build}")

@@ -146,13 +146,13 @@ public struct GameState: Sendable {
     }
 
     /// 도구 "돋보기"가 가리킬 물건 (지금 상자에 맞고 잘 보이는 것 중 가장 위)
-    public mutating func hint() -> Int? {
+    public mutating func hint(counting: Bool = true) -> Int? {
         let active = activeCategories
         let candidates = Visibility.accessible(items: level.items, present: present, threshold: 0.45)
             .filter { active.contains(level.items[$0].category) }
         guard let best = candidates.last ?? present.indices.last(where: { present[$0] && active.contains(level.items[$0].category) })
         else { return nil }
-        boostersUsed += 1
+        if counting { boostersUsed += 1 }
         return best
     }
 
