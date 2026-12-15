@@ -14,6 +14,13 @@ public struct PlacedItem: Identifiable, Hashable, Sendable {
     public let rotation: Double
     /// 클수록 앞 (= 배열 순서)
     public let z: Int
+    /// 먼지에 덮여 있다: 처음 누르면 먼지만 털린다
+    public var dusty: Bool = false
+    /// 이 id의 택배 상자 안에 들어 있다 (상자를 열 때까지 보이지 않는다)
+    public var inside: Int? = nil
+
+    public var isParcel: Bool { category == PlacedItem.parcel }
+    public static let parcel = "parcel"
 
     /// 가려짐 계산에 쓰는 타원 (그림의 몸통 근사)
     var cx: Double { x }
@@ -37,6 +44,10 @@ public struct LevelSpec: Equatable, Sendable {
     public var isHard: Bool
     /// 물건끼리 얼마나 붙여 쌓는가 (0...1)
     public var clutter: Double
+    /// 먼지 덮인 물건 비율 (0이면 없음)
+    public var dust: Double = 0
+    /// 택배 상자 수
+    public var parcels: Int = 0
 
     public static func forLevel(_ n: Int) -> LevelSpec {
         let hard = n >= 10 && n % 5 == 0
@@ -53,6 +64,9 @@ public struct LevelSpec: Equatable, Sendable {
             let extra = min(5, (n - 41) / 15)
             spec = LevelSpec(categoryCount: 10 + extra, boxSize: 5, boxesPerCategory: 1...2, trayCapacity: 5, isHard: false, clutter: 0.7)
         }
+        // 기믹: 레벨 16부터 먼지, 26부터 택배 상자
+        if n >= 16 { spec.dust = n < 21 ? 0.06 : min(0.18, 0.08 + Double(n - 21) * 0.002) }
+        if n >= 26 { spec.parcels = n < 36 ? 1 : 2 }
         if hard {
             spec.isHard = true
             spec.categoryCount = min(Catalog.all.count, spec.categoryCount + 2)
@@ -64,6 +78,8 @@ public struct LevelSpec: Equatable, Sendable {
 
 public struct Level: Sendable {
     public let number: Int
+    /// 오늘의 정리면 날짜 번호 (아니면 nil)
+    public var daily: Int? = nil
     public let room: String
     public let spec: LevelSpec
     /// 뒤 → 앞 순서

@@ -2,12 +2,12 @@ import SwiftUI
 
 struct PlaySession: Identifiable {
     let id = UUID()
-    let level: Int
+    let level: Level
     let streakTier: Int
 }
 
 enum HomeSheet: String, Identifiable {
-    case decor, shop, hearts, settings
+    case decor, shop, hearts, settings, collection
     var id: String { rawValue }
 }
 
@@ -19,6 +19,7 @@ struct HomeView: View {
     @State private var celebrate = 0
     @State private var bounceDecor = false
     @State private var bouncePlay = false
+    @State private var attendance = false
 
     var body: some View {
         ZStack {
@@ -28,11 +29,19 @@ struct HomeView: View {
                 topBar
                 roomCard
                 Spacer(minLength: 0)
+                sideButtons
                 bottomButtons
                 BannerAd()
             }
             .padding(.horizontal, 14)
             .padding(.top, 6)
+
+            if attendance {
+                Dim().onTapGesture { attendance = false }
+                AttendanceCard { attendance = false }
+                    .environmentObject(profile)
+                    .transition(.scale.combined(with: .opacity))
+            }
         }
         .fullScreenCover(item: $session) { s in
             PlayView(level: s.level, streakTier: s.streakTier) { won in
@@ -47,9 +56,14 @@ struct HomeView: View {
             case .shop: ShopSheet()
             case .hearts: HeartsSheet { sheet = nil; startLevel() }.environmentObject(profile)
             case .settings: SettingsSheet().environmentObject(profile)
+            case .collection: CollectionSheet().environmentObject(profile)
             }
         }
-        .onAppear { bouncePlay = true }
+        .onAppear {
+            bouncePlay = true
+            showAttendanceIfNeeded()
+        }
+        .onChange(of: profile.today) { _, _ in showAttendanceIfNeeded() }
     }
 
     // MARK: - 위
@@ -98,7 +112,7 @@ struct HomeView: View {
             .overlay(alignment: .top) {
                 VStack(spacing: 2) {
                     Text(profile.room.name).font(Theme.font(18)).foregroundStyle(Theme.ink)
-                    Text(profile.roomComplete ? "🎉 방 완성! 새 방은 업데이트로 찾아와요"
+                    Text(profile.roomComplete ? (profile.hasNextRoom ? "🎉 방 완성! 다음 방이 기다려요" : "🎉 방 완성! 새 방은 업데이트로 찾아와요")
                                               : "\(profile.room.owner)의 방 · 꾸미기 \(profile.decorDone)/\(profile.room.slots.count)")
                         .font(Theme.font(12, .bold)).foregroundStyle(Theme.ink.opacity(0.75))
                 }
@@ -106,6 +120,20 @@ struct HomeView: View {
                 .background(Capsule().fill(Theme.cream.opacity(0.95)))
                 .overlay(Capsule().stroke(Theme.ink, lineWidth: 3))
                 .padding(.top, 10)
+            }
+            .overlay(alignment: .bottomTrailing) {
+                if profile.roomComplete && profile.hasNextRoom {
+                    Button {
+                        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { profile.advanceRoom() }
+                        celebrate += 1
+                        Sound.play("decor")
+                    } label: {
+                        HStack(spacing: 4) { Text("다음 방으로"); Image(systemName: "arrow.right") }.font(Theme.font(16))
+                    }
+                    .buttonStyle(.chunky(Theme.pink, Theme.pinkDeep, radius: 16))
+                    .padding(12)
+                    .accessibilityIdentifier("nextRoom")
+                }
             }
             .overlay(alignment: .bottomLeading) {
                 if profile.winStreak >= 3 {
@@ -116,6 +144,43 @@ struct HomeView: View {
                         .padding(10)
                 }
             }
+        }
+    }
+
+    // MARK: - 오늘의 정리 · 도감
+
+    private var sideButtons: some View {
+        HStack(spacing: 10) {
+            Button { startDaily() } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: profile.dailyDone ? "checkmark.seal.fill" : "calendar")
+                        .font(.system(size: 24, weight: .black))
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("오늘의 정리").font(Theme.font(16))
+                        Text(profile.dailyDone ? "내일 또 만나요" : (profile.dailyStreak > 0 ? "🔥 \(profile.dailyStreak)일 연속" : "하트 없이 · 코인 \(Daily.reward)"))
+                            .font(Theme.font(11, .bold))
+                    }
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.chunky(profile.dailyDone ? Color(hex: 0xC9BBAE) : Theme.butter,
+                                 profile.dailyDone ? Color(hex: 0xA89A8D) : Theme.butterDeep, radius: 18))
+            .disabled(profile.dailyDone)
+            .accessibilityIdentifier("daily")
+
+            Button { sheet = .collection } label: {
+                VStack(spacing: 0) {
+                    Image(systemName: "book.closed.fill").font(.system(size: 20, weight: .black))
+                    Text("도감").font(Theme.font(12))
+                }
+                .frame(width: 44)
+            }
+            .buttonStyle(.chunky(Theme.sky, Theme.skyDeep, radius: 18))
+            .overlay(alignment: .topTrailing) {
+                if profile.collectionClaimable { Badge() }
+            }
+            .accessibilityIdentifier("collection")
         }
     }
 
@@ -135,13 +200,7 @@ struct HomeView: View {
             }
             .buttonStyle(.chunky(Theme.lilac, Theme.lilacDeep, radius: 20))
             .overlay(alignment: .topTrailing) {
-                if profile.canDecorate {
-                    Text("!").font(Theme.font(16)).foregroundStyle(.white)
-                        .frame(width: 24, height: 24)
-                        .background(Circle().fill(Theme.heart))
-                        .overlay(Circle().stroke(Theme.ink, lineWidth: 2.5))
-                        .offset(x: 8, y: -8)
-                }
+                if profile.canDecorate { Badge() }
             }
             .scaleEffect(bounceDecor ? 1.08 : 1)
             .accessibilityIdentifier("decor")
@@ -173,7 +232,19 @@ struct HomeView: View {
             sheet = .hearts
             return
         }
-        session = PlaySession(level: profile.level, streakTier: Streak.tier(profile.winStreak))
+        session = PlaySession(level: Generator.level(profile.level, room: profile.room), streakTier: Streak.tier(profile.winStreak))
+    }
+
+    private func startDaily() {
+        guard !profile.dailyDone else { return }
+        session = PlaySession(level: Daily.level(day: profile.today, room: profile.room), streakTier: 0)
+    }
+
+    private func showAttendanceIfNeeded() {
+        guard profile.attendanceAvailable, profile.level > 1, session == nil else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) { attendance = true }
+        }
     }
 
     private func afterLevel(won: Bool) {
@@ -199,6 +270,10 @@ struct HomeView: View {
             celebrate += 1
             Sound.play("decor")
             Haptics.success()
+            if !profile.notificationsAsked {
+                profile.markNotificationsAsked()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { Notifier.requestPermission() }
+            }
         }
     }
 }

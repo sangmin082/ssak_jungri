@@ -15,6 +15,7 @@ public enum Economy {
     public static let refillHeartsPrice = 300
 
     public static let freeHeartLevels = 20 // 이 레벨까지는 하트가 줄지 않는다
+    public static let collectionReward = 50 // 도감 한 종류를 다 모으면
 
     /// 별: 이어하기·도구 안 쓰면 3, 하나 썼으면 2, 그 이상은 1
     public static func stars(continues: Int, boosters: Int) -> Int {

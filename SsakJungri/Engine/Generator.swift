@@ -5,8 +5,11 @@ public enum Generator {
     public static let maxItems = 72
 
     public static func level(_ number: Int, room: Room = Rooms.living) -> Level {
-        let spec = LevelSpec.forLevel(number)
-        let base = UInt64(truncatingIfNeeded: number) &* 0x9E37_79B9_7F4A_7C15 ^ 0x5EED_C0DE
+        level(number, room: room, spec: LevelSpec.forLevel(number),
+              seed: UInt64(truncatingIfNeeded: number) &* 0x9E37_79B9_7F4A_7C15 ^ 0x5EED_C0DE ^ room.seedSalt)
+    }
+
+    public static func level(_ number: Int, room: Room, spec: LevelSpec, seed base: UInt64) -> Level {
         var fallback: Level?
         for attempt in 0..<40 {
             var rng = SplitMix64(seed: base &+ UInt64(attempt))
@@ -95,10 +98,49 @@ public enum Generator {
             }
             placed.append((best.x, best.y, size, rot, c, v))
         }
-        // 뒤(위쪽) → 앞(아래쪽)
-        placed.sort { $0.y < $1.y }
-        let items = placed.enumerated().map { i, p in
-            PlacedItem(id: i, category: p.c.id, art: p.c.art(p.v), x: p.x, y: p.y, size: p.size, rotation: p.rot, z: i)
+        // 택배 상자: 바닥에 놓고, 물건 몇 개를 그 둘레로 옮겨 상자 안에 넣는다
+        var parcelOf: [Int: Int] = [:]          // placed 위치 → 상자 번호
+        var parcels: [(x: Double, y: Double, size: Double)] = []
+        let floors = room.surfaces.filter { $0.scale >= 1.0 && $0.y1 - $0.y0 > 60 }
+        if spec.parcels > 0, !floors.isEmpty, placed.count > spec.parcels * 6 {
+            var free = Array(placed.indices)
+            free.shuffle(using: &rng)
+            for k in 0..<spec.parcels {
+                let f = floors[Int(rng.unit() * Double(floors.count)) % floors.count]
+                let size = 150.0
+                let px = rng.range(f.x0 + 80, max(f.x0 + 80, f.x1 - 80)), py = rng.range(f.y0 + 20, f.y1)
+                parcels.append((px, py, size))
+                let count = 3 + Int(rng.unit() * 2)
+                for _ in 0..<count where !free.isEmpty {
+                    let i = free.removeLast()
+                    let a = rng.range(0, 2 * .pi), r = rng.range(70, 130)
+                    placed[i].x = min(Room.width - 40, max(40, px + cos(a) * r))
+                    placed[i].y = min(f.y1, max(f.y0, py + sin(a) * r * 0.35))
+                    parcelOf[i] = k
+                }
+            }
+        }
+        // 뒤(위쪽) → 앞(아래쪽). 택배 상자는 마지막에 끼워 넣는다
+        var entries: [(p: (x: Double, y: Double, size: Double, rot: Double, c: Category, v: Int)?, parcel: Int?, inside: Int?, y: Double)] =
+            placed.indices.map { (placed[$0], nil, parcelOf[$0], placed[$0].y) }
+        for (k, b) in parcels.enumerated() { entries.append((nil, k, nil, b.y + 0.5)) }
+        entries.sort { $0.y < $1.y }
+        var parcelID: [Int: Int] = [:]
+        for (i, e) in entries.enumerated() { if let k = e.parcel { parcelID[k] = i } }
+        var dustBudget = Int((Double(placed.count) * spec.dust).rounded())
+        let items: [PlacedItem] = entries.enumerated().map { i, e in
+            if let k = e.parcel {
+                let b = parcels[k]
+                return PlacedItem(id: i, category: PlacedItem.parcel, art: "item_parcel_1", x: b.x, y: b.y, size: b.size, rotation: 0, z: i)
+            }
+            let p = e.p!
+            var item = PlacedItem(id: i, category: p.c.id, art: p.c.art(p.v), x: p.x, y: p.y, size: p.size, rotation: p.rot, z: i)
+            item.inside = e.inside.flatMap { parcelID[$0] }
+            if dustBudget > 0, item.inside == nil, rng.unit() < spec.dust * 2.5 {
+                item.dusty = true
+                dustBudget -= 1
+            }
+            return item
         }
         var order = categories.map(\.id)
         order.shuffle(using: &rng)
@@ -116,22 +158,29 @@ public enum Solver {
         while game.status == .playing {
             guardCount += 1
             if guardCount > level.items.count * 3 { return nil }
-            let accessible = Visibility.accessible(items: level.items, present: game.present)
+            let accessible = Visibility.accessible(items: level.items, present: game.visible)
             let active = game.activeCategories
             if let id = accessible.last(where: { active.contains(level.items[$0].category) }) {
                 _ = game.tap(id)
+                if game.canTap(id) { _ = game.tap(id) }  // 먼지였으면 한 번 더
+                continue
+            }
+            // 맞는 게 안 보이면 택배 상자부터 연다
+            if let parcel = accessible.last(where: { level.items[$0].isParcel }) {
+                _ = game.tap(parcel)
                 continue
             }
             // 맞는 게 안 보이면: 보관 칸에 이미 있는 종류 → 많이 보이는 종류 순으로 담는다
             let inTray = Dictionary(grouping: game.tray, by: { level.items[$0].category }).mapValues(\.count)
             let visibleCount = Dictionary(grouping: accessible, by: { level.items[$0].category }).mapValues(\.count)
-            guard let id = accessible.max(by: { a, b in
+            guard let id = accessible.filter({ !level.items[$0].isParcel }).max(by: { a, b in
                 let ca = level.items[a].category, cb = level.items[b].category
                 let ka = (inTray[ca] ?? 0) * 10 + (visibleCount[ca] ?? 0)
                 let kb = (inTray[cb] ?? 0) * 10 + (visibleCount[cb] ?? 0)
                 return ka != kb ? ka < kb : a < b
             }) else { return nil }
             _ = game.tap(id)
+            if game.canTap(id) { _ = game.tap(id) }  // 먼지였으면 한 번 더
             peak = max(peak, game.tray.count)
         }
         return game.status == .won ? peak : nil

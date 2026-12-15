@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 빨간 물방울무늬 우산 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <rect x="123" y="120" width="10" height="92" rx="3" fill="#ddd6c8" stroke="#4a3426" stroke-width="5"/>
+  <path d="M128 200 L128 214 Q128 226 142 226 Q156 226 156 212" fill="none" stroke="#4a3426" stroke-width="22"/>
+  <path d="M128 200 L128 214 Q128 226 142 226 Q156 226 156 212" fill="none" stroke="#a0694a" stroke-width="10"/>
+  <path d="M24 134 Q22 38 128 32 Q234 38 232 134 Q206 114 180 134 Q154 114 128 134 Q102 114 76 134 Q50 114 24 134 Z" fill="#ff8f8f"/>
+  <path d="M180 134 Q186 72 146 36 Q228 44 232 134 Q206 114 180 134 Z" fill="#ea7171"/>
+  <g fill="#fff4dc">
+    <circle cx="66" cy="96" r="10"/><circle cx="108" cy="66" r="10"/><circle cx="104" cy="112" r="9"/>
+    <circle cx="150" cy="70" r="10"/><circle cx="152" cy="112" r="9"/><circle cx="196" cy="98" r="10"/><circle cx="128" cy="92" r="8"/>
+  </g>
+  <path d="M46 104 Q52 66 88 50" fill="none" stroke="#fff" stroke-width="7" opacity=".7"/>
+  <path d="M128 34 Q96 72 76 134 M128 34 Q160 72 180 134 M128 34 L128 134" fill="none" stroke="#4a3426" stroke-width="4"/>
+  <path d="M24 134 Q22 38 128 32 Q234 38 232 134 Q206 114 180 134 Q154 114 128 134 Q102 114 76 134 Q50 114 24 134 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="24" r="7" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  </g>
+</svg>

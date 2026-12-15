@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 형광펜 두 자루 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-10 96 232)">
+      <path d="M72 100 L120 100 L120 216 Q120 234 102 234 L90 234 Q72 234 72 216 Z" fill="#fff3a6"/>
+      <path d="M106 104 L116 104 L116 216 Q116 230 100 230 Q106 214 106 104 Z" fill="#f5e07c"/>
+      <rect x="72" y="196" width="48" height="14" fill="#ffd23f"/>
+      <path d="M72 196 L120 196 M72 210 L120 210" stroke="#4a3426" stroke-width="4"/>
+      <rect x="80" y="118" width="7" height="64" rx="3.5" fill="#fff" opacity=".8"/>
+      <path d="M72 100 L120 100 L120 216 Q120 234 102 234 L90 234 Q72 234 72 216 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+      <path d="M69 108 L69 44 Q69 26 87 26 L105 26 Q123 26 123 44 L123 108 Z" fill="#ffd23f" stroke="#4a3426" stroke-width="7"/>
+      <path d="M108 30 Q119 32 119 44 L119 104 L108 104 Z" fill="#f2b81e"/>
+      <rect x="77" y="38" width="7" height="34" rx="3.5" fill="#fff" opacity=".8"/>
+      <path d="M92 34 L92 92 Q92 98 98 98 Q104 98 104 92 L104 34" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+      <path d="M69 108 L123 108" stroke="#4a3426" stroke-width="7"/>
+    </g>
+    <g transform="rotate(10 160 232)">
+      <path d="M136 100 L184 100 L184 216 Q184 234 166 234 L154 234 Q136 234 136 216 Z" fill="#ffd3e1"/>
+      <path d="M170 104 L180 104 L180 216 Q180 230 164 230 Q170 214 170 104 Z" fill="#f6b3c8"/>
+      <rect x="136" y="196" width="48" height="14" fill="#ff7fa8"/>
+      <path d="M136 196 L184 196 M136 210 L184 210" stroke="#4a3426" stroke-width="4"/>
+      <rect x="144" y="118" width="7" height="64" rx="3.5" fill="#fff" opacity=".8"/>
+      <path d="M136 100 L184 100 L184 216 Q184 234 166 234 L154 234 Q136 234 136 216 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+      <path d="M133 108 L133 44 Q133 26 151 26 L169 26 Q187 26 187 44 L187 108 Z" fill="#ff7fa8" stroke="#4a3426" stroke-width="7"/>
+      <path d="M172 30 Q183 32 183 44 L183 104 L172 104 Z" fill="#ec6190"/>
+      <rect x="141" y="38" width="7" height="34" rx="3.5" fill="#fff" opacity=".8"/>
+      <path d="M156 34 L156 92 Q156 98 162 98 Q168 98 168 92 L168 34" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+      <path d="M133 108 L187 108" stroke="#4a3426" stroke-width="7"/>
+    </g>
+  </g>
+</svg>

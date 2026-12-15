@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 빨대 텀블러 -->
+  <defs>
+    <clipPath id="bottle_3-b"><path d="M82 94 L174 94 L162 224 Q160 238 146 238 L110 238 Q96 238 94 224 Z"/></clipPath>
+    <clipPath id="bottle_3-s"><path d="M136 76 L160 18"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M136 80 L160 22 L178 22" fill="none" stroke="#4a3426" stroke-width="22"/>
+    <path d="M136 80 L160 22 L178 22" fill="none" stroke="#fffaf0" stroke-width="9"/>
+    <path d="M139 72 L142 66 M147 54 L150 48 M155 36 L158 30 M168 22 L172 22" fill="none" stroke="#ff7fa3" stroke-width="9" stroke-linecap="butt"/>
+    <path d="M82 94 L174 94 L162 224 Q160 238 146 238 L110 238 Q96 238 94 224 Z" fill="#ffb3c7"/>
+    <g clip-path="url(#bottle_3-b)">
+      <rect x="148" y="90" width="34" height="152" fill="#f290ab"/>
+      <rect x="76" y="200" width="110" height="44" fill="#ff8fae"/>
+      <rect x="148" y="200" width="34" height="44" fill="#e77898"/>
+    </g>
+    <path d="M94 200 L164 200" stroke="#4a3426" stroke-width="5"/>
+    <path d="M128 172 Q104 156 106 140 Q108 128 120 128 Q126 128 128 136 Q130 128 136 128 Q148 128 150 140 Q152 156 128 172 Z" fill="#fffaf0" stroke="#4a3426" stroke-width="5"/>
+    <circle cx="120" cy="138" r="3" fill="#ffb3c7"/>
+    <rect x="92" y="108" width="9" height="56" rx="4.5" fill="#fff" opacity=".75" transform="rotate(-5 96 136)"/>
+    <path d="M82 94 L174 94 L162 224 Q160 238 146 238 L110 238 Q96 238 94 224 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    <path d="M74 98 L74 86 Q74 72 90 72 L166 72 Q182 72 182 86 L182 98 Z" fill="#ffe0ea" stroke="#4a3426" stroke-width="7"/>
+    <path d="M164 76 Q178 76 178 88 L178 94 L158 94 Q164 86 164 76 Z" fill="#f8c6d6"/>
+    <rect x="86" y="78" width="26" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+    <path d="M74 98 L182 98" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

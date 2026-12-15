@@ -7,8 +7,8 @@ struct PlayView: View {
     @State private var shop = false
     let onExit: (_ won: Bool) -> Void
 
-    init(level: Int, streakTier: Int, onExit: @escaping (_ won: Bool) -> Void) {
-        _model = StateObject(wrappedValue: PlayModel(level: Generator.level(level), streakTier: streakTier))
+    init(level: Level, streakTier: Int, onExit: @escaping (_ won: Bool) -> Void) {
+        _model = StateObject(wrappedValue: PlayModel(level: level, streakTier: streakTier))
         self.onExit = onExit
     }
 
@@ -45,7 +45,7 @@ struct PlayView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
-                    Text("레벨 \(model.level.number)").font(Theme.font(20)).foregroundStyle(Theme.ink)
+                    Text(model.title).font(Theme.font(20)).foregroundStyle(Theme.ink)
                     if model.level.spec.isHard {
                         Text("어려움").font(Theme.font(12)).foregroundStyle(.white)
                             .padding(.horizontal, 7).padding(.vertical, 2)
@@ -184,6 +184,9 @@ struct PlayView: View {
             ForEach(model.flyers) { f in
                 FlyerView(flyer: f) { model.flyerDone(f.id) }
             }
+            ForEach(model.puffs) { p in
+                PuffView(puff: p) { model.puffDone(p.id) }
+            }
         }
         .allowsHitTesting(false)
     }
@@ -203,7 +206,7 @@ struct PlayView: View {
         if model.phase == .failed {
             Dim()
             FailCard(model: model) {
-                profile.loseLevel(model.level.number)
+                if !model.isDaily { profile.loseLevel(model.level.number) }
                 onExit(false)
             }
             .transition(.scale.combined(with: .opacity))
@@ -219,7 +222,7 @@ struct PlayView: View {
         if paused {
             Dim().onTapGesture { paused = false }
             PauseCard(model: model, close: { paused = false }) {
-                if model.tapped { profile.loseLevel(model.level.number) }
+                if model.tapped && !model.isDaily { profile.loseLevel(model.level.number) }
                 onExit(false)
             }
             .transition(.scale.combined(with: .opacity))
@@ -236,8 +239,9 @@ struct ItemsLayer: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             ForEach(model.level.items) { item in
-                if model.game.present[item.id] {
-                    ItemSprite(item: item, scale: scale, highlighted: model.hintItem == item.id)
+                if model.game.canTap(item.id) {
+                    ItemSprite(item: item, scale: scale, highlighted: model.hintItem == item.id,
+                               dusty: model.game.dusty.contains(item.id))
                         .transition(.scale(scale: 0.3).combined(with: .opacity))
                 }
             }
@@ -250,6 +254,7 @@ struct ItemSprite: View {
     let item: PlacedItem
     let scale: CGFloat
     var highlighted = false
+    var dusty = false
     @State private var pulse = false
 
     var body: some View {
@@ -259,6 +264,16 @@ struct ItemSprite: View {
             .resizable()
             .interpolation(.high)
             .frame(width: side, height: side)
+            .saturation(dusty ? 0 : 1)
+            .opacity(dusty ? 0.45 : 1)
+            .overlay {
+                if dusty {
+                    Image("item_dust_1").resizable().interpolation(.high)
+                        .scaleEffect(1.08, anchor: .bottom)
+                        .transition(.scale(scale: 1.6).combined(with: .opacity))
+                }
+            }
+            .animation(.easeOut(duration: 0.25), value: dusty)
             .shadow(color: Theme.ink.opacity(0.22), radius: 0, x: 0, y: 2)
             .background {
                 if highlighted {
@@ -447,6 +462,35 @@ struct ArcFly: ViewModifier, Animatable {
             .scaleEffect(pop)
             .rotationEffect(.degrees(flyer.rotation * Double(u)))
             .position(x: x, y: y)
+    }
+}
+
+/// 먼지 털기·상자 열기 연출: 회색 먼지 알갱이가 퍼지며 사라진다
+struct PuffView: View {
+    let puff: Puff
+    let done: () -> Void
+    @State private var go = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<8, id: \.self) { i in
+                let a = Double(i) / 8 * 2 * .pi
+                Circle()
+                    .fill(i % 2 == 0 ? Color(hex: 0xD9D0C6) : .white)
+                    .overlay(Circle().stroke(Theme.ink.opacity(0.4), lineWidth: 1.5))
+                    .frame(width: puff.size * 0.22, height: puff.size * 0.22)
+                    .offset(x: go ? cos(a) * puff.size * 0.6 : 0, y: go ? sin(a) * puff.size * 0.45 : 0)
+                    .scaleEffect(go ? 0.3 : 1)
+            }
+            Image(systemName: "sparkles").font(.system(size: puff.size * 0.35, weight: .bold))
+                .foregroundStyle(Theme.butter).scaleEffect(go ? 1.2 : 0.2)
+        }
+        .opacity(go ? 0 : 1)
+        .position(puff.at)
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.5)) { go = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) { done() }
+        }
     }
 }
 

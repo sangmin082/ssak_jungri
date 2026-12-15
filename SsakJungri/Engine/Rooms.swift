@@ -33,6 +33,10 @@ public struct Room: Sendable {
     public static let height = 1350.0
 
     public var totalCost: Int { slots.reduce(0) { $0 + $1.cost } }
+    /// 방마다 배치가 달라지게 씨앗에 섞는 값 (첫 방은 0)
+    public var seedSalt: UInt64 {
+        id == "living" ? 0 : id.utf8.reduce(UInt64(1469598103934665603)) { ($0 ^ UInt64($1)) &* 1099511628211 }
+    }
     public func slot(_ id: String) -> DecorSlot? { slots.first { $0.id == id } }
 }
 

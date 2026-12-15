@@ -20,7 +20,7 @@ final class EngineTests: XCTestCase {
             let level = Generator.level(n)
             XCTAssertNotNil(Solver.solve(level), "레벨 \(n)을 풀 수 없다")
             XCTAssertLessThanOrEqual(level.items.count, Generator.maxItems)
-            let counts = Dictionary(grouping: level.items, by: \.category).mapValues(\.count)
+            let counts = Dictionary(grouping: level.items.filter { !$0.isParcel }, by: \.category).mapValues(\.count)
             for (category, count) in counts {
                 XCTAssertEqual(count, level.spec.boxSize * level.boxesPerCategory[category]!, "레벨 \(n) \(category)")
             }
@@ -97,6 +97,42 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(game.boostersUsed, 1)
     }
 
+    func testDustNeedsTwoTaps() {
+        let level = Generator.level(40)
+        let dusty = level.items.filter(\.dusty)
+        XCTAssertFalse(dusty.isEmpty)
+        var game = GameState(level: level)
+        let id = dusty[0].id
+        XCTAssertEqual(game.tap(id), [.dustWiped(item: id)])
+        XCTAssertTrue(game.present[id])
+        XCTAssertFalse(game.tap(id).isEmpty)
+        XCTAssertFalse(game.present[id])
+    }
+
+    func testParcelHidesItemsUntilOpened() {
+        let level = Generator.level(40)
+        let parcels = level.items.filter(\.isParcel)
+        XCTAssertEqual(parcels.count, 2)
+        var game = GameState(level: level)
+        let parcel = parcels[0].id
+        let inside = level.items.filter { $0.inside == parcel }.map(\.id)
+        XCTAssertGreaterThanOrEqual(inside.count, 3)
+        XCTAssertTrue(inside.allSatisfy { !game.canTap($0) })
+        XCTAssertEqual(game.tap(inside[0]), [])
+        let events = game.tap(parcel)
+        XCTAssertEqual(events, [.parcelOpened(parcel: parcel, items: inside)])
+        XCTAssertTrue(inside.allSatisfy { game.canTap($0) })
+        // 상자 자체는 상자 종류가 아니다
+        XCTAssertNil(level.boxesPerCategory[PlacedItem.parcel])
+    }
+
+    func testNoGimmicksEarly() {
+        for n in 1...15 {
+            let level = Generator.level(n)
+            XCTAssertFalse(level.items.contains { $0.dusty || $0.isParcel || $0.inside != nil }, "레벨 \(n)")
+        }
+    }
+
     func testHintPointsAtMatchingItem() {
         let level = Generator.level(40)
         var game = GameState(level: level)
@@ -112,6 +148,24 @@ final class DiagTests: XCTestCase {
             let l = Generator.level(n)
             print("L\(n) items=\(l.items.count) cats=\(l.boxesPerCategory.count) box=\(l.spec.boxSize) hard=\(l.spec.isHard) peak=\(l.solverTrayPeak) solved=\(Solver.solve(l) != nil)")
         }
+    }
+}
+
+final class DailyTests: XCTestCase {
+    func testDayIndexUsesLocalMidnight() {
+        // 2026-12-15 23:30 UTC = 12-16 08:30 KST
+        let date = Date(timeIntervalSince1970: 1_797_377_400)
+        XCTAssertEqual(Daily.day(date, secondsFromGMT: 9 * 3600), Daily.day(date, secondsFromGMT: 0) + 1)
+    }
+
+    func testDailyIsDeterministicAndSolvable() {
+        for day in 20_000..<20_030 {
+            let a = Daily.level(day: day, room: Rooms.living)
+            XCTAssertEqual(a.items, Daily.level(day: day, room: Rooms.living).items)
+            XCTAssertEqual(a.daily, day)
+            XCTAssertNotNil(Solver.solve(a), "날짜 \(day)")
+        }
+        XCTAssertNotEqual(Daily.level(day: 20_000, room: Rooms.living).items, Daily.level(day: 20_001, room: Rooms.living).items)
     }
 }
 

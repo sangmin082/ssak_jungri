@@ -22,6 +22,13 @@ struct Flyer: Identifiable {
     let duration: Double
 }
 
+/// 먼지 털기 연출
+struct Puff: Identifiable, Equatable {
+    let id = UUID()
+    let at: CGPoint
+    let size: CGFloat
+}
+
 struct ComboPop: Identifiable, Equatable {
     let id = UUID()
     let combo: Int
@@ -50,6 +57,9 @@ final class PlayModel: ObservableObject {
     @Published private(set) var earnedCoins = 0
     @Published private(set) var chest = false
     @Published private(set) var doubled = false
+    @Published private(set) var puffs: [Puff] = []
+    @Published private(set) var newCollected = 0
+    @Published private(set) var weeklyBonus = false
 
     static let maxFills = 2
     private let flight = 0.42
@@ -72,6 +82,7 @@ final class PlayModel: ObservableObject {
     init(level: Level, streakTier: Int) {
         self.level = level
         var game = GameState(level: level)
+        let streakTier = level.daily == nil ? streakTier : 0
         if streakTier >= 2 { game.addTraySlot() }
         if streakTier >= 3 { _ = game.unlockThirdBox() }
         self.game = game
@@ -82,7 +93,11 @@ final class PlayModel: ObservableObject {
         if level.number == 1 { showTutorialHint() }
     }
 
-    var isTutorial: Bool { level.number <= 3 }
+    var isDaily: Bool { level.daily != nil }
+    var isTutorial: Bool { !isDaily && level.number <= 3 }
+    var title: String { isDaily ? "오늘의 정리" : "레벨 \(level.number)" }
+    /// 포기하면 하트가 주는가
+    var costsHeart: Bool { !isDaily && Profile.shared.heartsMatter(level: level.number) && !Profile.shared.heartsUnlimited }
     var categoryName: (String) -> String = { Catalog.category($0)?.name ?? $0 }
 
     // MARK: - 누르기
@@ -91,8 +106,9 @@ final class PlayModel: ObservableObject {
     func tap(at p: CGPoint) {
         guard phase == .playing else { return }
         let masks = ItemMasks.shared
-        guard let id = game.level.items.indices.reversed().first(where: { game.present[$0] && masks.contains(level.items[$0], p) })
-        else { return }
+        guard let id = game.level.items.indices.reversed().first(where: {
+            game.canTap($0) && masks.contains(level.items[$0], p, cover: game.dusty.contains($0) ? "item_dust_1" : nil)
+        }) else { return }
         tapItem(id)
     }
 
@@ -102,6 +118,21 @@ final class PlayModel: ObservableObject {
         if hintItem == id || hintItem.map({ !game.present[$0] }) == true { hintItem = nil }
         let events = game.tap(id)
         guard !events.isEmpty else { return }
+        if case .dustWiped = events.first {
+            let item = level.items[id]
+            puffs.append(Puff(at: screenPoint(ItemMasks.shared.center(of: item)), size: item.size * roomScale * 1.3))
+            Sound.play("tray", volume: 0.6)
+            Haptics.soft()
+            return
+        }
+        if case .parcelOpened = events.first {
+            Sound.play("box")
+            Haptics.place()
+            let item = level.items[id]
+            puffs.append(Puff(at: screenPoint(ItemMasks.shared.center(of: item)), size: item.size * roomScale * 1.6))
+            play(Array(events.dropFirst()))
+            return
+        }
         if case .failed = events.first {
             Sound.play("fail")
             Haptics.failure()
@@ -139,7 +170,8 @@ final class PlayModel: ObservableObject {
                 let rot = level.items[item].rotation
                 schedule(launch) { [weak self] in self?.fly(item, from: from, fromSize: size, rotation: rot, toSlot: slot) }
                 let c = comboCount
-                schedule(land) { [weak self] in self?.landInBox(slot, combo: c) }
+                let art = level.items[item].art
+                schedule(land) { [weak self] in self?.landInBox(slot, combo: c, art: art) }
                 slotFree[slot] = land
                 winAt = max(winAt, land)
             case let .toTray(item):
@@ -170,7 +202,8 @@ final class PlayModel: ObservableObject {
                     self.tray.removeAll { $0 == item }
                     self.fly(item, from: from, fromSize: size, rotation: 0, toSlot: slot)
                 }
-                schedule(land) { [weak self] in self?.landInBox(slot, combo: 1) }
+                let art = level.items[item].art
+                schedule(land) { [weak self] in self?.landInBox(slot, combo: 1, art: art) }
                 slotFree[slot] = land
                 winAt = max(winAt, land)
             case let .boxCompleted(slot, _):
@@ -197,7 +230,7 @@ final class PlayModel: ObservableObject {
                 slotFree[slot] = at.addingTimeInterval(0.3)
             case .won:
                 schedule(winAt.addingTimeInterval(0.3)) { [weak self] in self?.win() }
-            case .failed:
+            case .failed, .dustWiped, .parcelOpened:
                 break
             }
         }
@@ -209,7 +242,8 @@ final class PlayModel: ObservableObject {
                             fromSize: fromSize, toSize: min(frame.width, frame.height) * 0.5, rotation: rotation, duration: flight))
     }
 
-    private func landInBox(_ slot: Int, combo: Int) {
+    private func landInBox(_ slot: Int, combo: Int, art: String) {
+        if Profile.shared.collect(art) { newCollected += 1 }
         guard boxes[slot] != nil else { return }
         boxes[slot]!.have = min(boxes[slot]!.need, boxes[slot]!.have + 1)
         boxes[slot]!.bounce += 1
@@ -217,6 +251,7 @@ final class PlayModel: ObservableObject {
     }
 
     func flyerDone(_ id: UUID) { flyers.removeAll { $0.id == id } }
+    func puffDone(_ id: UUID) { puffs.removeAll { $0.id == id } }
 
     private func schedule(_ at: Date, _ action: @escaping () -> Void) {
         pending += 1
@@ -330,12 +365,20 @@ final class PlayModel: ObservableObject {
         hintItem = nil
         Sound.play("win")
         Haptics.success()
-        earnedStars = Economy.stars(continues: game.continues, boosters: game.boostersUsed)
-        earnedCoins = Economy.reward(level: level, stars: earnedStars, combos: comboCoins)
-        chest = level.number % 10 == 0
         let profile = Profile.shared
-        profile.winLevel(stars: earnedStars, coins: earnedCoins + (chest ? 100 : 0))
-        if chest { profile.grantUnlimitedHearts(minutes: 30) }
+        if let day = level.daily {
+            let result = profile.winDaily(day: day)
+            earnedStars = 1
+            earnedCoins = result.coins + comboCoins
+            weeklyBonus = result.weekly
+            if comboCoins > 0 { profile.addCoins(comboCoins) }
+        } else {
+            earnedStars = Economy.stars(continues: game.continues, boosters: game.boostersUsed)
+            earnedCoins = Economy.reward(level: level, stars: earnedStars, combos: comboCoins)
+            chest = level.number % 10 == 0
+            profile.winLevel(stars: earnedStars, coins: earnedCoins + (chest ? 100 : 0))
+            if chest { profile.grantUnlimitedHearts(minutes: 30) }
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.7) { [weak self] in
             withAnimation(.spring(response: 0.45, dampingFraction: 0.75)) { self?.phase = .result }
         }
@@ -354,12 +397,18 @@ final class PlayModel: ObservableObject {
     // MARK: - 튜토리얼
 
     private func tutorialToast() {
+        if isDaily {
+            toast = "오늘의 정리! 하트 걱정 없이 즐겨요"
+        } else {
         switch level.number {
         case 1: toast = "상자에 적힌 물건을 찾아 톡 눌러요!"
         case 2: toast = "맞는 상자가 없으면 보관함에 들어가요"
         case 3: toast = "보관함이 꽉 찬 채 잘못 누르면 실패!"
+        case 16: toast = "먼지 덮인 물건은 한 번 눌러 털어요!"
         case Economy.freeHeartLevels + 1: toast = "이제부터는 포기하면 하트가 줄어요 ❤️"
+        case 26: toast = "택배 상자를 열면 물건이 쏟아져요 📦"
         default: if level.spec.isHard { toast = "어려운 레벨! 보상 2배" }
+        }
         }
         let t = toast
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) { [weak self] in
@@ -370,6 +419,6 @@ final class PlayModel: ObservableObject {
     private func showTutorialHint() {
         guard phase == .playing, level.number == 1 else { return }
         let active = game.activeCategories
-        hintItem = game.present.indices.last { game.present[$0] && active.contains(level.items[$0].category) }
+        hintItem = game.present.indices.last { game.canTap($0) && active.contains(level.items[$0].category) }
     }
 }

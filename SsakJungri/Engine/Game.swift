@@ -16,6 +16,10 @@ public enum GameEvent: Equatable, Sendable {
     case trayToBox(item: Int, slot: Int)
     case boxCompleted(slot: Int, category: String)
     case boxOpened(slot: Int, category: String)
+    /// 먼지를 털었다 (물건은 그대로)
+    case dustWiped(item: Int)
+    /// 택배 상자를 열었다: 안의 물건이 나온다
+    case parcelOpened(parcel: Int, items: [Int])
     /// 보관 칸이 꽉 찬 채 맞지 않는 물건을 눌렀다
     case failed(item: Int)
     case won
@@ -39,6 +43,10 @@ public struct GameState: Sendable {
     /// 아직 나오지 않은 상자 수
     public private(set) var boxesLeft: [String: Int]
     public private(set) var status: Status = .playing
+    /// 아직 먼지에 덮인 물건
+    public private(set) var dusty: Set<Int>
+    /// 아직 안 연 택배 상자 안의 물건
+    public private(set) var hidden: Set<Int>
     /// 별 계산용
     public private(set) var continues = 0
     public private(set) var boostersUsed = 0
@@ -49,6 +57,8 @@ public struct GameState: Sendable {
         boxes = Array(repeating: nil, count: GameState.boxSlots)
         boxesLeft = level.boxesPerCategory
         trayCapacity = level.spec.trayCapacity
+        dusty = Set(level.items.filter(\.dusty).map(\.id))
+        hidden = Set(level.items.filter { $0.inside != nil }.map(\.id))
         _ = openBoxes()
     }
 
@@ -64,6 +74,11 @@ public struct GameState: Sendable {
 
     public func item(_ id: Int) -> PlacedItem { level.items[id] }
 
+    /// 지금 방에 보이는 물건 (택배 상자 안은 빼고)
+    public var visible: [Bool] { present.indices.map { present[$0] && !hidden.contains($0) } }
+
+    public func canTap(_ id: Int) -> Bool { present.indices.contains(id) && present[id] && !hidden.contains(id) }
+
     /// 그 종류를 담을 수 있는 상자 칸
     public func slot(for category: String) -> Int? {
         boxes.firstIndex { $0?.category == category }
@@ -72,7 +87,17 @@ public struct GameState: Sendable {
     // MARK: - 진행
 
     public mutating func tap(_ id: Int) -> [GameEvent] {
-        guard status == .playing, present.indices.contains(id), present[id] else { return [] }
+        guard status == .playing, canTap(id) else { return [] }
+        if level.items[id].isParcel {
+            present[id] = false
+            let contents = level.items.filter { $0.inside == id }.map(\.id)
+            hidden.subtract(contents)
+            return [.parcelOpened(parcel: id, items: contents)] + checkWin()
+        }
+        if dusty.contains(id) {
+            dusty.remove(id)
+            return [.dustWiped(item: id)]
+        }
         let category = level.items[id].category
         var events: [GameEvent] = []
         if let slot = slot(for: category) {
@@ -136,6 +161,8 @@ public struct GameState: Sendable {
         }
         for id in present.indices.reversed() where needed > 0 && present[id] && level.items[id].category == box.category {
             present[id] = false
+            dusty.remove(id)
+            hidden.remove(id)
             events.append(.toBox(item: id, slot: slot))
             boxes[slot]!.have += 1
             needed -= 1
@@ -148,9 +175,9 @@ public struct GameState: Sendable {
     /// 도구 "돋보기"가 가리킬 물건 (지금 상자에 맞고 잘 보이는 것 중 가장 위)
     public mutating func hint(counting: Bool = true) -> Int? {
         let active = activeCategories
-        let candidates = Visibility.accessible(items: level.items, present: present, threshold: 0.45)
+        let candidates = Visibility.accessible(items: level.items, present: visible, threshold: 0.45)
             .filter { active.contains(level.items[$0].category) }
-        guard let best = candidates.last ?? present.indices.last(where: { present[$0] && active.contains(level.items[$0].category) })
+        guard let best = candidates.last ?? present.indices.last(where: { canTap($0) && active.contains(level.items[$0].category) })
         else { return nil }
         if counting { boostersUsed += 1 }
         return best

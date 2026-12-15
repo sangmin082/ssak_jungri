@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 투명 버블 우산 -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M128 196 L128 214 Q128 226 114 226 Q100 226 100 212" fill="none" stroke="#4a3426" stroke-width="22"/>
+  <path d="M128 196 L128 214 Q128 226 114 226 Q100 226 100 212" fill="none" stroke="#ffb3c7" stroke-width="10"/>
+  <rect x="123" y="30" width="10" height="170" rx="3" fill="#ddd6c8" stroke="#4a3426" stroke-width="5"/>
+  <path d="M42 164 Q30 34 128 28 Q226 34 214 164 Q172 180 128 180 Q84 180 42 164 Z" fill="#e2f4ff" opacity=".82"/>
+  <path d="M176 172 Q188 80 150 32 Q224 44 214 164 Q196 170 176 172 Z" fill="#b9e0f7" opacity=".8"/>
+  <path d="M128 30 Q80 70 80 176 M128 30 Q176 70 176 176" fill="none" stroke="#8fbfdd" stroke-width="5"/>
+  <path d="M50 110 Q52 58 96 42" fill="none" stroke="#fff" stroke-width="9" opacity=".95"/>
+  <circle cx="58" cy="132" r="5" fill="#fff" opacity=".95"/>
+  <path d="M158 88 Q152 98 152 101 Q152 107 158 107 Q164 107 164 101 Q164 98 158 88 Z" fill="#8ec5ff" stroke="#4a3426" stroke-width="3"/>
+  <path d="M98 122 Q93 130 93 133 Q93 138 98 138 Q103 138 103 133 Q103 130 98 122 Z" fill="#8ec5ff" stroke="#4a3426" stroke-width="3"/>
+  <path d="M46 162 Q86 176 128 176 Q170 176 210 162" fill="none" stroke="#ffb3c7" stroke-width="8"/>
+  <path d="M42 164 Q30 34 128 28 Q226 34 214 164 Q172 180 128 180 Q84 180 42 164 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <circle cx="128" cy="22" r="7" fill="#ffb3c7" stroke="#4a3426" stroke-width="5"/>
+  </g>
+</svg>

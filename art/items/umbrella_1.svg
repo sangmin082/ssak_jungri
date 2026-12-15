@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 접힌 장우산 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="translate(6 22) rotate(34 128 128)">
+  <rect x="121" y="-6" width="14" height="28" rx="6" fill="#ffd36e" stroke="#4a3426" stroke-width="6"/>
+  <path d="M128 196 L128 220 Q128 244 104 244 Q84 244 82 224" fill="none" stroke="#4a3426" stroke-width="30"/>
+  <path d="M128 196 L128 220 Q128 244 104 244 Q84 244 82 224" fill="none" stroke="#c98b5e" stroke-width="16"/>
+  <path d="M122 228 Q120 236 108 238" fill="none" stroke="#fff" stroke-width="5" opacity=".6"/>
+  <rect x="120" y="162" width="16" height="40" rx="4" fill="#ddd6c8" stroke="#4a3426" stroke-width="6"/>
+  <path d="M128 14 Q150 80 162 140 Q166 168 142 172 L114 172 Q90 168 94 140 Q106 80 128 14 Z" fill="#8ec5ff"/>
+  <path d="M128 14 Q150 80 162 140 Q166 168 142 172 L134 172 Q156 146 128 14 Z" fill="#6eaae6"/>
+  <path d="M118 56 Q106 100 102 136" stroke="#fff" stroke-width="7" opacity=".8" fill="none"/>
+  <path d="M128 40 Q122 104 116 168 M130 60 Q142 116 146 168" fill="none" stroke="#4a3426" stroke-width="5"/>
+  <path d="M128 14 Q150 80 162 140 Q166 168 142 172 L114 172 Q90 168 94 140 Q106 80 128 14 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M92 110 L164 116 L166 140 L90 134 Z" fill="#ffb3c7" stroke="#4a3426" stroke-width="6"/>
+  <circle cx="144" cy="127" r="8" fill="#ffd36e" stroke="#4a3426" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 펌프 로션 -->
+  <g stroke-linejoin="round" stroke-linecap="round" transform="translate(8 0)">
+  <rect x="120" y="54" width="16" height="36" rx="4" fill="#fbf8f1" stroke="#4a3426" stroke-width="6"/>
+  <path d="M164 42 Q164 28 150 28 L58 30 Q44 30 44 42 Q44 52 56 52 L100 52 L104 62 L152 62 Q164 62 164 50 Z" fill="#fbf8f1"/>
+  <path d="M150 32 Q160 34 160 44 L160 50 Q160 58 150 58 L130 58 Q150 50 150 32 Z" fill="#ddd6c8"/>
+  <rect x="58" y="35" width="40" height="6" rx="3" fill="#fff" opacity=".9"/>
+  <path d="M164 42 Q164 28 150 28 L58 30 Q44 30 44 42 Q44 52 56 52 L100 52 L104 62 L152 62 Q164 62 164 50 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  <path d="M52 64 Q44 76 44 81 Q44 89 52 89 Q60 89 60 81 Q60 76 52 64 Z" fill="#fff" stroke="#4a3426" stroke-width="4"/>
+  <rect x="94" y="84" width="68" height="26" rx="7" fill="#fbf8f1" stroke="#4a3426" stroke-width="7"/>
+  <path d="M68 134 Q68 104 98 104 L158 104 Q188 104 188 134 L188 212 Q188 238 162 238 L94 238 Q68 238 68 212 Z" fill="#ffc9a0"/>
+  <path d="M164 108 Q186 112 186 136 L186 212 Q186 234 162 234 L146 234 Q172 210 164 108 Z" fill="#f2ad7e"/>
+  <rect x="78" y="118" width="9" height="62" rx="4.5" fill="#fff" opacity=".8"/>
+  <rect x="92" y="146" width="72" height="64" rx="12" fill="#fff4dc" stroke="#4a3426" stroke-width="5"/>
+  <path d="M128 200 Q106 190 110 168 Q114 156 128 152 Q142 156 146 168 Q150 190 128 200 Z" fill="#8fd3b6" stroke="#4a3426" stroke-width="4"/>
+  <path d="M128 194 L128 164" stroke="#4a3426" stroke-width="3"/>
+  <path d="M68 134 Q68 104 98 104 L158 104 Q188 104 188 134 L188 212 Q188 238 162 238 L94 238 Q68 238 68 212 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

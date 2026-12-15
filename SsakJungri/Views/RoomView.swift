@@ -89,15 +89,17 @@ final class ItemMasks {
         return (origin, UnitPoint(x: m.centerX, y: m.bottom))
     }
 
-    /// 방 단위의 점 p가 이 물건의 그려진 부분 위인가
-    func contains(_ item: PlacedItem, _ p: CGPoint) -> Bool {
+    /// 방 단위의 점 p가 이 물건의 그려진 부분 위인가 (cover: 위에 덮인 그림, 예: 먼지)
+    func contains(_ item: PlacedItem, _ p: CGPoint, cover: String? = nil) -> Bool {
         let m = mask(item.art)
         let dx = p.x - item.x, dy = p.y - item.y
         let r = -item.rotation * .pi / 180
         let lx = dx * cos(r) - dy * sin(r), ly = dx * sin(r) + dy * cos(r)
         let u = m.centerX + lx / item.size, v = m.bottom + ly / item.size
         guard u >= 0, v >= 0, u < 1, v < 1 else { return false }
-        return m.hit(u: u, v: v)
+        if m.hit(u: u, v: v) { return true }
+        if let cover { return mask(cover).hit(u: u, v: v) }
+        return false
     }
 
     /// 화면에 보이는 물건의 가운데 (방 단위)

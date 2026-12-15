@@ -1,8 +1,10 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct SsakJungriApp: App {
     @StateObject private var profile = Profile.shared
+    @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
@@ -11,6 +13,10 @@ struct SsakJungriApp: App {
                 .onAppear {
                     Store.shared.onCoins = { Profile.shared.addCoins($0) }
                     AdManager.shared.start()
+                }
+                .onChange(of: phase) { _, now in
+                    if now == .background { Notifier.schedule() }
+                    if now == .active { UNUserNotificationCenter.current().setBadgeCount(0) }
                 }
         }
     }

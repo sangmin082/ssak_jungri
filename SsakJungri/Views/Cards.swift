@@ -59,7 +59,7 @@ struct FailCard: View {
             Button(action: giveUp) {
                 HStack(spacing: 6) {
                     Text("포기하기")
-                    if profile.heartsMatter(level: model.level.number) && !profile.heartsUnlimited {
+                    if model.costsHeart {
                         HeartIcon(size: 16)
                         Text("-1")
                     }
@@ -106,7 +106,7 @@ struct ResultCard: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Ribbon(text: "레벨 \(model.level.number) 클리어!", color: Theme.mint)
+            Ribbon(text: model.isDaily ? "오늘의 정리 완료!" : "레벨 \(model.level.number) 클리어!", color: Theme.mint)
                 .padding(.top, -26)
             HStack(spacing: 10) {
                 ForEach(1...3, id: \.self) { i in
@@ -120,6 +120,20 @@ struct ResultCard: View {
             HStack(spacing: 18) {
                 reward(icon: AnyView(StarIcon(size: 26)), text: "+\(model.earnedStars)")
                 reward(icon: AnyView(CoinIcon(size: 26)), text: "+\(model.earnedCoins * (model.doubled ? 2 : 1))")
+            }
+            if model.weeklyBonus {
+                HStack(spacing: 6) {
+                    Image(systemName: "flame.fill").foregroundStyle(Theme.heart)
+                    Text("7일 연속! 보너스 코인 \(Daily.weeklyBonus)").font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
+                }
+                .padding(8)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.paper))
+            }
+            if model.newCollected > 0 {
+                HStack(spacing: 6) {
+                    Image(systemName: "book.fill").foregroundStyle(Theme.lilacDeep)
+                    Text("도감에 새 물건 \(model.newCollected)개 등록!").font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
+                }
             }
             if model.chest {
                 HStack(spacing: 6) {
@@ -188,7 +202,7 @@ struct PauseCard: View {
             Button(action: quit) {
                 HStack(spacing: 6) {
                     Text("그만하기")
-                    if model.tapped && profile.heartsMatter(level: model.level.number) && !profile.heartsUnlimited {
+                    if model.tapped && model.costsHeart {
                         HeartIcon(size: 16)
                         Text("-1")
                     }

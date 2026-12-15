@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 코르크 마개 파란 유리병 -->
+  <defs>
+    <clipPath id="bottle_5-b"><path d="M110 66 L146 66 L146 112 Q188 130 188 180 Q188 226 170 238 L86 238 Q68 226 68 180 Q68 130 110 112 Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <rect x="108" y="26" width="40" height="44" rx="10" fill="#d9a066" stroke="#4a3426" stroke-width="7"/>
+    <rect x="134" y="30" width="10" height="36" rx="4" fill="#bf8650"/>
+    <circle cx="118" cy="40" r="3" fill="#a96f44"/><circle cx="128" cy="52" r="3" fill="#a96f44"/><circle cx="118" cy="60" r="2.5" fill="#a96f44"/>
+    <path d="M110 66 L146 66 L146 112 Q188 130 188 180 Q188 226 170 238 L86 238 Q68 226 68 180 Q68 130 110 112 Z" fill="#7fa8f5"/>
+    <g clip-path="url(#bottle_5-b)">
+      <path d="M150 60 L196 60 L196 244 L148 244 Q172 210 170 172 Q168 134 140 116 Z" fill="#5f8de6"/>
+    </g>
+    <path d="M100 150 L103 158 L111 160 L103 162 L100 170 L97 162 L89 160 L97 158 Z" fill="#fff" opacity=".9"/>
+    <path d="M150 190 L152 196 L158 198 L152 200 L150 206 L148 200 L142 198 L148 196 Z" fill="#fff6b0"/>
+    <path d="M118 210 L120 215 L125 217 L120 219 L118 224 L116 219 L111 217 L116 215 Z" fill="#fff" opacity=".8"/>
+    <path d="M84 168 Q84 140 104 130" fill="none" stroke="#fff" stroke-width="9" opacity=".75"/>
+    <rect x="115" y="74" width="7" height="28" rx="3.5" fill="#fff" opacity=".75"/>
+    <path d="M110 66 L146 66 L146 112 Q188 130 188 180 Q188 226 170 238 L86 238 Q68 226 68 180 Q68 130 110 112 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    <rect x="102" y="64" width="52" height="14" rx="7" fill="#9dbdf8" stroke="#4a3426" stroke-width="6"/>
+    <rect x="106" y="94" width="44" height="13" rx="5" fill="#ff9fb8" stroke="#4a3426" stroke-width="5"/>
+    <path d="M150 100 Q170 80 178 94 Q174 108 150 100 Z" fill="#ff9fb8" stroke="#4a3426" stroke-width="5"/>
+    <path d="M150 100 L162 126 L170 120 Z" fill="#ff9fb8" stroke="#4a3426" stroke-width="5"/>
+    <circle cx="150" cy="100" r="6" fill="#f27f9c" stroke="#4a3426" stroke-width="4"/>
+  </g>
+</svg>

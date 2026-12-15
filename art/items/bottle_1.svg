@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 스포츠 물병 -->
+  <defs>
+    <clipPath id="bottle_1-b"><path d="M80 108 Q80 86 102 84 L154 84 Q176 86 176 108 L176 220 Q176 238 158 238 L98 238 Q80 238 80 220 Z"/></clipPath>
+    <clipPath id="bottle_1-c"><path d="M92 86 L92 72 Q92 60 104 60 L152 60 Q164 60 164 72 L164 86 Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160 74 Q196 62 196 92 Q196 114 170 110" fill="none" stroke="#4a3426" stroke-width="22"/>
+    <path d="M160 74 Q196 62 196 92 Q196 114 170 110" fill="none" stroke="#ff9fb8" stroke-width="9"/>
+    <rect x="112" y="26" width="32" height="40" rx="10" fill="#fffaf0" stroke="#4a3426" stroke-width="7"/>
+    <rect x="132" y="30" width="9" height="32" rx="4" fill="#e8e1d3"/>
+    <rect x="120" y="18" width="16" height="14" rx="6" fill="#ff9fb8" stroke="#4a3426" stroke-width="6"/>
+    <path d="M92 86 L92 72 Q92 60 104 60 L152 60 Q164 60 164 72 L164 86 Z" fill="#ff9fb8"/>
+    <g clip-path="url(#bottle_1-c)"><rect x="144" y="56" width="24" height="34" fill="#ee7f9c"/></g>
+    <path d="M92 86 L92 72 Q92 60 104 60 L152 60 Q164 60 164 72 L164 86 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    <path d="M80 108 Q80 86 102 84 L154 84 Q176 86 176 108 L176 220 Q176 238 158 238 L98 238 Q80 238 80 220 Z" fill="#8ccfff"/>
+    <g clip-path="url(#bottle_1-b)">
+      <rect x="152" y="80" width="30" height="162" fill="#68b4ee"/>
+      <rect x="76" y="140" width="104" height="46" fill="#fffaf0"/>
+      <rect x="152" y="140" width="30" height="46" fill="#ebe4d6"/>
+    </g>
+    <path d="M80 140 L176 140 M80 186 L176 186" stroke="#4a3426" stroke-width="5"/>
+    <path d="M128 148 Q142 164 142 170 Q142 180 128 180 Q114 180 114 170 Q114 164 128 148 Z" fill="#68b4ee" stroke="#4a3426" stroke-width="4"/>
+    <circle cx="123" cy="169" r="3" fill="#fff"/>
+    <path d="M100 200 L156 200 M100 214 L156 214" stroke="#4a3426" stroke-width="4" opacity=".35"/>
+    <rect x="90" y="96" width="9" height="36" rx="4.5" fill="#fff" opacity=".75"/>
+    <rect x="90" y="196" width="9" height="20" rx="4.5" fill="#fff" opacity=".75"/>
+    <path d="M80 108 Q80 86 102 84 L154 84 Q176 86 176 108 L176 220 Q176 238 158 238 L98 238 Q80 238 80 220 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+  </g>
+</svg>

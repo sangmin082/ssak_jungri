@@ -18,6 +18,44 @@ struct ProfileData: Codable {
     var winsSinceInterstitial = 0
     var interstitialsShown = 0
     var removeAdsOffered = false
+    /// 오늘의 정리
+    var lastDailyDay: Int?
+    var dailyStreak = 0
+    /// 출석: 마지막으로 받은 날, 다음에 받을 칸 (0...6)
+    var attendanceDay: Int?
+    var attendanceIndex = 0
+    /// 도감: 상자에 담아 본 물건 그림, 보상을 받은 종류
+    var collected: Set<String> = []
+    var collectionClaimed: Set<String> = []
+    var notificationsAsked = false
+
+    init() {}
+
+    // 예전 저장본에 없는 칸은 기본값으로 읽는다
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = ProfileData()
+        level = try c.decodeIfPresent(Int.self, forKey: .level) ?? d.level
+        stars = try c.decodeIfPresent(Int.self, forKey: .stars) ?? d.stars
+        coins = try c.decodeIfPresent(Int.self, forKey: .coins) ?? d.coins
+        hearts = try c.decodeIfPresent(Hearts.self, forKey: .hearts) ?? d.hearts
+        decor = try c.decodeIfPresent([String: [String: Int]].self, forKey: .decor) ?? d.decor
+        roomIndex = try c.decodeIfPresent(Int.self, forKey: .roomIndex) ?? d.roomIndex
+        winStreak = try c.decodeIfPresent(Int.self, forKey: .winStreak) ?? d.winStreak
+        bestStreak = try c.decodeIfPresent(Int.self, forKey: .bestStreak) ?? d.bestStreak
+        soundOn = try c.decodeIfPresent(Bool.self, forKey: .soundOn) ?? d.soundOn
+        hapticsOn = try c.decodeIfPresent(Bool.self, forKey: .hapticsOn) ?? d.hapticsOn
+        winsSinceInterstitial = try c.decodeIfPresent(Int.self, forKey: .winsSinceInterstitial) ?? d.winsSinceInterstitial
+        interstitialsShown = try c.decodeIfPresent(Int.self, forKey: .interstitialsShown) ?? d.interstitialsShown
+        removeAdsOffered = try c.decodeIfPresent(Bool.self, forKey: .removeAdsOffered) ?? d.removeAdsOffered
+        lastDailyDay = try c.decodeIfPresent(Int.self, forKey: .lastDailyDay)
+        dailyStreak = try c.decodeIfPresent(Int.self, forKey: .dailyStreak) ?? d.dailyStreak
+        attendanceDay = try c.decodeIfPresent(Int.self, forKey: .attendanceDay)
+        attendanceIndex = try c.decodeIfPresent(Int.self, forKey: .attendanceIndex) ?? d.attendanceIndex
+        collected = try c.decodeIfPresent(Set<String>.self, forKey: .collected) ?? d.collected
+        collectionClaimed = try c.decodeIfPresent(Set<String>.self, forKey: .collectionClaimed) ?? d.collectionClaimed
+        notificationsAsked = try c.decodeIfPresent(Bool.self, forKey: .notificationsAsked) ?? d.notificationsAsked
+    }
 }
 
 @MainActor
@@ -120,6 +158,91 @@ final class Profile: ObservableObject {
         data.decor[room.id, default: [:]][slot.id] = style
         return true
     }
+
+    // MARK: - 오늘의 정리 · 출석
+
+    var today: Int { Daily.day(now, secondsFromGMT: TimeZone.current.secondsFromGMT(for: now)) }
+    var dailyDone: Bool { data.lastDailyDay == today }
+    var dailyStreak: Int {
+        guard let last = data.lastDailyDay, last >= today - 1 else { return 0 }
+        return data.dailyStreak
+    }
+
+    /// 오늘의 정리를 깼다: 코인(7일째마다 큰 보상)과 별 1개
+    func winDaily(day: Int) -> (coins: Int, weekly: Bool) {
+        let streak = (data.lastDailyDay == day - 1) ? data.dailyStreak + 1 : 1
+        data.lastDailyDay = day
+        data.dailyStreak = streak
+        let weekly = streak % 7 == 0
+        let coins = Daily.reward + (weekly ? Daily.weeklyBonus : 0)
+        data.coins += coins
+        data.stars += 1
+        data.winsSinceInterstitial += 1
+        return (coins, weekly)
+    }
+
+    var attendanceAvailable: Bool { data.attendanceDay != today }
+    var attendanceIndex: Int { data.attendanceIndex % Daily.attendance.count }
+
+    func claimAttendance() -> Daily.Gift? {
+        guard attendanceAvailable else { return nil }
+        // 하루 이상 빠지면 처음 칸부터
+        if let last = data.attendanceDay, last < today - 1 { data.attendanceIndex = 0 }
+        let gift = Daily.attendance[data.attendanceIndex % Daily.attendance.count]
+        data.attendanceDay = today
+        data.attendanceIndex = (data.attendanceIndex % Daily.attendance.count) + 1
+        switch gift {
+        case .coins(let n): data.coins += n
+        case .stars(let n): data.stars += n
+        case .unlimitedHearts(let m): data.hearts.grantUnlimited(minutes: m, now: Date())
+        case .bundle(let st, let c): data.stars += st; data.coins += c
+        }
+        return gift
+    }
+
+    /// 다음에 받을 출석 칸 (빠진 날이 있으면 처음부터)
+    var nextAttendanceIndex: Int {
+        if let last = data.attendanceDay, last < today - 1 { return 0 }
+        return data.attendanceIndex % Daily.attendance.count
+    }
+
+    // MARK: - 도감
+
+    /// 처음 담은 물건이면 true
+    @discardableResult
+    func collect(_ art: String) -> Bool {
+        guard !data.collected.contains(art) else { return false }
+        data.collected.insert(art)
+        return true
+    }
+
+    func isCollected(_ art: String) -> Bool { data.collected.contains(art) }
+
+    func collectedCount(_ c: Category) -> Int { (1...c.variants).filter { isCollected(c.art($0)) }.count }
+
+    func canClaimCollection(_ c: Category) -> Bool {
+        collectedCount(c) == c.variants && !data.collectionClaimed.contains(c.id)
+    }
+
+    var collectionClaimable: Bool { Catalog.all.contains { canClaimCollection($0) } }
+
+    func claimCollection(_ c: Category) {
+        guard canClaimCollection(c) else { return }
+        data.collectionClaimed.insert(c.id)
+        data.coins += Economy.collectionReward
+    }
+
+    // MARK: - 방 넘어가기
+
+    var hasNextRoom: Bool { data.roomIndex + 1 < Rooms.all.count }
+
+    func advanceRoom() {
+        guard roomComplete, hasNextRoom else { return }
+        data.roomIndex += 1
+    }
+
+    var notificationsAsked: Bool { data.notificationsAsked }
+    func markNotificationsAsked() { data.notificationsAsked = true }
 
     func setSound(_ on: Bool) { data.soundOn = on }
     func setHaptics(_ on: Bool) { data.hapticsOn = on }

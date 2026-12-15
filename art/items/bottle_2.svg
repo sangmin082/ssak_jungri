@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 유리 우유병 -->
+  <defs>
+    <clipPath id="bottle_2-b"><path d="M104 56 L152 56 L152 84 Q180 104 180 142 L180 220 Q180 238 162 238 L94 238 Q76 238 76 220 L76 142 Q76 104 104 84 Z"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 56 L152 56 L152 84 Q180 104 180 142 L180 220 Q180 238 162 238 L94 238 Q76 238 76 220 L76 142 Q76 104 104 84 Z" fill="#e2f3f6"/>
+    <g clip-path="url(#bottle_2-b)">
+      <path d="M70 118 Q92 108 112 118 Q134 128 152 116 Q168 108 186 116 L186 244 L70 244 Z" fill="#fffdf6"/>
+      <path d="M156 60 L186 60 L186 244 L152 244 Q164 200 162 150 Q160 110 148 96 Z" fill="#efe8d8"/>
+    </g>
+    <path d="M76 120 Q92 110 112 118 Q134 128 152 116 Q166 110 180 118" fill="none" stroke="#4a3426" stroke-width="4" opacity=".4"/>
+    <ellipse cx="128" cy="182" rx="34" ry="30" fill="#8ec5ff" stroke="#4a3426" stroke-width="5"/>
+    <path d="M110 188 Q114 168 128 168 Q142 168 146 188 Q146 200 128 200 Q110 200 110 188 Z" fill="#fffaf0" stroke="#4a3426" stroke-width="4"/>
+    <ellipse cx="128" cy="191" rx="11" ry="6" fill="#ffb3c7"/>
+    <circle cx="123" cy="191" r="1.8" fill="#4a3426"/><circle cx="133" cy="191" r="1.8" fill="#4a3426"/>
+    <circle cx="121" cy="180" r="2.6" fill="#4a3426"/><circle cx="135" cy="180" r="2.6" fill="#4a3426"/>
+    <path d="M114 170 Q106 164 110 158 M142 170 Q150 164 146 158" fill="none" stroke="#4a3426" stroke-width="4"/>
+    <rect x="88" y="128" width="9" height="44" rx="4.5" fill="#fff" opacity=".9"/>
+    <rect x="110" y="66" width="8" height="22" rx="4" fill="#fff" opacity=".9"/>
+    <path d="M104 56 L152 56 L152 84 Q180 104 180 142 L180 220 Q180 238 162 238 L94 238 Q76 238 76 220 L76 142 Q76 104 104 84 Z" fill="none" stroke="#4a3426" stroke-width="7"/>
+    <path d="M96 52 Q96 30 128 30 Q160 30 160 52 L160 62 Q128 70 96 62 Z" fill="#6fa8f0" stroke="#4a3426" stroke-width="7"/>
+    <path d="M142 34 Q160 36 160 52 L160 62 Q150 65 140 66 Q146 50 142 34 Z" fill="#5690dc"/>
+    <path d="M104 46 Q110 36 122 35" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>
+    <path d="M98 60 Q128 68 158 60" fill="none" stroke="#4a3426" stroke-width="4"/>
+  </g>
+</svg>
