@@ -11,9 +11,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  upload:
-    runs-on: macos-26
-    timeout-minutes: 45
+  # 번들 ID 등록·앱 확인·빌드 번호·인앱 상품 — Mac이 필요 없어서 리눅스에서 먼저 한다
+  # (Mac 서버가 모자라 대기가 길어도 이 단계는 바로 끝난다)
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      build_number: ${{ steps.asc.outputs.build_number }}
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -57,17 +61,29 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" scripts/asc.py \
             --bundle-id "$BUNDLE_ID" --name "$APP_NAME" --min-build "${{ github.run_number }}"
 
+  upload:
+    needs: prepare
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
+    steps:
+      - uses: actions/checkout@v4
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
       - name: Build and upload
-        env:
-          BUILD_NUMBER: ${{ steps.asc.outputs.build_number }}
         run: bundle exec fastlane beta
 
       - name: Summary
         run: |
           echo "## TestFlight 업로드 완료" >> "$GITHUB_STEP_SUMMARY"
-          echo "빌드 ${{ steps.asc.outputs.build_number }}이(가) 처리되면 TestFlight 앱에 나타납니다(보통 5~15분)." >> "$GITHUB_STEP_SUMMARY"
+          echo "빌드 $BUILD_NUMBER이(가) 처리되면 TestFlight 앱에 나타납니다(보통 5~15분)." >> "$GITHUB_STEP_SUMMARY"
