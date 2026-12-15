@@ -40,7 +40,7 @@ final class Store: ObservableObject {
         updates = Task { [weak self] in
             await self?.refreshEntitlement()
             await self?.loadProducts()
-            for await result in Transaction.updates {
+            for await result in StoreKit.Transaction.updates {
                 await self?.handle(result)
             }
         }
@@ -83,7 +83,7 @@ final class Store: ObservableObject {
         notice = adsRemoved ? .restored : .nothingToRestore
     }
 
-    private func handle(_ result: VerificationResult<Transaction>, announce: Bool = false) async {
+    private func handle(_ result: VerificationResult<StoreKit.Transaction>, announce: Bool = false) async {
         guard case .verified(let transaction) = result else { return }
         if transaction.productID == Store.removeAdsID {
             setAdsRemoved(transaction.revocationDate == nil)
@@ -109,7 +109,7 @@ final class Store: ObservableObject {
 
     private func refreshEntitlement() async {
         var owned = false
-        for await result in Transaction.currentEntitlements {
+        for await result in StoreKit.Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
                transaction.productID == Store.removeAdsID, transaction.revocationDate == nil {
                 owned = true
