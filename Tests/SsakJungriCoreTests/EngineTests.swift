@@ -145,3 +145,16 @@ final class HeartsTests: XCTestCase {
         XCTAssertEqual(Economy.stars(continues: 1, boosters: 2), 1)
     }
 }
+
+final class ExportTests: XCTestCase {
+    /// EXPORT=경로 이면 레벨 배치를 JSON으로 쓴다 (미리보기 그림용)
+    func testExportLevels() throws {
+        guard let path = ProcessInfo.processInfo.environment["EXPORT"] else { throw XCTSkip("EXPORT 없음") }
+        var out: [[String: Any]] = []
+        for n in [1, 5, 15, 30, 60] {
+            let l = Generator.level(n)
+            out.append(["n": n, "items": l.items.map { ["art": $0.art, "x": $0.x, "y": $0.y, "size": $0.size, "rot": $0.rotation] }])
+        }
+        try JSONSerialization.data(withJSONObject: out).write(to: URL(fileURLWithPath: path))
+    }
+}
