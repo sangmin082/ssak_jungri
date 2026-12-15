@@ -43,7 +43,8 @@ jobs:
       - name: Read app info
         run: |
           bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
-          app_name=$(plutil -extract CFBundleDisplayName raw SsakJungri/Info.plist)
+          # 스토어에 보이는 이름 (홈 화면 아이콘 이름은 Info.plist의 "싹정리")
+          app_name="싹정리: 방 정리 게임"
           echo "BUNDLE_ID=$bundle_id" >> "$GITHUB_ENV"
           echo "APP_NAME=$app_name" >> "$GITHUB_ENV"
           echo "번들 ID: $bundle_id, 이름: $app_name"
