@@ -49,11 +49,29 @@ def patch(kind, ident, attrs=None, rels=None):
 def patch_dropping_unknown(kind, ident, attrs):
     """모르는 속성이 있으면 그 속성을 빼고 다시 보낸다 (연령 등급 문항이 해마다 바뀜)."""
     attrs = dict(attrs)
-    for _ in range(len(attrs)):
+    for _ in range(len(attrs) + 10):
         try:
             return patch(kind, ident, attrs)
         except ApiError as e:
             text = str(e)
+            if "ATTRIBUTE.REQUIRED" in text:
+                # 새로 생긴 필수 문항: 기본은 '없음'(false), 등급형이면 NONE으로 다시
+                import re
+                need = re.findall(r"attribute '(\w+)'", text)
+                if need and need[0] not in attrs:
+                    attrs[need[0]] = False
+                    print(f"  필수 항목 추가: {need[0]}=false")
+                    continue
+                if need and attrs.get(need[0]) is False:
+                    attrs[need[0]] = "NONE"
+                    print(f"  필수 항목 다시: {need[0]}=NONE")
+                    continue
+            import re
+            ptr = re.findall(r"/data/attributes/(\w+)", text)
+            if ptr and ptr[0] in attrs and attrs[ptr[0]] is False and "ATTRIBUTE.REQUIRED" not in text:
+                attrs[ptr[0]] = "NONE"
+                print(f"  형식 바꿔 다시: {ptr[0]}=NONE")
+                continue
             bad = [k for k in attrs if f"'{k}'" in text or f"/{k}" in text or f'"{k}"' in text]
             if not bad:
                 raise
