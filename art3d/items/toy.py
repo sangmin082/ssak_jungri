@@ -43,7 +43,7 @@ def happy_eyes(c, r, sc, az=26, el=8, w=0.055):
 
 
 def v1():  # 갈색 곰 인형 + 빨간 나비넥타이
-    brown, light = fur("#b5703f"), fur("#f2d3ae")
+    brown, light = fur("#b5703f"), fur("#f4cfa2", 0.25)
     o = []
     body_c = (0, 0, 0.34)
     o.append(ball(0.31, body_c, brown, scale=(1.0, 0.9, 1.08)))
@@ -73,7 +73,7 @@ def v1():  # 갈색 곰 인형 + 빨간 나비넥타이
 
 
 def v2():  # 노란 오리 인형 + 하늘색 목도리
-    yel = fur("#ffcf3d", 0.35)
+    yel = fur("#ffc425", 0.3)
     org = mat("#f58a2a", rough=0.6, sheen=0.2)
     o = []
     o.append(ball(0.35, (0, 0.02, 0.34), yel, scale=(1.08, 1.0, 0.95)))
@@ -88,7 +88,7 @@ def v2():  # 노란 오리 인형 + 하늘색 목도리
     for s in (-1, 1):  # 날개
         o.append(ball(0.15, (s * 0.35, -0.02, 0.38), yel, scale=(0.45, 0.95, 0.75),
                       rot=(0, s * math.radians(-20), 0)))
-        o.append(ball(0.09, (s * 0.13, -0.27, 0.04), org, scale=(1.0, 1.5, 0.4)))  # 발
+        o.append(ball(0.09, (s * 0.14, -0.24, 0.05), org, scale=(1.05, 1.6, 0.45)))  # 발
     # 머리 깃털 세 가닥
     for dx, a in ((-0.04, 0.4), (0.0, 0.0), (0.045, -0.4)):
         o.append(tube([(dx, -0.04, 1.03), (dx * 1.8, -0.04, 1.10), (dx * 3 + 0.02 * a, -0.05, 1.13)], 0.022, m=yel))
@@ -108,22 +108,22 @@ def v3():  # 보라 공룡(트리케라톱스) 인형
         for y in (-0.16, 0.24):
             o.append(ball(0.11, (x, y, 0.10), pur, scale=(1, 1, 1.0)))
     # 꼬리
-    o.append(tube([(-0.40, 0.08, 0.36), (-0.62, 0.12, 0.26), (-0.80, 0.1, 0.22), (-0.92, 0.05, 0.28)], 0.12, m=pur,
-                  radii=[1.0, 0.7, 0.4, 0.15]))
+    o.append(tube([(-0.40, 0.08, 0.36), (-0.62, 0.12, 0.26), (-0.80, 0.1, 0.22), (-0.92, 0.05, 0.28)], 0.14, m=pur,
+                  radii=[1.0, 0.75, 0.45, 0.2]))
     # 등 가시
     for i, (x, z) in enumerate(((-0.40, 0.58), (-0.20, 0.68), (0.02, 0.68))):
         o.append(cyl(0.06, 0.11, r2=0.01, loc=(x, 0.06, z), m=pink, bevel=0.02,
                      rot=(0, math.radians(-20 + i * 15), 0)))
     hc, hr, hs = (0.38, -0.10, 0.62), 0.25, (1.05, 0.95, 0.92)
     # 목도리 같은 프릴 (부채꼴 판)
-    fr = ball(0.30, (0.30, 0.03, 0.74), pink, scale=(1.0, 0.22, 0.85), rot=(math.radians(-10), 0, math.radians(-30)))
+    fr = ball(0.25, (0.33, 0.04, 0.72), pink, scale=(1.0, 0.22, 0.82), rot=(math.radians(-10), 0, math.radians(-38)))
     o.append(fr)
     o.append(ball(hr, hc, pur, scale=hs))
     o.append(ball(0.14, surf(hc, hr * 0.75, 18, -20, hs), fur("#b598ea", 0.4), scale=(1.15, 0.9, 0.8)))
-    o.append(cyl(0.05, 0.16, r2=0.008, loc=surf(hc, hr * 0.92, 22, 8, hs), m=horn, bevel=0.02,
+    o.append(cyl(0.065, 0.20, r2=0.01, loc=surf(hc, hr * 0.92, 22, 8, hs), m=horn, bevel=0.02,
                  rot=(math.radians(55), 0, math.radians(18))))
     for s in (-1, 1):
-        o.append(cyl(0.035, 0.14, r2=0.006, loc=surf(hc, hr * 0.95, 20 + s * 38, 38, hs), m=horn, bevel=0.015,
+        o.append(cyl(0.05, 0.20, r2=0.008, loc=surf(hc, hr * 0.95, 20 + s * 38, 38, hs), m=horn, bevel=0.015,
                      rot=(math.radians(30), s * math.radians(25), 0)))
     o += eyes(hc, hr, hs, az=10 + 0, el=12, er=0.034)[0:0]
     for a in (-18, 42):
@@ -136,7 +136,7 @@ def v3():  # 보라 공룡(트리케라톱스) 인형
 
 
 def v4():  # 하얀 토끼 인형 + 분홍 리본
-    wht = fur("#fff1e4", 0.5)
+    wht = fur("#fff4e6", 0.3)
     pink = fur("#f7a1b5", 0.35)
     o = []
     o.append(ball(0.27, (0, 0.02, 0.30), wht, scale=(1.0, 0.9, 1.1)))
@@ -165,7 +165,7 @@ def v4():  # 하얀 토끼 인형 + 분홍 리본
 
 def v5():  # 주황 고양이 인형 (줄무늬 꼬리, 웃는 눈)
     org = fur("#f3923e", 0.4)
-    cream = fur("#fff0dc", 0.4)
+    cream = fur("#ffe9cc", 0.25)
     o = []
     o.append(ball(0.30, (0, 0.02, 0.33), org, scale=(1.0, 0.9, 1.05)))
     o.append(ball(0.19, (0, -0.15, 0.30), cream, scale=(0.95, 0.5, 1.0)))
