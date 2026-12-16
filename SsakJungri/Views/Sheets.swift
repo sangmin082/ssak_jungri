@@ -388,6 +388,12 @@ struct SettingsSheet: View {
                     .buttonStyle(.chunky(Theme.sky, Theme.skyDeep))
             }
 
+            HStack(spacing: 18) {
+                Link("개인정보 처리방침", destination: URL(string: "https://sangmin082.github.io/ssak-jungri/privacy.html")!)
+                Link("고객 지원", destination: URL(string: "https://sangmin082.github.io/ssak-jungri/")!)
+            }
+            .font(Theme.font(14, .semibold)).foregroundStyle(Theme.skyDeep).underline()
+
             VStack(spacing: 4) {
                 Text("싹정리 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
                 Text("최고 연승 \(profile.data.bestStreak) · 지금까지 깬 레벨 \(profile.level - 1)")
