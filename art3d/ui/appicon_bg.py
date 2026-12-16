@@ -7,7 +7,7 @@ raw = raw.crop(raw.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox(
 N = 1024
 bg = Image.new("RGBA", (N, N))
 d = ImageDraw.Draw(bg)
-top, bot = (255, 214, 196), (250, 168, 150)   # 복숭아 → 코랄
+top, bot = (255, 205, 120), (255, 128, 120)   # 복숭아 → 코랄
 for y in range(N):
     t = y / (N - 1)
     d.line([(0, y), (N, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bot)) + (255,))
