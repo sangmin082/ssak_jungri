@@ -2,7 +2,9 @@ import Foundation
 
 /// 레벨 번호 → 배치. 씨앗이 레벨 번호로 정해지므로 같은 레벨은 언제나 같다. 레벨은 끝없이 만들 수 있다.
 public enum Generator {
-    public static let maxItems = 72
+    public static let maxItems = 60
+    /// 물건 크기 배율 (3D 그림은 여백이 있어 작아 보여서 키운다)
+    public static let itemScale = 1.4
 
     public static func level(_ number: Int, room: Room = Rooms.living) -> Level {
         level(number, room: room, spec: LevelSpec.forLevel(number),
@@ -51,8 +53,9 @@ public enum Generator {
         var used: [Category] = []
         for c in picked {
             var n = Int(rng.range(Double(spec.boxesPerCategory.lowerBound), Double(spec.boxesPerCategory.upperBound) + 0.999))
-            if total + n * spec.boxSize > maxItems { n = 1 }
-            if total + n * spec.boxSize > maxItems { break }
+            let budget = maxItems - spec.parcels   // 택배 상자도 한 칸씩 차지한다
+            if total + n * spec.boxSize > budget { n = 1 }
+            if total + n * spec.boxSize > budget { break }
             boxes[c.id] = n
             total += n * spec.boxSize
             used.append(c)
@@ -80,7 +83,7 @@ public enum Generator {
                 pick -= s.weight
                 if pick <= 0 { surface = s; break }
             }
-            let size = c.size * surface.scale * rng.range(0.92, 1.08)
+            let size = c.size * itemScale * surface.scale * rng.range(0.92, 1.08)
             let rot = rng.unit() < 0.6 ? rng.range(-14, 14) : 0
             var best = (x: 0.0, y: 0.0, score: Double.infinity)
             let pile = rng.unit() < spec.clutter
@@ -107,7 +110,7 @@ public enum Generator {
             free.shuffle(using: &rng)
             for k in 0..<spec.parcels {
                 let f = floors[Int(rng.unit() * Double(floors.count)) % floors.count]
-                let size = 150.0
+                let size = 150.0 * itemScale * 0.9
                 let px = rng.range(f.x0 + 80, max(f.x0 + 80, f.x1 - 80)), py = rng.range(f.y0 + 20, f.y1)
                 parcels.append((px, py, size))
                 let count = 3 + Int(rng.unit() * 2)
