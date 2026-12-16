@@ -67,7 +67,7 @@ def v4():  # 잎사귀 오렌지 주스
     cyl(0.092, 0.03, loc=(0, -0.278, 0.275), m=mat("#ffc24a", rough=0.3, coat=0.5), rot=rot, bevel=0.01)
     for k in range(4):
         a = math.pi * k / 4
-        cyl(0.008, 0.17, loc=(0, -0.294, 0.275), m=mat("#fff4e4", rough=0.4), rot=(math.pi / 2, a, 0), bevel=0)
+        cyl(0.008, 0.17, loc=(0, -0.294, 0.275), m=mat("#fff4e4", rough=0.4), rot=(0, a, 0), bevel=0)
 
 
 def v5():  # 코르크 마개 별빛 물약병
