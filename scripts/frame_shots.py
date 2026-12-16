@@ -12,9 +12,9 @@ W, H = 1320, 2868
 SHOTS = [  # (원본 이름 앞부분, 문구, 배경 위, 배경 아래)
     ("2_play", "물건을 찾아\n상자에 쏙!", (255, 201, 58), (255, 128, 120)),
     ("1_home", "정리할수록\n방이 예뻐져요", (69, 207, 143), (79, 169, 255)),
-    ("5_decor", "별을 모아\n내 방 꾸미기", (255, 111, 146), (167, 125, 255)),
-    ("3_play_bedroom", "막히면 힌트로\n톡! 해결", (79, 169, 255), (167, 125, 255)),
-    ("4_home_kitchen", "거실·침실·부엌\n계속 열리는 방", (255, 201, 58), (69, 207, 143)),
+    ("6_home_bedroom", "별을 모아\n내 방 꾸미기", (255, 111, 146), (167, 125, 255)),
+    ("3_play_bedroom", "방마다 새로운\n물건이 가득", (79, 169, 255), (167, 125, 255)),
+    ("4_home_kitchen", "거실, 침실, 부엌\n계속 열리는 방", (255, 201, 58), (69, 207, 143)),
 ]
 LINE = (90, 54, 38)
 
@@ -38,6 +38,7 @@ def gradient(top, bottom):
 def frame(src, text, top, bottom, font_path):
     bg = gradient(top, bottom)
     shot = Image.open(src).convert("RGB")
+    shot = shot.crop((0, int(shot.height * 0.045), shot.width, shot.height))  # 상태 표시줄 잘라냄
     sw = int(W * 0.76)
     sh = int(shot.height * sw / shot.width)
     shot = shot.resize((sw, sh), Image.LANCZOS)
