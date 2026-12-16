@@ -30,7 +30,7 @@ def finish(o, spin=-16):
 
 
 def v1():  # 노란 에코백(토트) + 하트 패치
-    canvas = mat("#f9c23c", rough=0.75, sheen=0.25)
+    canvas = mat("#ffbb26", rough=0.72, sheen=0.15)
     w, h, t = 0.80, 0.78, 0.26
     o = [body(w, h, t, canvas, k=0.12)]
     for y in (-0.06, 0.06):
@@ -47,10 +47,10 @@ def v2():  # 보라 핸드백 + 금 똑딱이
     w, h, t = 0.86, 0.62, 0.32
     o = [body(w, h, t, leather, k=0.10, edge=0.08)]
     o.append(handle(-0.24, 0.24, h - 0.02, 0.36, 0.0, 0.04, mat("#7c55c9", rough=0.38, coat=0.5)))
-    flap = puff(0.74, 0.30, 0.06, m=mat("#8d66dc", rough=0.38, coat=0.5), loc=(0, -t / 2 + 0.03, h - 0.16),
-                rot=(math.radians(95), 0, 0), pinch=0.0, p=3.0, edge=0.02)
+    flap = puff(0.74, 0.30, 0.06, m=mat("#7a52d0", rough=0.38, coat=0.5), loc=(0, -t / 2 - 0.015, h - 0.17),
+                rot=(math.radians(96), 0, 0), pinch=0.0, p=3.0, edge=0.02)
     o.append(flap)
-    o.append(sphere(0.06, loc=(0, -t / 2 - 0.035, h - 0.30), m=mat("#f2c35a", metal=1.0, rough=0.25), scale=(1, 0.6, 1)))
+    o.append(sphere(0.06, loc=(0, -t / 2 - 0.06, h - 0.30), m=mat("#f2c35a", metal=1.0, rough=0.25), scale=(1, 0.6, 1)))
     finish(o)
 
 
@@ -60,7 +60,7 @@ def weave(a, b, scale=16.0):
 
 
 def v3():  # 꽃 달린 등나무 바구니
-    straw = weave("#e0b06c", "#c48d4a", 14)
+    straw = weave("#e3b46e", "#cf9a55", 34)
     prof = [(0.0, 0.0), (0.34, 0.0), (0.40, 0.03), (0.47, 0.42), (0.50, 0.50), (0.46, 0.50), (0.43, 0.43), (0.34, 0.06), (0.0, 0.06)]
     o = [lathe(prof, straw, steps=96)]
     o[0].scale = (1.0, 0.72, 1.0)
@@ -86,16 +86,13 @@ def v4():  # 빨간 책가방(백팩)
     w, h, t = 0.70, 0.88, 0.38
     o = [body(w, h, t, red, k=0.08, edge=0.10, p=3.0, dome=0.5)]
     # 위가 둥근 모양: 위 가장자리를 더 둥글게
-    pk = puff(0.50, 0.36, 0.16, m=red, loc=(0, -t / 2 + 0.02, 0.24), rot=UP, pinch=0.02, p=4.0, edge=0.04)
+    pk = puff(0.50, 0.36, 0.16, m=mat("#f27b74", rough=0.6, sheen=0.25), loc=(0, -t / 2 + 0.02, 0.24), rot=UP, pinch=0.02, p=4.0, edge=0.04)
     o.append(pk)
     o.append(puff(0.52, 0.16, 0.08, m=dark, loc=(0, -t / 2 - 0.035, 0.40), rot=(math.radians(100), 0, 0),
                   pinch=0.0, p=3.0, edge=0.02))
     o.append(slab(rrect(0.08, 0.06, 0.02), 0.03, m=mat("#f6c440", metal=1.0, rough=0.3),
                   loc=(0, -t / 2 - 0.08, 0.34), rot=UP, bevel=0.01))
     o.append(handle(-0.09, 0.09, h - 0.02, 0.14, 0.02, 0.025, dark))
-    for s in (-1, 1):  # 어깨끈 (옆으로 살짝 보인다)
-        o.append(tube([(s * 0.20, 0.17, h - 0.06), (s * 0.34, 0.24, h * 0.7), (s * 0.36, 0.24, 0.30),
-                       (s * 0.30, 0.18, 0.06)], 0.035, m=dark))
     finish(o, spin=-20)
 
 
@@ -103,7 +100,7 @@ def v5():  # 민트 동그란 크로스백
     mint = mat("#62cdb0", rough=0.4, coat=0.4)
     R, T = 0.36, 0.20
     o = [cyl(R, T, loc=(0, 0, R), m=mint, bevel=0.07, rot=UP, verts=96)]
-    flap = cyl(R * 1.02, 0.04, loc=(0, -T / 2 - 0.005, R), m=mat("#44b497", rough=0.4, coat=0.4), bevel=0.018,
+    flap = cyl(R * 1.02, 0.04, loc=(0, -T / 2 - 0.005, R), m=mat("#2f9f83", rough=0.4, coat=0.4), bevel=0.018,
                rot=UP, verts=96)
     o.append(flap)
     # 덮개는 윗 반만: 아래 반은 몸통 색 판으로 덮는다 (Boolean 대신 판을 반으로 자른다)
@@ -113,7 +110,7 @@ def v5():  # 민트 동그란 크로스백
                            plane_no=(0, 1, 0), clear_inner=True)
     bmesh.ops.contextual_create(bm, geom=[e for e in bm.edges if e.is_boundary])
     bm.to_mesh(flap.data); bm.free()
-    o.append(sphere(0.05, loc=(0, -T / 2 - 0.035, R - 0.03), m=mat("#f2c35a", metal=1.0, rough=0.25), scale=(1, 0.6, 1)))
+    o.append(sphere(0.065, loc=(0, -T / 2 - 0.04, R + 0.02), m=mat("#f2c35a", metal=1.0, rough=0.25), scale=(1, 0.6, 1)))
     strap = mat("#3f9e86", rough=0.5, coat=0.2)
     o.append(tube([(-R * 0.92, 0, R + 0.10), (-R * 0.8, 0, R + 0.55), (0, 0, R + 0.78), (R * 0.8, 0, R + 0.55),
                    (R * 0.92, 0, R + 0.10)], 0.026, m=strap))
