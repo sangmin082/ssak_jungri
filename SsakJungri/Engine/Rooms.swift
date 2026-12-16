@@ -117,18 +117,18 @@ public enum Rooms {
             DecorSlot(id: "shelf", name: "선반", cost: 2, styleNames: ["원목 컵걸이", "허브 다발", "하트 가랜드"]),
         ],
         surfaces: [
-            Surface(x0: 290, x1: 570, y0: 388, y1: 392, weight: 0.6, scale: 0.85),   // 창턱
-            Surface(x0: 625, x1: 745, y0: 246, y1: 250, weight: 0.4, scale: 0.85),   // 선반 윗칸
-            Surface(x0: 625, x1: 745, y0: 406, y1: 410, weight: 0.4, scale: 0.85),   // 선반 아랫칸
-            Surface(x0: 805, x1: 950, y0: 168, y1: 172, weight: 0.5, scale: 0.85),   // 냉장고 위
-            Surface(x0: 30, x1: 300, y0: 525, y1: 535, weight: 1.2, scale: 0.95),    // 조리대 왼쪽
-            Surface(x0: 545, x1: 760, y0: 525, y1: 535, weight: 1.0, scale: 0.95),   // 조리대 오른쪽
-            Surface(x0: 345, x1: 655, y0: 998, y1: 1008, weight: 1.5, scale: 0.95),  // 식탁 위
-            Surface(x0: 40, x1: 350, y0: 805, y1: 850, weight: 1.2, scale: 1.0),     // 조리대 앞 바닥
-            Surface(x0: 650, x1: 960, y0: 805, y1: 850, weight: 1.0, scale: 1.0),    // 냉장고 앞 바닥
-            Surface(x0: 40, x1: 150, y0: 920, y1: 1330, weight: 1.3, scale: 1.05),   // 왼쪽 바닥
-            Surface(x0: 850, x1: 960, y0: 920, y1: 1330, weight: 1.3, scale: 1.05),  // 오른쪽 바닥
-            Surface(x0: 230, x1: 770, y0: 1250, y1: 1335, weight: 1.7, scale: 1.05), // 식탁 앞 바닥
+            Surface(x0: 358, x1: 543, y0: 448, y1: 451, weight: 0.6, scale: 0.85),   // 창턱
+            Surface(x0: 640, x1: 745, y0: 326, y1: 329, weight: 0.4, scale: 0.85),   // 선반 윗칸
+            Surface(x0: 635, x1: 736, y0: 433, y1: 436, weight: 0.4, scale: 0.85),   // 선반 아랫칸
+            Surface(x0: 848, x1: 948, y0: 364, y1: 372, weight: 0.5, scale: 0.85),   // 냉장고 위
+            Surface(x0: 77, x1: 361, y0: 530, y1: 549, weight: 1.2, scale: 0.95),    // 조리대 왼쪽
+            Surface(x0: 543, x1: 740, y0: 530, y1: 549, weight: 1.0, scale: 0.95),   // 조리대 오른쪽
+            Surface(x0: 366, x1: 634, y0: 808, y1: 881, weight: 1.5, scale: 0.95),   // 식탁 위
+            Surface(x0: 68, x1: 183, y0: 755, y1: 795, weight: 1.0, scale: 1.0),     // 조리대 앞 바닥
+            Surface(x0: 820, x1: 934, y0: 768, y1: 802, weight: 1.0, scale: 1.0),    // 냉장고 앞 바닥
+            Surface(x0: 53, x1: 173, y0: 896, y1: 1222, weight: 1.2, scale: 1.05),   // 왼쪽 바닥
+            Surface(x0: 827, x1: 947, y0: 896, y1: 1222, weight: 1.2, scale: 1.05),  // 오른쪽 바닥
+            Surface(x0: 205, x1: 795, y0: 1167, y1: 1280, weight: 1.7, scale: 1.05), // 식탁 앞 바닥
         ]
     )
 
