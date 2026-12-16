@@ -70,7 +70,7 @@ struct ChunkyButtonStyle: ButtonStyle {
         configuration.label
             .font(Theme.font(20))
             .foregroundStyle(.white)
-            .shadow(color: Theme.line.opacity(0.85), radius: 0, x: 0, y: 2)
+            .shadow(color: deep.mix(.black, 0.15), radius: 0, x: 0, y: 1.5)
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
             .frame(minHeight: 48)

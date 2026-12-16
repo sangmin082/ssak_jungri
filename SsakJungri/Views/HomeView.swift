@@ -24,16 +24,19 @@ struct HomeView: View {
     var body: some View {
         ZStack {
             Backdrop()
-            VStack(spacing: 12) {
-                topBar
-                roomCard
-                Spacer(minLength: 0)
-                sideButtons
-                bottomButtons
+            VStack(spacing: 10) {
+                VStack(spacing: 12) {
+                    topBar
+                    roomCard
+                    Spacer(minLength: 0)
+                    sideButtons
+                    bottomButtons
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 6)
+                // 배너는 화면 폭 그대로 (안쪽 여백에 넣으면 화면보다 넓어져 양옆이 잘린다)
                 BannerAd()
             }
-            .padding(.horizontal, 14)
-            .padding(.top, 6)
 
             if attendance {
                 Dim().onTapGesture { attendance = false }
