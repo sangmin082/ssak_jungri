@@ -15,8 +15,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import bpy, bmesh
 from mathutils import Matrix, Vector
-from kit import mat, pattern, box, cyl, sphere, torus, lathe, tube, slab, hexcol, _finish
+import colorsys
+import kit
+from kit import mat, pattern, box, cyl, sphere, torus, lathe, tube, slab, _finish
 import roomkit as rk
+
+_hexcol = kit.hexcol
+
+
+def hexcol(h, a=1.0):
+    """이 방 조명(공용 roomkit)에서 파스텔이 하얗게 날아가지 않게 채도는 조금 올리고 밝기는 조금 내린다."""
+    h = h.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hh, ss, vv = colorsys.rgb_to_hsv(r, g, b)
+    r, g, b = colorsys.hsv_to_rgb(hh, min(1.0, ss * 1.3 + 0.03), vv * 0.86)
+    return _hexcol("#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255)), a)
+
+
+kit.hexcol = hexcol   # 이 프로세스 안에서만 (kit.py 파일은 그대로)
 from roomkit import slot
 
 ROOM = "living"
@@ -26,14 +42,14 @@ INK = "#2e2320"
 
 # 공통 치수 (스타일이 달라도 같은 값)
 SILL_Z = 1.25                       # 창턱 윗면
-WIN = (-1.86, -0.70, 1.32, 2.50)    # 창 유리 x0, x1, z0, z1
+WIN = (-2.02, -0.58, 1.34, 2.72)    # 창 유리 x0, x1, z0, z1
 SHELF_Z = 1.60; SHELF_X = (1.02, 2.22); SHELF_D = 0.32
 SEAT_Z = 0.48; SOFA_X = 1.36; SOFA_Y = (-0.08, -1.06)
 TABLE_Z = 0.42; TABLE_C = (0.0, -2.55)
 RUG_C = (0.0, -2.30)
-LAMP_C = (-2.10, -0.62)
+LAMP_C = (-2.08, -0.78)
 PLANT_C = (2.02, -0.95)
-FRAME_C = (0.32, 1.98)
+FRAME_C = (0.34, 2.2)
 
 
 # ───────────────────────── 도우미 ─────────────────────────
@@ -326,7 +342,7 @@ def build_floor(st):
             x += pw
         blocks(items, mats, bevel=0.012 if st == 1 else 0.008)
         if st == 0:
-            stain = mat("#8f826f", rough=0.9)
+            stain = mat("#a39680", rough=0.95)
             for (x, y, rx, ry) in ((0.9, -1.5, 0.22, 0.14), (-1.4, -3.3, 0.3, 0.16), (1.7, -3.8, 0.18, 0.12)):
                 o = cyl(1.0, 0.002, loc=(x, y, 0.001), m=stain, bevel=0, verts=40); o.scale = (rx, ry, 1)
             scr = mat("#d6cbb8", rough=0.8)
@@ -404,8 +420,8 @@ def build_window(st):
         return
     # 커튼 봉
     rod = wood("#c98f5a", rough=0.4)
-    cyl(0.025, x1 - x0 + 0.95, loc=(cx, -0.32, z1 + 0.22), m=rod, rot=(0, math.pi / 2, 0), bevel=0.008, verts=24)
-    for sx in (x0 - 0.5, x1 + 0.5):
+    cyl(0.025, x1 - x0 + 0.8, loc=(cx, -0.32, z1 + 0.22), m=rod, rot=(0, math.pi / 2, 0), bevel=0.008, verts=24)
+    for sx in (x0 - 0.42, x1 + 0.42):
         sphere(0.045, loc=(sx, -0.32, z1 + 0.22), m=rod)
     for sx in (x0 - 0.3, x1 + 0.3):
         box((0.04, 0.3, 0.04), loc=(sx, -0.16, z1 + 0.22), m=rod, bevel=0.01)
@@ -418,14 +434,14 @@ def build_window(st):
     else:
         cm = fab("#cbb0ff", rough=0.7, sheen=0.7); tie = fab("#ad8ef0")
     ztop, zbot = z1 + 0.2, SILL_Z - 0.3
-    curtain(x0 - 0.45, x0 + 0.12, ztop, zbot, -0.27, cm, tie=(1.55, 0.5), name="curtL")
-    curtain(x1 + 0.45, x1 - 0.12, ztop, zbot, -0.27, cm, tie=(1.55, 0.5), name="curtR")
-    for sx in (x0 - 0.45 + 0.29, x1 + 0.45 - 0.29):
-        torus(0.07, 0.022, loc=(sx, -0.31, 1.55), m=tie, rot=(math.pi / 2, 0, 0)).scale = (1.15, 1, 0.55)
+    curtain(x0 - 0.38, x0 + 0.16, ztop, zbot, -0.27, cm, tie=(1.62, 0.5), name="curtL")
+    curtain(x1 + 0.38, x1 - 0.16, ztop, zbot, -0.27, cm, tie=(1.62, 0.5), name="curtR")
+    for sx in (x0 - 0.38 + 0.29, x1 + 0.38 - 0.29):
+        torus(0.07, 0.022, loc=(sx, -0.31, 1.62), m=tie, rot=(math.pi / 2, 0, 0)).scale = (1.15, 1, 0.55)
     if st == 2:  # 짧은 주름 덮개 (발랑스)
-        curtain(x0 - 0.5, x1 + 0.5, z1 + 0.26, z1 + 0.04, -0.36, cm, folds=12, amp=0.04, name="valance")
+        curtain(x0 - 0.42, x1 + 0.42, z1 + 0.26, z1 + 0.04, -0.36, cm, folds=12, amp=0.04, name="valance")
     if st == 3:  # 라일락 커튼 위에 알전구 줄
-        bulbs((x0 - 0.45, -0.36, z1 + 0.18), (x1 + 0.45, -0.36, z1 + 0.18), 0.16, 9, 0.032,
+        bulbs((x0 - 0.38, -0.36, z1 + 0.18), (x1 + 0.38, -0.36, z1 + 0.18), 0.16, 10, 0.034,
               ["#ffe08a", "#ffb3c1", "#a9dcff", "#bff0d4", "#e2ccff"], emit=5.0)
 
 
@@ -433,7 +449,7 @@ def build_window(st):
 
 def build_frame(st):
     cx, cz = FRAME_C
-    w, h = 0.74, 0.58
+    w, h = 0.92, 0.72
     if st == 0:
         g0 = set(bpy.data.objects)
     fcol = ["#a89a8a", "#c98f5a", CREAM, "#ffd36e"][st]
@@ -602,7 +618,7 @@ def build_sofa(st):
     yb, yf = SOFA_Y
     X = SOFA_X
     col, deep, light = [("#a39280", "#8f7e6b", "#b6a693"), ("#9fd0ff", "#7fb6ee", "#c4e3ff"),
-                        ("#ffd76e", "#f4be48", "#ffe7a6"), ("#ffb0c0", "#f08fa6", "#ffd0da")][st]
+                        ("#ffcc4d", "#f2b42e", "#ffdf85"), ("#f7a0b6", "#e88aa4", "#ffc0d0")][st]
     sheen = 0.9 if st == 3 else 0.5
     c, dk, lt = fab(col, sheen=sheen), fab(deep, sheen=sheen), fab(light, sheen=sheen)
     legm = [wood("#6f5a48"), wood("#c98f5a"), wood("#a86d3c"), mat("#e0b85a", metal=1.0, rough=0.25)][st]
@@ -645,12 +661,12 @@ def build_sofa(st):
         else:
             box((cw - 0.04, 0.17, 0.44), loc=(sx * cw / 2, yb - 0.31, 0.72), m=lt, bevel=0.09, rot=(-0.14, 0, 0))
     if st == 3:  # 단추 누빔
-        bt = fab("#e6779a", sheen=0.9, rough=0.5)
+        bt = paint("#d9668c", rough=0.4)
         for sx in (-1, 1):
             for (bx, bz) in ((0.25, 0.8), (0.65, 0.8), (0.45, 0.62), (0.05, 0.62), (0.85, 0.62)):
                 if bx > cw - 0.08:
                     continue
-                sphere(0.024, loc=(sx * bx, yb - 0.395 + (bz - 0.72) * 0.14, bz), m=bt)
+                sphere(0.034, loc=(sx * bx, yb - 0.395 + (bz - 0.72) * 0.14, bz), m=bt)
     if st == 1:  # 쿠션 두 개 (구석)
         pm = fab("#fff1d0", sheen=0.6)
         for sx in (-1, 1):
@@ -708,7 +724,7 @@ def build_plant(st):
                 (0.86, 2.2, 0.7), (0.8, 4.6, 0.75), (0.7, 1.2, 0.8), (0.62, 3.6, 0.7), (1.15, 5.8, 0.6)]
         for i, (z, a, tilt) in enumerate(spec):
             ox = x + (0.18 if 0.95 < z < 1.2 and i % 2 else 0)
-            leaf(0.34, 0.12, lm[i % 2], (ox, y, z), rz=a + rnd.uniform(-0.2, 0.2), tilt=tilt - 1.0, depth=0.02, bend=0.5)
+            leaf(0.4, 0.14, lm[i % 2], (ox, y, z), rz=a + rnd.uniform(-0.2, 0.2), tilt=tilt - 1.0, depth=0.02, bend=0.5)
         return
     if st == 2:  # 산세베리아
         pot(CREAM, rough=0.3)
@@ -784,8 +800,8 @@ def build_rug(st):
         return
     # 우주
     w, d = 3.0, 2.05
-    box((w, d, 0.03), loc=(cx, cy, 0.015), m=fab("#3d4a7a", rough=0.85, sheen=0.5), bevel=0.014)
-    box((w - 0.12, d - 0.12, 0.004), loc=(cx, cy, 0.031), m=fab("#4a5890", rough=0.85), bevel=0.0)
+    box((w, d, 0.03), loc=(cx, cy, 0.015), m=fab("#27305c", rough=0.85, sheen=0.5), bevel=0.014)
+    box((w - 0.12, d - 0.12, 0.004), loc=(cx, cy, 0.031), m=fab("#323d74", rough=0.85), bevel=0.0)
     sm = paint("#ffd36e", rough=0.4)
     for (x, y, r) in ((-1.15, -1.55, 0.1), (-0.6, -3.05, 0.08), (1.1, -1.6, 0.09), (1.25, -2.95, 0.11), (-1.25, -2.6, 0.07),
                       (0.75, -3.15, 0.06), (-0.2, -1.45, 0.06), (0.4, -1.75, 0.05), (-0.9, -2.15, 0.05)):
@@ -827,9 +843,13 @@ def build_table(st):
         return
     if st == 2:  # 하얀 원형
         wm = paint("#fff4e8", rough=0.3, coat=0.6)
-        cyl(0.66, 0.06, loc=(cx, cy, TABLE_Z - 0.03), m=wm, bevel=0.025, verts=96)
-        o = lathe([(0.0, 0.0), (0.3, 0.0), (0.3, 0.02), (0.22, 0.05), (0.08, 0.12), (0.05, 0.25), (0.06, 0.37), (0.12, 0.39), (0.0, 0.39)], wm)
-        o.location = (cx, cy, 0)
+        cyl(0.58, 0.06, loc=(cx, cy, TABLE_Z - 0.03), m=wm, bevel=0.025, verts=96)
+        cyl(0.5, 0.02, loc=(cx, cy, TABLE_Z - 0.07), m=wood("#e8c89a"), bevel=0.008, verts=96)
+        lw = wood("#e8c89a", rough=0.4)
+        for a in (90, 210, 330):
+            t = math.radians(a)
+            tube([(cx + 0.36 * math.cos(t), cy + 0.36 * math.sin(t), TABLE_Z - 0.07),
+                  (cx + 0.6 * math.cos(t), cy + 0.6 * math.sin(t), 0.0)], 0.028, lw)
         return
     # 민트 서랍
     mm = paint("#a9e0c8", rough=0.35, coat=0.5); top = paint("#cdeedd", rough=0.3, coat=0.5)

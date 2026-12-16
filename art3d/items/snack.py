@@ -35,12 +35,12 @@ def v1():  # 감자칩 봉지
     ym = pattern("#ffcf4a", "#e9a92e", "stripes", scale=26, rough=0.35, coat=0.4)
     crimp(0.78, 0.11, 0.955, ym)
     crimp(0.78, 0.11, 0.045, ym)
-    cyl(0.22, 0.03, loc=(0, -0.175, 0.5), m=mat("#ffd36e", rough=0.3, coat=0.5), rot=(math.pi / 2, 0, 0), bevel=0.012)
-    chip = pattern("#fff0a8", "#f0b94a", "dots", scale=30, rough=0.4, coat=0.3)
-    for (x, z, rx, ry, s) in ((-0.06, 0.53, 0.2, -0.5, 1.0), (0.07, 0.44, -0.3, 0.6, 0.9)):
-        o = sphere(0.12 * s, loc=(x, -0.2, z), m=chip, scale=(1.0, 0.28, 0.72))
+    cyl(0.22, 0.03, loc=(0, -0.175, 0.5), m=mat("#fff1d6", rough=0.3, coat=0.5), rot=(math.pi / 2, 0, 0), bevel=0.012)
+    chip = pattern("#ffd35c", "#e9a52c", "dots", scale=28, rough=0.35, coat=0.3)
+    for (x, z, rx, ry, s) in ((-0.07, 0.55, 0.35, -0.45, 1.0), (0.08, 0.5, -0.3, 0.5, 0.95), (0.0, 0.41, 0.1, 0.1, 0.9)):
+        o = sphere(0.115 * s, loc=(x, -0.205, z), m=chip, scale=(1.0, 0.16, 0.8))
         o.rotation_euler = (rx, 0, ry)
-        d = o.modifiers.new("wave", "WAVE"); d.height = 0.012; d.width = 0.06; d.use_x = True; d.use_y = False
+        d = o.modifiers.new("wave", "WAVE"); d.height = 0.02; d.width = 0.07; d.use_x = True; d.use_y = False
     # 반짝임 별
     for r in (0, math.pi / 4):
         box((0.06, 0.012, 0.06), loc=(0.2, -0.19, 0.72), m=mat(CREAM, rough=0.2, emit=0.5), bevel=0.005, rot=(0, r, 0))
@@ -80,7 +80,7 @@ def _donut_pt(R, r, a, phi, zc, sz):
 
 
 def v3():  # 분홍 도넛
-    R, r, zc, sz = 0.36, 0.2, 0.17, 0.82
+    R, r, zc, sz = 0.36, 0.2, 0.19, 0.95
     dough = mat("#f2b877", rough=0.5, coat=0.1)
     o = torus(R, r, loc=(0, 0, zc), m=dough); o.scale = (1, 1, sz)
     # 아이싱: 위쪽을 덮고 바깥쪽 가장자리는 물결 (흘러내림)
@@ -126,10 +126,11 @@ def v3():  # 분홍 도넛
 
 def v4():  # 쿠키 단지
     glass = mat("#e6f5ff", rough=0.08, coat=1.0, name="jarglass")
-    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
-    lathe([(0, 0), (0.36, 0), (0.42, 0.06), (0.44, 0.2), (0.44, 0.6), (0.4, 0.68), (0.33, 0.72),
+    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.16
+    jar = lathe([(0, 0), (0.36, 0), (0.42, 0.06), (0.44, 0.2), (0.44, 0.6), (0.4, 0.68), (0.33, 0.72),
            (0.33, 0.78), (0.31, 0.78), (0.31, 0.72), (0.38, 0.66), (0.415, 0.6), (0.415, 0.2),
            (0.39, 0.07), (0.34, 0.03), (0, 0.03)], glass)
+    jar.visible_shadow = False
     cookie = pattern("#e9b27a", "#6b4430", "dots", scale=22, rough=0.6, coat=0.0)
     cookie2 = pattern("#f3c890", "#6b4430", "dots", scale=22, rough=0.6, coat=0.0)
     spots = [(-0.16, -0.12, 0.12, 0.3, 0.1), (0.17, -0.1, 0.12, -0.25, -0.2), (0.0, 0.15, 0.12, 0.1, 0.3),
@@ -145,7 +146,7 @@ def v4():  # 쿠키 단지
 
 
 def v5():  # 딸기우유 팩
-    pink = mat("#ffacc4", rough=0.35, coat=0.4)
+    pink = mat("#ff8db0", rough=0.35, coat=0.4)
     cream = mat("#fff1df", rough=0.35, coat=0.4)
     W, D = 0.44, 0.44
     box((W, D, 0.66), loc=(0, 0, 0.33), m=pink, bevel=0.03)

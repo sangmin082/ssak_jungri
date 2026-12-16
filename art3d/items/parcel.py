@@ -6,13 +6,13 @@ from kit import mat, pattern, box, slab, heart_pts, rrect, group, settle
 
 def v1():
     W, D, H = 0.92, 0.7, 0.64
-    card = mat("#d99f62", rough=0.75, sheen=0.15)
+    card = mat("#d2914f", rough=0.75, sheen=0.15)
     box((W, D, H), loc=(0, 0, H / 2), m=card, bevel=0.025)
     # 윗면 날개 이음새 (살짝 어두운 홈)
     seam = mat("#b77d45", rough=0.8)
     box((0.012, D - 0.02, 0.006), loc=(0, 0, H + 0.001), m=seam, bevel=0)
     # 테이프: 윗면 가로질러 앞·뒤로 내려온다
-    tape = mat("#f1d9a6", rough=0.32, coat=0.35)
+    tape = mat("#e6b877", rough=0.3, coat=0.4)
     tw = 0.2
     box((tw, D + 0.012, 0.012), loc=(0, 0, H + 0.004), m=tape, bevel=0.004)
     for s in (-1, 1):

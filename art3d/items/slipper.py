@@ -64,14 +64,15 @@ def one(sole_col, upper_m, insole_col, cuff_m=None, cuff_r=0.035, sole_h=0.07, d
         objs += deco(cy, top) or []
     return objs
 
-def pair(make, splay=0.16, gap=0.22):
-    group(make(), loc=(-gap, 0.05, 0), rot=(0, 0, -splay))
-    group(make(), loc=(gap, -0.05, 0), rot=(0, 0, splay))
+def pair(make):
+    """두 짝을 비스듬히(앞코가 왼쪽 앞) 나란히 놓아 길이가 보이게."""
+    group(make(), loc=(-0.20, 0.20, 0), rot=(0, 0, -0.95))
+    group(make(), loc=(0.20, -0.16, 0), rot=(0, 0, -0.75))
 
 def v1():  # 분홍 털 실내화
-    pink = mat("#f48fb1", rough=0.8, sheen=0.5)
+    pink = mat("#f27aa6", rough=0.8, sheen=0.5)
     fluff = mat("#fff0f3", rough=0.9, sheen=0.8)
-    pair(lambda: one("#e7708f", pink, "#ffd6e2", cuff_m=fluff, cuff_r=0.05))
+    pair(lambda: one("#e7708f", pink, "#ffd6e2", cuff_m=fluff, cuff_r=0.065))
 
 def v2():  # 토끼 실내화
     white = mat("#fbf2ea", rough=0.8, sheen=0.5)
@@ -101,7 +102,8 @@ def v3():  # 곰 발바닥 실내화
         for x, z in ((-0.085, 0.11), (0.0, 0.135), (0.085, 0.11)):
             o.append(sphere(0.03, loc=(x, fy + 0.07, fz + z), m=pad, scale=(1, 0.5, 1)))
         for s in (-1, 1):
-            o.append(sphere(0.045, loc=(s * 0.12, cy + 0.08, top + 0.17), m=brown, scale=(1, 0.6, 1)))
+            o.append(sphere(0.055, loc=(s * 0.13, cy - 0.02, top + 0.17), m=brown, scale=(1, 0.6, 1)))
+            o.append(sphere(0.03, loc=(s * 0.13, cy - 0.05, top + 0.17), m=pad, scale=(1, 0.4, 1)))
         return o
     pair(lambda: one("#7d4a2c", brown, "#e8c9a4", cuff_m=mat("#e8c9a4", rough=0.85, sheen=0.6), cuff_r=0.035, deco=deco))
 

@@ -22,7 +22,7 @@ def cateye(w, h, n=64):
     for x, y in squircle(w, h, p=3.0, n=n):
         u = (x / (w / 2) + 1) / 2          # 0 안쪽 .. 1 바깥
         if y > 0:
-            y += h * 0.55 * u ** 3
+            y += h * 0.42 * u ** 3
             x += w * 0.12 * u ** 4
         else:
             y *= 1 - 0.25 * u
@@ -58,13 +58,28 @@ def glasses(shape, w, h, gap, frame_m, lens_m, fr=0.032, bridge_z=None, temple_m
     settle()
 
 
-def clear(tint="#d8ecf5"):
-    return mat(tint, rough=0.04, trans=0.85, coat=1.0)
+def tortoise():
+    """대모갑: 꿀색 바탕에 진갈색 얼룩 (노이즈)."""
+    import bpy
+    from kit import hexcol
+    m = bpy.data.materials.new("tort"); m.use_nodes = True
+    N = m.node_tree.nodes; L = m.node_tree.links
+    b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.22; b.inputs["Coat Weight"].default_value = 0.8
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 3.0
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = N.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements
+    el[0].position = 0.42; el[0].color = hexcol("#4a240f"); el[1].position = 0.62; el[1].color = hexcol("#c27a36")
+    L.new(nz.outputs["Fac"], cr.inputs[0]); L.new(cr.outputs[0], b.inputs["Base Color"])
+    return m
+
+
+def clear(tint="#cbe6f4"):
+    return mat(tint, rough=0.03, coat=1.0)
 
 
 def v1():  # 갈색 대모갑 동그란 안경
-    tort = pattern("#a5622f", "#4e2a15", "dots", scale=26, rough=0.25, coat=0.8)
-    glasses(ellipse(0.40, 0.40), 0.40, 0.40, 0.12, tort, clear(), fr=0.042, bridge_z=0.06)
+    glasses(ellipse(0.40, 0.40), 0.40, 0.40, 0.12, tortoise(), clear(), fr=0.042, bridge_z=0.06)
 
 
 def v2():  # 검은 네모 뿔테 안경
@@ -73,7 +88,7 @@ def v2():  # 검은 네모 뿔테 안경
 
 
 def v3():  # 분홍 고양이눈 안경
-    glasses(cateye(0.44, 0.28), 0.44, 0.28, 0.11, mat("#f2689a", rough=0.25, coat=0.7), clear("#fbe0ea"),
+    glasses(cateye(0.44, 0.30), 0.44, 0.30, 0.11, mat("#f2689a", rough=0.25, coat=0.7), clear("#fbe0ea"),
             fr=0.040, bridge_z=0.05)
 
 
@@ -86,4 +101,4 @@ def v4():  # 금테 동그란 선글라스
 def v5():  # 빨간 하트 선글라스
     red = mat("#e8364f", rough=0.25, coat=0.7)
     hp = [(x, y - 0.0) for x, y in heart_pts(0.46)]
-    glasses(hp, 0.46, 0.40, 0.08, red, mat("#7a1630", rough=0.06, coat=1.0), fr=0.040, bridge_z=0.08)
+    glasses(hp, 0.46, 0.40, 0.08, red, mat("#8c1838", rough=0.04, coat=1.0), fr=0.040, bridge_z=0.08)

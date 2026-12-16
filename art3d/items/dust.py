@@ -14,7 +14,7 @@ def _fur(o, length, count, col, mat_idx=0):
     st = ps.particle_system.settings
     st.type = "HAIR"; st.count = count; st.hair_length = length
     st.use_advanced_hair = True
-    st.normal_factor = 1.0; st.factor_random = 0.35
+    st.normal_factor = length; st.factor_random = length * 0.45
     st.emit_from = "FACE"; st.use_even_distribution = True
     st.child_type = "INTERPOLATED"; st.rendered_child_count = 18; st.child_percent = 18
     st.child_radius = 0.06; st.child_roundness = 0.6

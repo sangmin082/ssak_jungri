@@ -94,25 +94,35 @@ def v4():  # 형광펜 두 자루
     _marker(0.85, "#ff8a2a", "#f05f00", rz=-0.3, loc=(0.13, -0.04, 0))
 
 
+def _front(o, x, z):
+    """물체 o 앞면(-y에서 쏜 광선이 닿는 곳)의 점."""
+    import bpy
+    from mathutils import Vector
+    dg = bpy.context.evaluated_depsgraph_get()
+    ok, loc, nor, _ = o.ray_cast(Vector((x, -3, z)) - o.location, Vector((0, 1, 0)), depsgraph=dg)
+    return (loc + o.location) if ok else Vector((x, -0.2, z))
+
+
 def v5():  # 곰돌이 분홍 필통
-    pink = mat("#ff86ad", rough=0.75, sheen=0.2)
-    cream = mat("#fff0e0", rough=0.7)
+    import bpy
+    pink = mat("#ff6f9f", rough=0.75, sheen=0.15)
+    cream = mat("#fff0e0", rough=0.6)
     ink = mat("#2e2320", rough=0.25, coat=0.5)
-    # 꽂힌 연필과 펜
-    group(_pencil(0.7, 0.055, "#ffc21a", "#7fc8ff"), loc=(0.15, 0.0, 0.25), rot=(0, 0.35, 0))
-    group(_pen(0.7, 0.05, "#7a5cf0", "#5a3ed0"), loc=(0.02, 0.02, 0.25), rot=(0, 0.12, 0))
-    puff(0.95, 0.58, 0.42, pink, loc=(0, 0, 0.29), rot=(math.pi / 2, 0, 0), pinch=0.06, edge=0.03)
-    # 지퍼
+    group(_pencil(0.8, 0.06, "#ffc21a", "#7fc8ff"), loc=(0.2, 0.0, 0.22), rot=(0, 0.35, 0))
+    group(_pen(0.82, 0.055, "#7a5cf0", "#5a3ed0"), loc=(0.06, 0.02, 0.22), rot=(0, 0.1, 0))
+    body = puff(0.95, 0.6, 0.46, pink, loc=(0, 0, 0.30), rot=(math.pi / 2, 0, 0), pinch=0.06, edge=0.03)
+    bpy.context.view_layer.update()
     zip_m = mat("#ffd23a", rough=0.25, metal=1.0)
-    tube([(x, 0, 0.583) for x in (-0.42, -0.2, 0.0, 0.2, 0.42)], 0.016, mat("#e0577f", rough=0.6))
-    box((0.05, 0.02, 0.1), loc=(-0.25, -0.045, 0.53), m=zip_m, bevel=0.01)
-    # 귀
+    tube([(x, 0, 0.595) for x in (-0.42, -0.2, 0.0, 0.2, 0.42)], 0.018, mat("#d9406e", rough=0.6))
+    box((0.055, 0.025, 0.11), loc=(-0.27, -0.05, 0.54), m=zip_m, bevel=0.012)
     for sx in (-1, 1):
-        sphere(0.11, loc=(sx * 0.33, 0, 0.60), m=pink, scale=(1, 0.55, 0.9))
-        sphere(0.06, loc=(sx * 0.33, -0.045, 0.61), m=mat("#ffc7d6", rough=0.7), scale=(1, 0.4, 0.9))
-    # 얼굴
-    sphere(0.11, loc=(0, -0.18, 0.22), m=cream, scale=(1.2, 0.5, 0.85))
-    sphere(0.035, loc=(0, -0.23, 0.25), m=ink, scale=(1.3, 0.7, 0.9))
-    for x in (-0.17, 0.17):
-        sphere(0.03, loc=(x, -0.19, 0.34), m=ink, scale=(1, 0.5, 1.2))
-        sphere(0.05, loc=(x * 1.5, -0.17, 0.25), m=mat("#ff5f8a", rough=0.6), scale=(1.2, 0.3, 0.7))
+        sphere(0.13, loc=(sx * 0.31, 0.02, 0.60), m=pink, scale=(1, 0.6, 0.92))
+        sphere(0.075, loc=(sx * 0.31, -0.05, 0.61), m=mat("#ffc2d4", rough=0.7), scale=(1, 0.4, 0.9))
+    p = _front(body, 0, 0.25)
+    sphere(0.14, loc=(p.x, p.y + 0.03, p.z), m=cream, scale=(1.25, 0.45, 0.9))
+    sphere(0.045, loc=(p.x, p.y - 0.035, p.z + 0.05), m=ink, scale=(1.35, 0.7, 0.9))
+    for x in (-0.18, 0.18):
+        e = _front(body, x, 0.37)
+        sphere(0.038, loc=(e.x, e.y + 0.005, e.z), m=ink, scale=(1, 0.5, 1.2))
+        b = _front(body, x * 1.45, 0.25)
+        sphere(0.06, loc=(b.x, b.y + 0.01, b.z), m=mat("#ff4f80", rough=0.6), scale=(1.2, 0.3, 0.7))

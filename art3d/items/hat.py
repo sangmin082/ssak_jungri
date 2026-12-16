@@ -90,13 +90,13 @@ def v4():  # 꼭지 달린 베레모
     parts = [lathe_mod(prof, droop, felt)]
     parts.append(cyl(0.028, 0.11, loc=(0.02, 0, 0.49), m=felt, bevel=0.008, rot=(0, 0.3, 0)))
     parts.append(sphere(0.06, loc=(-0.25, -0.50, 0.20), m=mat("#ffd23a", rough=0.25, coat=0.7)))
-    parts.append(lathe([(0.27, 0.0), (0.31, 0.0), (0.312, 0.05), (0.27, 0.05)], mat("#ff5a6e", rough=0.6)))
+    parts.append(lathe([(0.27, 0.0), (0.31, 0.0), (0.312, 0.05), (0.27, 0.05)], mat("#26338a", rough=0.7)))
     group(parts, rot=(0.02, 0.30, 0))
     settle()
 
 
 def v5():  # 민트 띠 노란 벙거지
-    yel = mat("#f7c200", rough=0.6)
+    yel = mat("#ffcc00", rough=0.5)
     prof = [(0.0, 0.17), (0.36, 0.17), (0.48, 0.07), (0.57, 0.0), (0.595, 0.03), (0.50, 0.10),
             (0.385, 0.215), (0.37, 0.26), (0.345, 0.58), (0.31, 0.66), (0.16, 0.69), (0.0, 0.695)]
     lathe(prof, yel)
