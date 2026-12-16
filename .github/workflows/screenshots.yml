@@ -3,6 +3,9 @@ name: Screenshots
 # App Store 스크린샷: 시뮬레이터에서 UI 테스트로 화면을 찍어 아티팩트로 올림
 on:
   workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/screenshots.yml', 'SsakJungriUITests/**', 'SsakJungri/Resources/**']
 
 jobs:
   shots:
