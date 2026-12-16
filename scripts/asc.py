@@ -96,6 +96,21 @@ def next_build_number(app_id, minimum):
     return max(latest + 1, minimum)
 
 
+def report_builds(app_id):
+    """최근 빌드의 처리 상태를 로그에 남긴다 (TestFlight에 언제 뜨는지 확인용)."""
+    r = call("GET", "/v1/builds", {"filter[app]": app_id, "sort": "-uploadedDate", "limit": 4,
+                                   "include": "buildBetaDetail"}, soft=True)
+    if not r:
+        return
+    detail = {d["id"]: d["attributes"] for d in r.get("included", []) if d["type"] == "buildBetaDetails"}
+    for b in r["data"]:
+        a = b["attributes"]
+        bid = (b.get("relationships", {}).get("buildBetaDetail", {}).get("data") or {}).get("id")
+        beta = detail.get(bid, {})
+        print(f"빌드 {a.get('version')}: 처리 {a.get('processingState')}, 올린 시각 {a.get('uploadedDate')}, "
+              f"내부 테스트 {beta.get('internalBuildState')}, 만료 {a.get('expired')}")
+
+
 def ensure_app_name(app_id, name):
     """App Store Connect의 앱 이름(한국어)을 Info.plist의 이름과 맞춘다. 실패해도 업로드는 계속한다."""
     try:
@@ -308,6 +323,7 @@ def main():
     ensure_internal_testers(app["id"])
     ensure_iaps(app["id"], args.bundle_id)
 
+    report_builds(app["id"])
     build = next_build_number(app["id"], args.min_build)
     print(f"앱 ID {app['id']}, 다음 빌드 번호 {build}")
     output("app_id", app["id"])
