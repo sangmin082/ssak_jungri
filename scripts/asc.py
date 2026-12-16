@@ -27,8 +27,9 @@ def token():
     with open(os.environ["ASC_KEY_PATH"]) as f:
         key = f.read()
     now = int(time.time())
+    # 러너 시계가 애플보다 조금 빠르면 iat가 미래가 되어 401이 난다 — 1분 앞당기고 수명은 15분
     return jwt.encode(
-        {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"},
+        {"iss": os.environ["ASC_ISSUER_ID"], "iat": now - 60, "exp": now + 900, "aud": "appstoreconnect-v1"},
         key,
         algorithm="ES256",
         headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
@@ -56,7 +57,7 @@ def call(method, path, params=None, body=None, soft=False):
                 return json.loads(text) if text else {}
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")
-            if e.code >= 500 and attempt + 1 < tries:
+            if (e.code >= 500 or e.code == 401) and attempt + 1 < tries:
                 print(f"App Store Connect API {method} {path} ({e.code}) — 다시 시도합니다")
                 time.sleep(15 * (attempt + 1))
                 continue
