@@ -24,16 +24,24 @@ struct HomeView: View {
     var body: some View {
         ZStack {
             Backdrop()
-            VStack(spacing: 10) {
-                VStack(spacing: 12) {
+            // 방 그림이 화면을 꽉 채우는 배경
+            roomBackground
+            VStack(spacing: 0) {
+                VStack(spacing: 10) {
                     topBar
-                    roomCard
+                    roomTitle
                     Spacer(minLength: 0)
-                    sideButtons
-                    bottomButtons
+                    HStack(alignment: .bottom) {
+                        streakBadge
+                        Spacer()
+                        sideButtons
+                    }
+                    nextRoomButton
+                    playRow
                 }
                 .padding(.horizontal, 14)
                 .padding(.top, 6)
+                .padding(.bottom, 10)
                 // 배너는 화면 폭 그대로 (안쪽 여백에 넣으면 화면보다 넓어져 양옆이 잘린다)
                 BannerAd()
             }
@@ -103,125 +111,127 @@ struct HomeView: View {
 
     // MARK: - 방
 
-    private var roomCard: some View {
-        VStack(spacing: 8) {
+    private var roomBackground: some View {
+        GeometryReader { geo in
+            let W = geo.size.width, H = geo.size.height
+            let sc = max(W / Room.width, H / Room.height)
             ZStack {
                 RoomView(room: profile.room, styles: profile.data.decor[profile.room.id] ?? [:])
                 if celebrate > 0 { Sparkles().id(celebrate).allowsHitTesting(false) }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .softShadow(6, y: 4, opacity: 0.2)
-            .overlay(alignment: .top) {
-                VStack(spacing: 2) {
-                    Text(profile.room.name).font(Theme.font(18)).foregroundStyle(Theme.ink)
-                    Text(profile.roomComplete ? (profile.hasNextRoom ? "방 완성! 다음 방이 기다려요" : "방 완성! 새 방은 업데이트로 찾아와요")
-                                              : "\(profile.room.owner)의 방 · 꾸미기 \(profile.decorDone)/\(profile.room.slots.count)")
-                        .font(Theme.font(12, .bold)).foregroundStyle(Theme.ink.opacity(0.75))
-                }
-                .padding(.horizontal, 14).padding(.vertical, 6)
-                .background(Capsule().fill(Theme.cream.opacity(0.95)))
-                .softShadow(6, y: 4, opacity: 0.2)
-                .padding(.top, 10)
+            .frame(width: Room.width * sc, height: Room.height * sc)
+            .position(x: W / 2, y: H / 2)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+
+    private var roomTitle: some View {
+        VStack(spacing: 2) {
+            Text(profile.room.name).font(Theme.font(18)).foregroundStyle(Theme.ink)
+            Text(profile.roomComplete ? (profile.hasNextRoom ? "방 완성! 다음 방이 기다려요" : "방 완성! 새 방은 업데이트로 찾아와요")
+                                      : "\(profile.room.owner)의 방 · 꾸미기 \(profile.decorDone)/\(profile.room.slots.count)")
+                .font(Theme.font(12, .bold)).foregroundStyle(Theme.ink.opacity(0.75))
+        }
+        .padding(.horizontal, 14).padding(.vertical, 6)
+        .background(Capsule().fill(Theme.cream.opacity(0.95)).overlay(Capsule().strokeBorder(Theme.line, lineWidth: 2)))
+        .softShadow(6, y: 4, opacity: 0.2)
+    }
+
+    @ViewBuilder private var nextRoomButton: some View {
+        if profile.roomComplete && profile.hasNextRoom {
+            Button {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { profile.advanceRoom() }
+                celebrate += 1
+                Sound.play("decor")
+            } label: {
+                HStack(spacing: 4) { Text("다음 방으로"); Image(systemName: "arrow.right") }.font(Theme.font(16))
             }
-            .overlay(alignment: .bottomTrailing) {
-                if profile.roomComplete && profile.hasNextRoom {
-                    Button {
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { profile.advanceRoom() }
-                        celebrate += 1
-                        Sound.play("decor")
-                    } label: {
-                        HStack(spacing: 4) { Text("다음 방으로"); Image(systemName: "arrow.right") }.font(Theme.font(16))
-                    }
-                    .buttonStyle(.chunky(Theme.pink, Theme.pinkDeep, radius: 16))
-                    .padding(12)
-                    .accessibilityIdentifier("nextRoom")
-                }
-            }
-            .overlay(alignment: .bottomLeading) {
-                if profile.winStreak >= 3 {
-                    HStack(spacing: 2) { UIIcon(name: "flame", size: 18); Text("\(profile.winStreak)연승").font(Theme.font(15)).foregroundStyle(.white) }
-                        .padding(.horizontal, 10).padding(.vertical, 5)
-                        .background(Capsule().fill(Theme.heart))
-                        .softShadow(6, y: 4, opacity: 0.2)
-                        .padding(10)
-                }
-            }
+            .buttonStyle(.chunky(Theme.pink, Theme.pinkDeep, radius: 16))
+            .accessibilityIdentifier("nextRoom")
         }
     }
 
-    // MARK: - 오늘의 정리 · 도감
+    @ViewBuilder private var streakBadge: some View {
+        if profile.winStreak >= 3 {
+            HStack(spacing: 2) { UIIcon(name: "flame", size: 18); Text("\(profile.winStreak)연승").font(Theme.font(15)).foregroundStyle(.white) }
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(Capsule().fill(Theme.heart).overlay(Capsule().strokeBorder(Theme.line, lineWidth: 2)))
+                .softShadow(6, y: 4, opacity: 0.2)
+        }
+    }
+
+    // MARK: - 도감 · 꾸미기 (오른쪽 세로)
 
     private var sideButtons: some View {
+        VStack(spacing: 14) {
+            Button { sheet = .collection } label: {
+                VStack(spacing: 0) {
+                    UIIcon(name: "collection", size: 32)
+                    Text("도감").font(Theme.font(12))
+                }
+                .frame(width: 46)
+            }
+            .buttonStyle(.chunky(Theme.sky, Theme.skyDeep, radius: 18))
+            .overlay(alignment: .topTrailing) {
+                if profile.collectionClaimable { Badge().offset(x: 6, y: -6) }
+            }
+            .accessibilityIdentifier("collection")
+
+            Button { sheet = .decor } label: {
+                VStack(spacing: 0) {
+                    UIIcon(name: "decor", size: 32)
+                    HStack(spacing: 2) {
+                        StarIcon(size: 13)
+                        Text("\(profile.stars)").font(Theme.font(13)).monospacedDigit()
+                    }
+                }
+                .frame(width: 46)
+            }
+            .buttonStyle(.chunky(Theme.lilac, Theme.lilacDeep, radius: 18))
+            .overlay(alignment: .topTrailing) {
+                if profile.canDecorate { Badge().offset(x: 6, y: -6) }
+            }
+            .scaleEffect(bounceDecor ? 1.08 : 1)
+            .accessibilityIdentifier("decor")
+        }
+    }
+
+    // MARK: - 오늘의 정리 · 레벨 (한 줄)
+
+    private var playRow: some View {
         HStack(spacing: 10) {
             Button { startDaily() } label: {
-                HStack(spacing: 8) {
-                    UIIcon(name: "daily", size: 32)
+                VStack(spacing: 2) {
+                    UIIcon(name: "daily", size: 30)
                         .overlay(alignment: .bottomTrailing) {
                             if profile.dailyDone {
                                 Image(systemName: "checkmark.circle.fill").font(.system(size: 14, weight: .bold))
                                     .symbolRenderingMode(.palette).foregroundStyle(.white, Theme.mintDeep)
                             }
                         }
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("오늘의 정리").font(Theme.font(16))
-                        Text(profile.dailyDone ? "내일 또 만나요" : (profile.dailyStreak > 0 ? "\(profile.dailyStreak)일 연속" : "하트 없이 · 코인 \(Daily.reward)"))
-                            .font(Theme.font(11, .bold))
-                    }
-                    Spacer(minLength: 0)
+                    Text("오늘의 정리").font(Theme.font(14))
+                    Text(profile.dailyDone ? "내일 또 만나요" : (profile.dailyStreak > 0 ? "\(profile.dailyStreak)일 연속" : "코인 \(Daily.reward)"))
+                        .font(Theme.font(11, .bold))
                 }
-                .frame(maxWidth: .infinity)
+                .lineLimit(1).minimumScaleFactor(0.7)
+                .frame(width: 92)
             }
             .buttonStyle(.chunky(profile.dailyDone ? Color(hex: 0xC9BBAE) : Theme.butter,
-                                 profile.dailyDone ? Color(hex: 0xA89A8D) : Theme.butterDeep, radius: 18))
+                                 profile.dailyDone ? Color(hex: 0xA89A8D) : Theme.butterDeep, radius: 20))
             .disabled(profile.dailyDone)
             .accessibilityIdentifier("daily")
 
-            Button { sheet = .collection } label: {
-                VStack(spacing: 0) {
-                    UIIcon(name: "collection", size: 30)
-                    Text("도감").font(Theme.font(12))
-                }
-                .frame(width: 44)
-            }
-            .buttonStyle(.chunky(Theme.sky, Theme.skyDeep, radius: 18))
-            .overlay(alignment: .topTrailing) {
-                if profile.collectionClaimable { Badge() }
-            }
-            .accessibilityIdentifier("collection")
-        }
-    }
-
-    // MARK: - 아래 버튼
-
-    private var bottomButtons: some View {
-        HStack(spacing: 12) {
-            Button { sheet = .decor } label: {
-                VStack(spacing: 2) {
-                    UIIcon(name: "decor", size: 30)
-                    HStack(spacing: 3) {
-                        StarIcon(size: 15)
-                        Text("\(profile.stars)").font(Theme.font(15)).monospacedDigit()
-                    }
-                }
-                .frame(width: 70)
-            }
-            .buttonStyle(.chunky(Theme.lilac, Theme.lilacDeep, radius: 20))
-            .overlay(alignment: .topTrailing) {
-                if profile.canDecorate { Badge() }
-            }
-            .scaleEffect(bounceDecor ? 1.08 : 1)
-            .accessibilityIdentifier("decor")
-
             Button { startLevel() } label: {
                 VStack(spacing: 0) {
-                    Text("레벨 \(profile.level)").font(Theme.font(28))
+                    Text("레벨 \(profile.level)").font(Theme.font(30))
                     if LevelSpec.forLevel(profile.level).isHard {
                         Text("어려움 · 보상 2배").font(Theme.font(13))
                     } else {
                         Text("정리하러 가기").font(Theme.font(13))
                     }
                 }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 62)
             }
             .buttonStyle(.chunky(LevelSpec.forLevel(profile.level).isHard ? Theme.lilac : Theme.mint,
                                  LevelSpec.forLevel(profile.level).isHard ? Theme.lilacDeep : Theme.mintDeep, radius: 22))
@@ -229,7 +239,6 @@ struct HomeView: View {
             .animation(.easeInOut(duration: 0.9).repeatForever(), value: bouncePlay)
             .accessibilityIdentifier("play")
         }
-        .padding(.bottom, 6)
     }
 
     // MARK: - 흐름

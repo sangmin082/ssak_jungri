@@ -342,9 +342,7 @@ def build_floor(st):
             x += pw
         blocks(items, mats, bevel=0.012 if st == 1 else 0.008)
         if st == 0:
-            stain = mat("#b2a690", rough=0.95)
-            for (x, y, rx, ry) in ((0.9, -1.5, 0.22, 0.14), (-1.4, -3.3, 0.3, 0.16), (1.7, -3.8, 0.18, 0.12)):
-                slab(ellipse_pts(x, y, rx, ry), 0.002, stain, loc=(0, 0, 0.001), bevel=0)
+            # (밝은 타원 얼룩은 그림자처럼 이상해 보여서 뺐다)
             dust = fab("#9d968c", rough=1.0, sheen=1.0)
             for (x, y) in ((1.55, -1.25), (-0.4, -4.0), (-2.2, -1.6)):   # 먼지 뭉치
                 for (dx, dy, r) in ((0, 0, 0.05), (0.04, 0.02, 0.035), (-0.03, 0.025, 0.03)):
