@@ -79,9 +79,43 @@ final class Profile: ObservableObject {
         }
         // UI 테스트: 처음 상태로
         if ProcessInfo.processInfo.arguments.contains("-uiTestReset") { data = ProfileData() }
+        applyScreenshotState()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             Task { @MainActor in Profile.shared.now = Date() }
         }
+    }
+
+    /// 스토어 스크린샷용 상태 (UI 테스트에서만): -shotRoom 방id -shotDecor 0~3 -shotLevel n
+    private func applyScreenshotState() {
+        let args = ProcessInfo.processInfo.arguments
+        guard args.contains("-uiTest"), let i = args.firstIndex(of: "-shotRoom"), i + 1 < args.count else { return }
+        func value(_ key: String) -> Int? {
+            guard let k = args.firstIndex(of: key), k + 1 < args.count else { return nil }
+            return Int(args[k + 1])
+        }
+        var d = ProfileData()
+        let roomID = args[i + 1]
+        d.roomIndex = Rooms.all.firstIndex { $0.id == roomID } ?? 0
+        let room = Rooms.all[d.roomIndex]
+        let style = value("-shotDecor") ?? 0
+        if style > 0 {
+            // 스타일을 칸마다 조금씩 섞어 자연스럽게
+            var styles: [String: Int] = [:]
+            for (k, slot) in room.slots.enumerated() { styles[slot.id] = (style - 1 + (k % 3 == 2 ? 1 : 0)) % 3 + 1 }
+            if let only = value("-shotDecorCount") {
+                for slot in room.slots.dropFirst(only) { styles[slot.id] = nil }
+            }
+            d.decor[room.id] = styles
+        }
+        d.level = value("-shotLevel") ?? 12
+        d.coins = 2450
+        d.stars = 6
+        d.winStreak = 5
+        d.bestStreak = 9
+        d.notificationsAsked = true
+        let now = Date()
+        d.attendanceDay = Daily.day(now, secondsFromGMT: TimeZone.current.secondsFromGMT(for: now))
+        data = d
     }
 
     private func save() {

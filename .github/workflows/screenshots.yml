@@ -1,0 +1,41 @@
+name: Screenshots
+
+# App Store 스크린샷: 시뮬레이터에서 UI 테스트로 화면을 찍어 아티팩트로 올림
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ['iPhone 17 Pro Max']
+    steps:
+      - uses: actions/checkout@v4
+      - name: 시뮬레이터 목록
+        run: xcrun simctl list devices available | grep -E "iPhone|iPad" | head -40
+      - name: 촬영
+        env:
+          TEST_RUNNER_SHOTS: '1'
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project SsakJungri.xcodeproj \
+            -scheme SsakJungri \
+            -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
+            -only-testing:SsakJungriUITests/ScreenshotTests \
+            -resultBundlePath shots.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tail -40
+      - name: 첨부 꺼내기
+        if: always()
+        run: |
+          mkdir -p out
+          xcrun xcresulttool export attachments --path shots.xcresult --output-path out || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ strategy.job-index }}
+          path: out

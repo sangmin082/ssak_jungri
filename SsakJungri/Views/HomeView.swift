@@ -90,6 +90,7 @@ struct HomeView: View {
             Button { sheet = .shop } label: {
                 Pill(icon: CoinIcon(size: 20), text: "\(profile.coins)")
             }
+            .accessibilityIdentifier("shop")
             Spacer()
             if !store.adsRemoved {
                 Button { sheet = .shop } label: {
