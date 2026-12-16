@@ -1,5 +1,6 @@
-// art/ 아래의 SVG 그림을 PNG로 뽑아 SsakJungri/Assets.xcassets 에 넣는다 (Chromium으로 렌더링).
-//   node scripts/render_art.mjs            모두
+// [옛 2D 그림] art/ 아래의 SVG 그림을 PNG로 뽑아 SsakJungri/Assets.xcassets 에 넣는다 (Chromium으로 렌더링).
+// 지금 앱 그림은 3D(art3d/)다. 이 스크립트를 실행하면 3D 그림을 덮어쓰므로 --legacy 없이는 멈춘다.
+//   node scripts/render_art.mjs --legacy   모두
 //   node scripts/render_art.mjs items      art/items 만
 //   node scripts/render_art.mjs --sheet    + art/.render/sheet-*.png 미리보기
 // 물건: art/items/<이름>.svg  (viewBox 0 0 256 256) → item_<이름> 512px
@@ -14,6 +15,10 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const assets = path.join(root, 'SsakJungri/Assets.xcassets');
 const args = process.argv.slice(2);
 const sheet = args.includes('--sheet');
+if (!args.includes('--legacy')) {
+  console.error('지금 그림은 art3d/ (3D)입니다. 옛 2D 그림으로 덮어쓰려면 --legacy를 붙이세요.');
+  process.exit(1);
+}
 const only = args.filter(a => !a.startsWith('--'));
 const groups = [
   { dir: 'items', prefix: 'item_', size: () => [512, 512] },

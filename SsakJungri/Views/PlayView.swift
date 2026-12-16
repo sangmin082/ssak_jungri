@@ -14,8 +14,7 @@ struct PlayView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(hex: 0xFCE3D3), Color(hex: 0xF6D2C0)], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            Backdrop()
             VStack(spacing: 10) {
                 topBar
                 boxesRow
@@ -38,9 +37,10 @@ struct PlayView: View {
     private var topBar: some View {
         HStack(spacing: 8) {
             Button { paused = true } label: {
-                Image(systemName: "pause.fill").font(.system(size: 18, weight: .black))
+                Image(systemName: "pause.fill").font(.system(size: 17, weight: .black))
+                    .frame(width: 22)
             }
-            .buttonStyle(.chunky(Theme.sky, Theme.skyDeep, radius: 14))
+            .buttonStyle(.chunky(Theme.sky, Theme.skyDeep, radius: 16))
             .accessibilityIdentifier("pause")
 
             VStack(alignment: .leading, spacing: 3) {
@@ -49,7 +49,7 @@ struct PlayView: View {
                     if model.level.spec.isHard {
                         Text("어려움").font(Theme.font(12)).foregroundStyle(.white)
                             .padding(.horizontal, 7).padding(.vertical, 2)
-                            .background(Capsule().fill(Theme.lilacDeep))
+                            .background(Capsule().fill(LinearGradient(colors: [Theme.lilac, Theme.lilacDeep], startPoint: .top, endPoint: .bottom)))
                     }
                 }
                 ProgressBar(value: model.game.progress)
@@ -92,18 +92,17 @@ struct PlayView: View {
                         TraySlot(art: i < model.tray.count ? model.level.items[model.tray[i]].art : nil)
                     } else {
                         Button { model.buyTraySlot() } label: {
-                            VStack(spacing: 1) {
-                                Image(systemName: "lock.fill").font(.system(size: 11, weight: .black))
-                                HStack(spacing: 2) {
+                            VStack(spacing: 0) {
+                                UIIcon(name: "lock", size: 20)
+                                HStack(spacing: 1) {
                                     CoinIcon(size: 11)
-                                    Text("\(Economy.traySlotPrice)").font(Theme.font(11))
+                                    Text("\(Economy.traySlotPrice)").font(Theme.font(11)).foregroundStyle(Theme.ink)
                                 }
                             }
-                            .foregroundStyle(Theme.ink)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(RoundedRectangle(cornerRadius: 10).fill(Theme.butter))
-                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.ink, lineWidth: 2.5))
+                            .background(Inset(radius: 10, color: Theme.wood.mix(.black, 0.12)))
                         }
+                        .buttonStyle(.plain)
                         .disabled(!model.canBuyTraySlot || i != model.game.trayCapacity)
                         .opacity(i == model.game.trayCapacity ? 1 : 0.55)
                     }
@@ -112,9 +111,8 @@ struct PlayView: View {
                 .reportFrame { model.trayFrames[i] = $0 }
             }
         }
-        .padding(7)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Theme.sky))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.ink, lineWidth: 3))
+        .padding(8)
+        .background(WoodShelf())
         .modifier(Shake(amount: CGFloat(model.trayShake)))
         .animation(.linear(duration: 0.4), value: model.trayShake)
     }
@@ -133,8 +131,9 @@ struct PlayView: View {
                 if model.phase == .won { Sparkles().frame(width: w, height: h).allowsHitTesting(false) }
             }
             .frame(width: w, height: h)
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.ink, lineWidth: 3))
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white.opacity(0.7), lineWidth: 3))
+            .softShadow(14, y: 8, opacity: 0.28)
             .contentShape(Rectangle())
             .gesture(SpatialTapGesture().onEnded { value in
                 model.tap(at: CGPoint(x: value.location.x / scale, y: value.location.y / scale))
@@ -150,7 +149,7 @@ struct PlayView: View {
     private var boosterButton: some View {
         Button { model.useHint() } label: {
             VStack(spacing: 0) {
-                Image(systemName: "magnifyingglass").font(.system(size: 20, weight: .black))
+                UIIcon(name: "hint", size: 30)
                 if model.freeHints > 0 {
                     Text("무료").font(Theme.font(11))
                 } else {
@@ -170,8 +169,8 @@ struct PlayView: View {
                 .font(Theme.font(16))
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 16).padding(.vertical, 9)
-                .background(Capsule().fill(Theme.cream))
-                .overlay(Capsule().stroke(Theme.ink, lineWidth: 3))
+                .background(Capsule().fill(Theme.cream).overlay(Capsule().strokeBorder(.white, lineWidth: 1.5)))
+                .softShadow(10, y: 5, opacity: 0.25)
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .allowsHitTesting(false)
         }
@@ -274,12 +273,19 @@ struct ItemSprite: View {
                 }
             }
             .animation(.easeOut(duration: 0.25), value: dusty)
-            .shadow(color: Theme.ink.opacity(0.22), radius: 0, x: 0, y: 2)
+            .background(alignment: .bottom) {
+                // 바닥에 닿는 부드러운 그림자 (그림 바닥선 기준)
+                Ellipse()
+                    .fill(Theme.shade.opacity(0.32))
+                    .frame(width: side * 0.62, height: side * 0.13)
+                    .blur(radius: side * 0.05)
+                    .offset(y: -side * (1 - f.anchor.y) + side * 0.03)
+            }
             .background {
                 if highlighted {
                     Circle()
-                        .fill(Color.white.opacity(0.75))
-                        .overlay(Circle().stroke(Theme.butter, lineWidth: 5))
+                        .fill(RadialGradient(colors: [Color.white.opacity(0.95), Theme.butter.opacity(0.55), .clear],
+                                             center: .center, startRadius: 0, endRadius: side * 0.62))
                         .scaleEffect(pulse ? 1.15 : 0.9)
                         .onAppear { withAnimation(.easeInOut(duration: 0.55).repeatForever()) { pulse = true } }
                 }
@@ -301,51 +307,43 @@ struct OrderBoxView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            // 상자 몸통
-            VStack(spacing: 0) {
-                RoundedRectangle(cornerRadius: 8).fill(Theme.skyDeep)
-                    .frame(height: 14)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.ink, lineWidth: 3))
-                    .padding(.horizontal, -3)
-                    .rotationEffect(.degrees(box?.closing == true ? 0 : 0))
-                    .offset(y: box?.closing == true ? 8 : 0)
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14).fill(Theme.sky)
-                    RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.18)).padding(5).offset(y: -18).frame(height: 20)
-                    if let box, let name {
-                        VStack(spacing: 4) {
-                            Text(name)
-                                .font(Theme.font(17))
-                                .foregroundStyle(.white)
-                                .shadow(color: Theme.ink, radius: 0, x: 0, y: 2)
-                                .lineLimit(1).minimumScaleFactor(0.6)
-                            Text("\(box.have)/\(box.need)")
-                                .font(Theme.font(16))
-                                .foregroundStyle(.white)
-                                .monospacedDigit()
-                                .padding(.horizontal, 12).padding(.vertical, 2)
-                                .background(Capsule().fill(Theme.ink.opacity(0.85)))
-                            HStack(spacing: 3) {
-                                ForEach(0..<box.need, id: \.self) { i in
-                                    Circle().fill(i < box.have ? Theme.butter : .white.opacity(0.35))
-                                        .overlay(Circle().stroke(Theme.ink, lineWidth: 1.5))
-                                        .frame(width: 8, height: 8)
-                                }
+            ZStack(alignment: .bottom) {
+                // 3D로 구운 열린 골판지 상자
+                Image("ui_order_box").resizable().interpolation(.high).scaledToFit()
+                    .softShadow(6, y: 4, opacity: 0.25)
+                    .opacity(box == nil ? 0.45 : 1)
+                    .scaleEffect(box?.closing == true ? 0.92 : 1, anchor: .bottom)
+                if let box, let name {
+                    // 상자 앞에 붙은 종이 이름표
+                    VStack(spacing: 2) {
+                        Text(name)
+                            .font(Theme.font(15))
+                            .foregroundStyle(Theme.ink)
+                            .lineLimit(1).minimumScaleFactor(0.6)
+                        HStack(spacing: 3) {
+                            ForEach(0..<box.need, id: \.self) { i in
+                                Capsule().fill(i < box.have ? Theme.mintDeep : Theme.shade.opacity(0.18))
+                                    .frame(width: 10, height: 6)
                             }
                         }
-                        .padding(.horizontal, 4)
-                    } else {
-                        Image(systemName: "sparkles").font(.system(size: 22, weight: .bold)).foregroundStyle(.white.opacity(0.8))
                     }
-                    if box?.closing == true {
-                        RoundedRectangle(cornerRadius: 14).fill(Theme.butter)
-                        Image(systemName: "checkmark").font(.system(size: 34, weight: .black)).foregroundStyle(.white)
-                            .shadow(color: Theme.ink, radius: 0, x: 0, y: 2)
-                    }
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.cream))
+                    .rotationEffect(.degrees(-2))
+                    .softShadow(3, y: 2, opacity: 0.3)
+                    .padding(.bottom, 6)
                 }
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.ink, lineWidth: 3))
+                if box?.closing == true {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 38, weight: .bold))
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, Theme.mintDeep)
+                        .softShadow(4, y: 2, opacity: 0.35)
+                        .padding(.bottom, 26)
+                        .transition(.scale.combined(with: .opacity))
+                }
             }
-            .padding(.top, 20)
+            .padding(.top, 16)
             .scaleEffect(x: squash ? 1.08 : 1, y: squash ? 0.92 : 1, anchor: .bottom)
 
             if canFill, box?.closing != true {
@@ -355,12 +353,13 @@ struct OrderBoxView: View {
                         AdBadge()
                     }
                     .foregroundStyle(.white)
-                    .padding(.horizontal, 8).padding(.vertical, 3)
-                    .background(Capsule().fill(Theme.butterDeep))
-                    .overlay(Capsule().stroke(Theme.ink, lineWidth: 2.5))
+                    .padding(.horizontal, 9).padding(.vertical, 4)
+                    .background(Capsule().fill(LinearGradient(colors: [Theme.butter, Theme.butterDeep], startPoint: .top, endPoint: .bottom)))
+                    .softShadow(3, y: 2, opacity: 0.3)
                 }
             }
         }
+        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: box?.closing)
         .onChange(of: box?.bounce ?? 0) { _, _ in
             withAnimation(.spring(response: 0.12, dampingFraction: 0.4)) { squash = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
@@ -375,20 +374,22 @@ struct LockedBoxView: View {
     let buy: () -> Void
     var body: some View {
         Button(action: buy) {
-            VStack(spacing: 6) {
-                Image(systemName: "lock.fill").font(.system(size: 20, weight: .black)).foregroundStyle(Theme.ink)
-                HStack(spacing: 3) {
-                    CoinIcon(size: 16)
-                    Text("\(price)").font(Theme.font(15)).foregroundStyle(Theme.ink)
+            ZStack {
+                Image("ui_order_box").resizable().interpolation(.high).scaledToFit()
+                    .saturation(0.2).opacity(0.5)
+                VStack(spacing: 4) {
+                    UIIcon(name: "lock", size: 34)
+                    HStack(spacing: 3) {
+                        CoinIcon(size: 15)
+                        Text("\(price)").font(Theme.font(14)).foregroundStyle(Theme.ink)
+                    }
+                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .background(Capsule().fill(Theme.cream))
+                    .softShadow(3, y: 2, opacity: 0.25)
                 }
-                .padding(.horizontal, 8).padding(.vertical, 3)
-                .background(Capsule().fill(Theme.butter))
-                .overlay(Capsule().stroke(Theme.ink, lineWidth: 2.5))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0xA9C9EE)))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.ink, lineWidth: 3))
-            .padding(.top, 20)
+            .padding(.top, 16)
         }
         .buttonStyle(.plain)
     }
@@ -398,14 +399,36 @@ struct TraySlot: View {
     let art: String?
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0xF4E1E1))
-            RoundedRectangle(cornerRadius: 10).stroke(Theme.ink.opacity(0.5), lineWidth: 2)
+            Inset(radius: 10, color: Theme.wood.mix(.black, 0.12))
             if let art {
                 Image(art).resizable().interpolation(.high).padding(3)
+                    .softShadow(2, y: 2, opacity: 0.3)
                     .transition(.scale.combined(with: .opacity))
             }
         }
         .animation(.spring(response: 0.25, dampingFraction: 0.6), value: art)
+    }
+}
+
+/// 보관함 바탕: 둥근 원목 선반
+struct WoodShelf: View {
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        shape.fill(LinearGradient(colors: [Theme.wood.mix(.white, 0.18), Theme.wood], startPoint: .top, endPoint: .bottom))
+            .overlay(shape.strokeBorder(.white.opacity(0.35), lineWidth: 1.5))
+            .background(shape.fill(Theme.wood.mix(.black, 0.25)).offset(y: 5))
+            .softShadow(8, y: 8, opacity: 0.25)
+    }
+}
+
+/// 화면 바탕: 따뜻한 빛이 위에서 내려오는 느낌
+struct Backdrop: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Color(hex: 0xFBE7D6), Color(hex: 0xF2CFB8)], startPoint: .top, endPoint: .bottom)
+            RadialGradient(colors: [.white.opacity(0.55), .clear], center: .init(x: 0.5, y: 0.0), startRadius: 0, endRadius: 420)
+        }
+        .ignoresSafeArea()
     }
 }
 
@@ -414,11 +437,12 @@ struct ProgressBar: View {
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
-                Capsule().fill(Theme.cream)
-                Capsule().fill(Theme.mint)
-                    .frame(width: max(12, g.size.width * value))
+                Inset(radius: g.size.height / 2)
+                Capsule()
+                    .fill(LinearGradient(colors: [Theme.mint.mix(.white, 0.25), Theme.mintDeep], startPoint: .top, endPoint: .bottom))
+                    .overlay(alignment: .top) { Capsule().fill(.white.opacity(0.35)).frame(height: g.size.height * 0.3).padding(.horizontal, 4).padding(.top, 2) }
+                    .frame(width: max(g.size.height, g.size.width * value))
                     .animation(.spring(response: 0.4), value: value)
-                Capsule().stroke(Theme.ink, lineWidth: 2.5)
             }
         }
     }
@@ -477,7 +501,6 @@ struct PuffView: View {
                 let a = Double(i) / 8 * 2 * .pi
                 Circle()
                     .fill(i % 2 == 0 ? Color(hex: 0xD9D0C6) : .white)
-                    .overlay(Circle().stroke(Theme.ink.opacity(0.4), lineWidth: 1.5))
                     .frame(width: puff.size * 0.22, height: puff.size * 0.22)
                     .offset(x: go ? cos(a) * puff.size * 0.6 : 0, y: go ? sin(a) * puff.size * 0.45 : 0)
                     .scaleEffect(go ? 0.3 : 1)

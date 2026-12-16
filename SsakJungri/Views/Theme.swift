@@ -15,6 +15,10 @@ enum Theme {
     static let lilac = Color(hex: 0xB79CF2)
     static let lilacDeep = Color(hex: 0x9277D8)
     static let coin = Color(hex: 0xFFC93C)
+    /// 그림자·깊이용 따뜻한 갈색
+    static let shade = Color(hex: 0x6B4530)
+    static let paperDeep = Color(hex: 0xEBD3BE)
+    static let wood = Color(hex: 0xC98E5C)
     static let heart = Color(hex: 0xFF5D73)
 
     static func font(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font {
@@ -23,6 +27,18 @@ enum Theme {
 }
 
 extension Color {
+    /// 다른 색과 섞기 (0 = 그대로, 1 = other)
+    func mix(_ other: Color, _ t: Double) -> Color {
+        let a = UIColor(self), b = UIColor(other)
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        let t = CGFloat(t)
+        return Color(.sRGB, red: Double(r1 + (r2 - r1) * t), green: Double(g1 + (g2 - g1) * t),
+                     blue: Double(b1 + (b2 - b1) * t), opacity: Double(a1 + (a2 - a1) * t))
+    }
+
     init(hex: UInt32, alpha: Double = 1) {
         self.init(.sRGB,
                   red: Double((hex >> 16) & 0xFF) / 255,
@@ -32,7 +48,14 @@ extension Color {
     }
 }
 
-/// 통통한 3D 버튼: 아래쪽에 진한 띠가 있고 누르면 내려앉는다
+/// 부드러운 그림자 (테두리 선 대신 깊이로 구분한다)
+extension View {
+    func softShadow(_ radius: CGFloat = 10, y: CGFloat = 6, opacity: Double = 0.22) -> some View {
+        shadow(color: Theme.shade.opacity(opacity), radius: radius, x: 0, y: y)
+    }
+}
+
+/// 통통한 3D 버튼: 위는 밝고 아래로 진해지는 면 + 아래쪽 두께(입술). 누르면 내려앉는다
 struct ChunkyButtonStyle: ButtonStyle {
     var color: Color = Theme.mint
     var deep: Color = Theme.mintDeep
@@ -41,30 +64,28 @@ struct ChunkyButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         let pressed = configuration.isPressed
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         configuration.label
             .font(Theme.font(20))
             .foregroundStyle(.white)
-            .shadow(color: deep.opacity(0.9), radius: 0, x: 0, y: 1.5)
+            .shadow(color: deep.opacity(0.8), radius: 0, x: 0, y: 1.5)
             .padding(.horizontal, 18)
             .padding(.vertical, 12)
             .frame(minHeight: 48)
             .background(
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(color)
+                shape.fill(LinearGradient(colors: [color.mix(.white, 0.22), color], startPoint: .top, endPoint: .bottom))
                     .overlay(alignment: .top) {
-                        RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .fill(.white.opacity(0.25))
-                            .frame(height: 14)
-                            .padding(.horizontal, 8)
+                        Capsule().fill(.white.opacity(0.32))
+                            .frame(height: 7)
+                            .padding(.horizontal, radius * 0.7)
                             .padding(.top, 4)
                     }
+                    .overlay(shape.strokeBorder(.white.opacity(0.35), lineWidth: 1.5))
             )
-            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).stroke(Theme.ink, lineWidth: 3))
             .background(
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(deep)
-                    .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).stroke(Theme.ink, lineWidth: 3))
+                shape.fill(deep)
                     .offset(y: pressed ? 1 : depth)
+                    .softShadow(6, y: pressed ? 2 : depth + 3, opacity: 0.25)
             )
             .offset(y: pressed ? depth - 1 : 0)
             .animation(.spring(response: 0.18, dampingFraction: 0.6), value: pressed)
@@ -80,14 +101,30 @@ extension ButtonStyle where Self == ChunkyButtonStyle {
     }
 }
 
-/// 크림색 카드
+/// 크림색 카드: 종이처럼 살짝 두께가 있고 그림자가 진다
 struct CardBackground: ViewModifier {
     var radius: CGFloat = 26
     func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         content
-            .background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(Theme.cream))
-            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).stroke(Theme.ink, lineWidth: 4))
-            .background(RoundedRectangle(cornerRadius: radius, style: .continuous).fill(Theme.ink).offset(y: 6))
+            .background(
+                shape.fill(LinearGradient(colors: [Theme.cream, Theme.paper], startPoint: .top, endPoint: .bottom))
+                    .overlay(shape.strokeBorder(.white.opacity(0.8), lineWidth: 2))
+            )
+            .background(shape.fill(Theme.paperDeep).offset(y: 5))
+            .softShadow(18, y: 12, opacity: 0.25)
+    }
+}
+
+/// 안으로 파인 홈 (보관함 칸, 진행 막대 바탕)
+struct Inset: View {
+    var radius: CGFloat = 12
+    var color: Color = Theme.paperDeep
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        shape.fill(color)
+            .overlay(shape.stroke(Theme.shade.opacity(0.28), lineWidth: 3).blur(radius: 2).offset(y: 1.5).mask(shape))
+            .overlay(shape.strokeBorder(.white.opacity(0.45), lineWidth: 1).offset(y: 1).mask(shape))
     }
 }
 
@@ -95,42 +132,30 @@ extension View {
     func card(radius: CGFloat = 26) -> some View { modifier(CardBackground(radius: radius)) }
 }
 
-/// 코인 아이콘
-struct CoinIcon: View {
+/// 3D로 구운 화면 아이콘 (art3d/ui → ui_<이름>)
+struct UIIcon: View {
+    let name: String
     var size: CGFloat = 22
     var body: some View {
-        ZStack {
-            Circle().fill(Theme.coin)
-            Circle().stroke(Theme.ink, lineWidth: size * 0.11)
-            Circle().stroke(Theme.butterDeep, lineWidth: size * 0.08).padding(size * 0.2)
-            Capsule().fill(.white.opacity(0.7)).frame(width: size * 0.12, height: size * 0.3).offset(x: -size * 0.18, y: -size * 0.1)
-        }
-        .frame(width: size, height: size)
+        Image("ui_\(name)").resizable().interpolation(.high).scaledToFit()
+            .frame(width: size, height: size)
     }
 }
 
-/// 하트 아이콘
+struct CoinIcon: View {
+    var size: CGFloat = 22
+    var body: some View { UIIcon(name: "coin", size: size * 1.15) .frame(width: size, height: size) }
+}
+
 struct HeartIcon: View {
     var size: CGFloat = 22
-    var body: some View {
-        Image(systemName: "heart.fill")
-            .resizable().scaledToFit()
-            .foregroundStyle(Theme.heart)
-            .overlay(Image(systemName: "heart").resizable().scaledToFit().foregroundStyle(Theme.ink).fontWeight(.black))
-            .frame(width: size, height: size)
-    }
+    var body: some View { UIIcon(name: "heart", size: size * 1.15).frame(width: size, height: size) }
 }
 
 struct StarIcon: View {
     var size: CGFloat = 22
     var filled = true
-    var body: some View {
-        Image(systemName: "star.fill")
-            .resizable().scaledToFit()
-            .foregroundStyle(filled ? Theme.butter : Color(hex: 0xE6D8C6))
-            .overlay(Image(systemName: "star").resizable().scaledToFit().foregroundStyle(Theme.ink).fontWeight(.black))
-            .frame(width: size, height: size)
-    }
+    var body: some View { UIIcon(name: filled ? "star" : "star_empty", size: size * 1.15).frame(width: size, height: size) }
 }
 
 /// 위쪽 정보 알약 (하트·코인·별)
@@ -154,16 +179,16 @@ struct Pill<Icon: View>: View {
                         .font(.system(size: 12, weight: .black))
                         .foregroundStyle(.white)
                         .frame(width: 22, height: 22)
-                        .background(Circle().fill(Theme.mint))
-                        .overlay(Circle().stroke(Theme.ink, lineWidth: 2))
+                        .background(Circle().fill(LinearGradient(colors: [Theme.mint.mix(.white, 0.2), Theme.mintDeep], startPoint: .top, endPoint: .bottom)))
+                        .softShadow(2, y: 1.5, opacity: 0.3)
                 }
             }
         }
         .padding(.leading, 6)
         .padding(.trailing, plus == nil ? 12 : 5)
         .padding(.vertical, 5)
-        .background(Capsule().fill(Theme.cream))
-        .overlay(Capsule().stroke(Theme.ink, lineWidth: 3))
+        .background(Capsule().fill(Theme.cream.opacity(0.92)).overlay(Capsule().strokeBorder(.white, lineWidth: 1.5)))
+        .softShadow(6, y: 3, opacity: 0.18)
     }
 }
 

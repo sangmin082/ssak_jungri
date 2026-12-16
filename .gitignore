@@ -11,3 +11,5 @@ Package.resolved
 __pycache__/
 art/.render/
 node_modules/
+art3d/out/
+art3d/**/__pycache__/

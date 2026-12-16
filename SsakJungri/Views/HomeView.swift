@@ -23,8 +23,7 @@ struct HomeView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(hex: 0xFCE3D3), Color(hex: 0xF3C9B5)], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            Backdrop()
             VStack(spacing: 12) {
                 topBar
                 roomCard
@@ -80,12 +79,12 @@ struct HomeView: View {
             Spacer()
             if !store.adsRemoved {
                 Button { sheet = .shop } label: {
-                    Image(systemName: "nosign").font(.system(size: 17, weight: .black)).frame(width: 22)
+                    UIIcon(name: "noads", size: 26)
                 }
                 .buttonStyle(.chunky(Theme.pink, Theme.pinkDeep, radius: 14))
             }
             Button { sheet = .settings } label: {
-                Image(systemName: "gearshape.fill").font(.system(size: 18, weight: .black)).frame(width: 22)
+                UIIcon(name: "settings", size: 26)
             }
             .buttonStyle(.chunky(Theme.sky, Theme.skyDeep, radius: 14))
         }
@@ -108,17 +107,17 @@ struct HomeView: View {
                 if celebrate > 0 { Sparkles().id(celebrate).allowsHitTesting(false) }
             }
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.ink, lineWidth: 4))
+            .softShadow(6, y: 4, opacity: 0.2)
             .overlay(alignment: .top) {
                 VStack(spacing: 2) {
                     Text(profile.room.name).font(Theme.font(18)).foregroundStyle(Theme.ink)
-                    Text(profile.roomComplete ? (profile.hasNextRoom ? "🎉 방 완성! 다음 방이 기다려요" : "🎉 방 완성! 새 방은 업데이트로 찾아와요")
+                    Text(profile.roomComplete ? (profile.hasNextRoom ? "방 완성! 다음 방이 기다려요" : "방 완성! 새 방은 업데이트로 찾아와요")
                                               : "\(profile.room.owner)의 방 · 꾸미기 \(profile.decorDone)/\(profile.room.slots.count)")
                         .font(Theme.font(12, .bold)).foregroundStyle(Theme.ink.opacity(0.75))
                 }
                 .padding(.horizontal, 14).padding(.vertical, 6)
                 .background(Capsule().fill(Theme.cream.opacity(0.95)))
-                .overlay(Capsule().stroke(Theme.ink, lineWidth: 3))
+                .softShadow(6, y: 4, opacity: 0.2)
                 .padding(.top, 10)
             }
             .overlay(alignment: .bottomTrailing) {
@@ -137,10 +136,10 @@ struct HomeView: View {
             }
             .overlay(alignment: .bottomLeading) {
                 if profile.winStreak >= 3 {
-                    Text("🔥 \(profile.winStreak)연승").font(Theme.font(15)).foregroundStyle(.white)
+                    HStack(spacing: 2) { UIIcon(name: "flame", size: 18); Text("\(profile.winStreak)연승").font(Theme.font(15)).foregroundStyle(.white) }
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(Theme.heart))
-                        .overlay(Capsule().stroke(Theme.ink, lineWidth: 2.5))
+                        .softShadow(6, y: 4, opacity: 0.2)
                         .padding(10)
                 }
             }
@@ -153,11 +152,16 @@ struct HomeView: View {
         HStack(spacing: 10) {
             Button { startDaily() } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: profile.dailyDone ? "checkmark.seal.fill" : "calendar")
-                        .font(.system(size: 24, weight: .black))
+                    UIIcon(name: "daily", size: 32)
+                        .overlay(alignment: .bottomTrailing) {
+                            if profile.dailyDone {
+                                Image(systemName: "checkmark.circle.fill").font(.system(size: 14, weight: .bold))
+                                    .symbolRenderingMode(.palette).foregroundStyle(.white, Theme.mintDeep)
+                            }
+                        }
                     VStack(alignment: .leading, spacing: 0) {
                         Text("오늘의 정리").font(Theme.font(16))
-                        Text(profile.dailyDone ? "내일 또 만나요" : (profile.dailyStreak > 0 ? "🔥 \(profile.dailyStreak)일 연속" : "하트 없이 · 코인 \(Daily.reward)"))
+                        Text(profile.dailyDone ? "내일 또 만나요" : (profile.dailyStreak > 0 ? "\(profile.dailyStreak)일 연속" : "하트 없이 · 코인 \(Daily.reward)"))
                             .font(Theme.font(11, .bold))
                     }
                     Spacer(minLength: 0)
@@ -171,7 +175,7 @@ struct HomeView: View {
 
             Button { sheet = .collection } label: {
                 VStack(spacing: 0) {
-                    Image(systemName: "book.closed.fill").font(.system(size: 20, weight: .black))
+                    UIIcon(name: "collection", size: 30)
                     Text("도감").font(Theme.font(12))
                 }
                 .frame(width: 44)
@@ -190,7 +194,7 @@ struct HomeView: View {
         HStack(spacing: 12) {
             Button { sheet = .decor } label: {
                 VStack(spacing: 2) {
-                    Image(systemName: "paintbrush.pointed.fill").font(.system(size: 22, weight: .black))
+                    UIIcon(name: "decor", size: 30)
                     HStack(spacing: 3) {
                         StarIcon(size: 15)
                         Text("\(profile.stars)").font(Theme.font(15)).monospacedDigit()

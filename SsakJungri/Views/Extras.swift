@@ -7,7 +7,7 @@ struct Badge: View {
         Text("!").font(Theme.font(16)).foregroundStyle(.white)
             .frame(width: 24, height: 24)
             .background(Circle().fill(Theme.heart))
-            .overlay(Circle().stroke(Theme.ink, lineWidth: 2.5))
+            .softShadow(6, y: 4, opacity: 0.2)
             .offset(x: 8, y: -8)
     }
 }
@@ -140,7 +140,7 @@ struct CollectionSheet: View {
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 16).fill(.white))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.ink, lineWidth: 2))
+        .softShadow(6, y: 4, opacity: 0.2)
     }
 }
 
@@ -160,7 +160,7 @@ enum Notifier {
         guard profile.notificationsAsked else { return }
 
         if let wait = fullHeartsWait(profile), wait > 60 {
-            add("hearts", "하트가 가득 찼어요 ❤️", "\(profile.room.name)을(를) 마저 정리하러 갈까요?", after: wait)
+            add("hearts", "하트가 가득 찼어요", "\(profile.room.name)을(를) 마저 정리하러 갈까요?", after: wait)
         }
         // 저녁 7시 반: 오늘의 정리 (오늘 했으면 내일)
         var cal = Calendar.current
@@ -168,10 +168,10 @@ enum Notifier {
         let now = Date()
         var at = cal.date(bySettingHour: 19, minute: 30, second: 0, of: now) ?? now
         if profile.dailyDone || at <= now { at = cal.date(byAdding: .day, value: 1, to: at) ?? at }
-        add("daily", "오늘의 정리가 도착했어요 🧹", "하트 걱정 없이 한 판! 연속 기록을 이어 가요.", after: at.timeIntervalSince(now))
+        add("daily", "오늘의 정리가 도착했어요", "하트 걱정 없이 한 판! 연속 기록을 이어 가요.", after: at.timeIntervalSince(now))
         // 3일 뒤 점심
         if let later = cal.date(byAdding: .day, value: 3, to: cal.date(bySettingHour: 12, minute: 20, second: 0, of: now) ?? now) {
-            add("comeback", "\(profile.room.owner)의 방이 아직 어질러져 있어요", "잠깐만 같이 치워 줄래요? 반짝반짝 ✨", after: later.timeIntervalSince(now))
+            add("comeback", "\(profile.room.owner)의 방이 아직 어질러져 있어요", "잠깐만 같이 치워 줄래요?", after: later.timeIntervalSince(now))
         }
     }
 

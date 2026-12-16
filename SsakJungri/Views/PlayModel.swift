@@ -88,7 +88,7 @@ final class PlayModel: ObservableObject {
         self.game = game
         boxes = game.boxes.map { $0.map { BoxUI(category: $0.category, need: $0.need, have: $0.have) } }
         freeHints = streakTier >= 1 ? 1 : 0
-        if streakTier > 0 { toast = "🔥 연승 보너스!" }
+        if streakTier > 0 { toast = "연승 보너스!" }
         tutorialToast()
         if level.number == 1 { showTutorialHint() }
     }
@@ -405,8 +405,8 @@ final class PlayModel: ObservableObject {
         case 2: toast = "맞는 상자가 없으면 보관함에 들어가요"
         case 3: toast = "보관함이 꽉 찬 채 잘못 누르면 실패!"
         case 16: toast = "먼지 덮인 물건은 한 번 눌러 털어요!"
-        case Economy.freeHeartLevels + 1: toast = "이제부터는 포기하면 하트가 줄어요 ❤️"
-        case 26: toast = "택배 상자를 열면 물건이 쏟아져요 📦"
+        case Economy.freeHeartLevels + 1: toast = "이제부터는 포기하면 하트가 줄어요"
+        case 26: toast = "택배 상자를 열면 물건이 쏟아져요"
         default: if level.spec.isHard { toast = "어려운 레벨! 보상 2배" }
         }
         }

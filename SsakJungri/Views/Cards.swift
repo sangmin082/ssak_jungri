@@ -11,7 +11,7 @@ struct Ribbon: View {
             .shadow(color: Theme.ink, radius: 0, x: 0, y: 2)
             .padding(.horizontal, 26).padding(.vertical, 8)
             .background(Capsule().fill(color))
-            .overlay(Capsule().stroke(Theme.ink, lineWidth: 3.5))
+            .softShadow(6, y: 4, opacity: 0.2)
     }
 }
 
@@ -32,7 +32,7 @@ struct FailCard: View {
                 .multilineTextAlignment(.center)
             HStack(spacing: 4) {
                 ForEach(0..<min(model.boxesLeft, 8), id: \.self) { _ in
-                    Image(systemName: "shippingbox.fill").font(.system(size: 20)).foregroundStyle(Theme.sky)
+                    UIIcon(name: "order_box", size: 26)
                 }
             }
             if !model.adContinueUsed {
@@ -89,7 +89,7 @@ struct WinBanner: View {
                 .shadow(color: Theme.ink, radius: 0, x: 0, y: 4)
                 .shadow(color: Theme.ink, radius: 0, x: 3, y: 0)
                 .shadow(color: Theme.ink, radius: 0, x: -3, y: 0)
-            Text("✨ 반짝반짝 ✨").font(Theme.font(20)).foregroundStyle(Theme.ink)
+            Text("반짝반짝!").font(Theme.font(20)).foregroundStyle(Theme.ink)
         }
         .scaleEffect(pop ? 1 : 0.3)
         .rotationEffect(.degrees(pop ? -3 : 8))
@@ -123,7 +123,7 @@ struct ResultCard: View {
             }
             if model.weeklyBonus {
                 HStack(spacing: 6) {
-                    Image(systemName: "flame.fill").foregroundStyle(Theme.heart)
+                    UIIcon(name: "flame", size: 20)
                     Text("7일 연속! 보너스 코인 \(Daily.weeklyBonus)").font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
                 }
                 .padding(8)
@@ -131,13 +131,13 @@ struct ResultCard: View {
             }
             if model.newCollected > 0 {
                 HStack(spacing: 6) {
-                    Image(systemName: "book.fill").foregroundStyle(Theme.lilacDeep)
+                    UIIcon(name: "collection", size: 20)
                     Text("도감에 새 물건 \(model.newCollected)개 등록!").font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
                 }
             }
             if model.chest {
                 HStack(spacing: 6) {
-                    Image(systemName: "gift.fill").foregroundStyle(Theme.pink)
+                    UIIcon(name: "chest", size: 22)
                     Text("레벨 상자: 코인 100 + 하트 무제한 30분").font(Theme.font(14, .bold)).foregroundStyle(Theme.ink)
                 }
                 .padding(8)
@@ -178,7 +178,7 @@ struct ResultCard: View {
         }
         .padding(.horizontal, 14).padding(.vertical, 6)
         .background(Capsule().fill(Theme.paper))
-        .overlay(Capsule().stroke(Theme.ink, lineWidth: 2.5))
+        .softShadow(6, y: 4, opacity: 0.2)
     }
 }
 

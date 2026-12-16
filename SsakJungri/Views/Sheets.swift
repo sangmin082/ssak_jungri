@@ -89,7 +89,7 @@ struct DecorSheet: View {
                     }
                     .padding(.horizontal, 10).padding(.vertical, 2)
                     .background(Capsule().fill(affordable ? Theme.butter : Color(hex: 0xEADFD2)))
-                    .overlay(Capsule().stroke(Theme.ink, lineWidth: 2))
+                    .softShadow(6, y: 4, opacity: 0.2)
                 }
             }
             .padding(10)
@@ -118,7 +118,7 @@ struct StylePicker: View {
         SheetFrame(title: "\(slot.name) 고르기", color: Theme.lilac) {
             RoomView(room: profile.room, styles: profile.data.decor[profile.room.id] ?? [:], override: (slot.id, selected))
                 .clipShape(RoundedRectangle(cornerRadius: 20))
-                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Theme.ink, lineWidth: 3))
+                .softShadow(6, y: 4, opacity: 0.2)
                 .frame(maxHeight: 380)
                 .animation(.easeInOut(duration: 0.25), value: selected)
             HStack(spacing: 10) {
@@ -169,7 +169,7 @@ struct ShopSheet: View {
             if !store.adsRemoved {
                 VStack(spacing: 10) {
                     HStack(spacing: 10) {
-                        Image(systemName: "nosign").font(.system(size: 34, weight: .black)).foregroundStyle(Theme.heart)
+                        UIIcon(name: "noads", size: 46)
                         VStack(alignment: .leading, spacing: 3) {
                             Text("광고 제거").font(Theme.font(20)).foregroundStyle(Theme.ink)
                             Text("배너·전면 광고가 사라지고\n채우기·이어하기·하트를 광고 없이 바로!")
@@ -185,7 +185,7 @@ struct ShopSheet: View {
                 }
                 .padding(16)
                 .background(RoundedRectangle(cornerRadius: 20).fill(.white))
-                .overlay(RoundedRectangle(cornerRadius: 20).stroke(Theme.ink, lineWidth: 3))
+                .softShadow(6, y: 4, opacity: 0.2)
             } else {
                 Label("광고 제거 적용 중", systemImage: "checkmark.seal.fill")
                     .font(Theme.font(17)).foregroundStyle(Theme.mintDeep)
@@ -216,7 +216,7 @@ struct ShopSheet: View {
                 }
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 18).fill(.white))
-                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.ink, lineWidth: 2.5))
+                .softShadow(6, y: 4, opacity: 0.2)
             }
 
             Button { Task { await store.restore() } } label: {
@@ -315,7 +315,7 @@ struct SettingsSheet: View {
             }
             .padding(.horizontal, 14)
             .background(RoundedRectangle(cornerRadius: 18).fill(.white))
-            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.ink, lineWidth: 2.5))
+            .softShadow(6, y: 4, opacity: 0.2)
 
             Button { Task { await store.restore() } } label: { Text("구매 복원").frame(maxWidth: .infinity) }
                 .buttonStyle(.chunky(Theme.lilac, Theme.lilacDeep))
