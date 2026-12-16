@@ -320,6 +320,11 @@ struct SettingsSheet: View {
             Button { Task { await store.restore() } } label: { Text("구매 복원").frame(maxWidth: .infinity) }
                 .buttonStyle(.chunky(Theme.lilac, Theme.lilacDeep))
 
+            if AdManager.shared.privacyOptionsRequired {
+                Button { AdManager.shared.showPrivacyOptions() } label: { Text("광고 개인정보 설정").frame(maxWidth: .infinity) }
+                    .buttonStyle(.chunky(Theme.sky, Theme.skyDeep))
+            }
+
             VStack(spacing: 4) {
                 Text("싹정리 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
                 Text("최고 연승 \(profile.data.bestStreak) · 지금까지 깬 레벨 \(profile.level - 1)")
