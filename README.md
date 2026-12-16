@@ -6,7 +6,7 @@ SwiftUI로 만든 네이티브 iOS 게임. 기획은 [docs/PLAN.md](docs/PLAN.md
 - Bundle ID: `com.ssakjungri.game` · 한국어
 - 광고(Google Mobile Ads): 홈 배너, 클리어 3판마다 전면, 채우기·이어하기·하트·코인 2배는 보상형.
   **지금은 테스트 광고 ID** — AdMob에 앱과 광고 단위를 만든 뒤 `Ads/AdManager.swift`와 `Info.plist`의 ID를 바꾼다
-- 인앱결제: `…removeads`(비소모성 ₩3,300), `…coins1000`/`coins4500`/`coins10000`(소모성 ₩1,500/₩5,500/₩11,000).
+- 인앱결제: `…removeads`(비소모성 ₩3,300), `…starter`(비소모성 ₩2,200, 처음 3일만: 광고 제거+코인 1,000+하트 무제한 60분), `…coins1000`/`coins4500`/`coins10000`(소모성 ₩1,500/₩5,500/₩11,000).
   TestFlight 워크플로가 App Store Connect에 상품이 없으면 만든다(`scripts/asc.py`)
 
 ## 규칙

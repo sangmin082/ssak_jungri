@@ -12,10 +12,16 @@ final class Store: ObservableObject {
         ("com.ssakjungri.game.coins4500", 4500),
         ("com.ssakjungri.game.coins10000", 10000),
     ]
-    static var allIDs: [String] { [removeAdsID] + coinPacks.map(\.id) }
+    /// 스타터 팩 (비소모성, 처음 3일만 판다): 광고 제거 + 코인 + 하트 무제한
+    static let starterID = "com.ssakjungri.game.starter"
+    static let starterCoins = 1000
+    static let starterHeartMinutes = 60
+    static let starterWindow: TimeInterval = 72 * 3600
+    static var allIDs: [String] { [removeAdsID, starterID] + coinPacks.map(\.id) }
 
     enum Notice: Equatable {
         case purchased
+        case starter
         case coins(Int)
         case restored
         case nothingToRestore
@@ -31,6 +37,26 @@ final class Store: ObservableObject {
 
     /// 코인을 받았을 때 (Profile이 연결한다)
     var onCoins: ((Int) -> Void)?
+    /// 하트 무제한(분)을 받았을 때
+    var onUnlimitedHearts: ((Int) -> Void)?
+
+    @Published private(set) var starterOwned = UserDefaults.standard.bool(forKey: "starterOwned")
+    /// 처음 켠 때 (스타터 팩 판매 기간)
+    let firstLaunch: Date = {
+        if let d = UserDefaults.standard.object(forKey: "firstLaunch") as? Date { return d }
+        let now = Date()
+        UserDefaults.standard.set(now, forKey: "firstLaunch")
+        return now
+    }()
+
+    /// 스타터 팩을 보여 줄까 (처음 3일, 아직 안 샀고, 광고 제거도 안 샀을 때)
+    func starterOffered(now: Date = Date()) -> Bool {
+        !starterOwned && !adsRemoved && now.timeIntervalSince(firstLaunch) < Store.starterWindow
+    }
+
+    func starterTimeLeft(now: Date = Date()) -> TimeInterval {
+        max(0, Store.starterWindow - now.timeIntervalSince(firstLaunch))
+    }
 
     private var updates: Task<Void, Never>?
     /// 이미 코인을 준 거래 (중복 지급 방지)
@@ -88,6 +114,18 @@ final class Store: ObservableObject {
         if transaction.productID == Store.removeAdsID {
             setAdsRemoved(transaction.revocationDate == nil)
             if announce { notice = .purchased }
+        } else if transaction.productID == Store.starterID {
+            let ok = transaction.revocationDate == nil
+            setAdsRemoved(ok || adsRemoved)
+            setStarterOwned(ok)
+            let key = String(transaction.id)
+            if ok, !granted.contains(key) {
+                granted.insert(key)
+                UserDefaults.standard.set(Array(granted), forKey: "grantedTransactions")
+                onCoins?(Store.starterCoins)
+                onUnlimitedHearts?(Store.starterHeartMinutes)
+                if announce { notice = .starter }
+            }
         } else if let pack = Store.coinPacks.first(where: { $0.id == transaction.productID }) {
             let key = String(transaction.id)
             if !granted.contains(key), transaction.revocationDate == nil {
@@ -111,11 +149,18 @@ final class Store: ObservableObject {
         var owned = false
         for await result in StoreKit.Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
-               transaction.productID == Store.removeAdsID, transaction.revocationDate == nil {
+               [Store.removeAdsID, Store.starterID].contains(transaction.productID), transaction.revocationDate == nil {
                 owned = true
+                if transaction.productID == Store.starterID { setStarterOwned(true) }
             }
         }
         setAdsRemoved(owned)
+    }
+
+    private func setStarterOwned(_ value: Bool) {
+        guard starterOwned != value else { return }
+        starterOwned = value
+        UserDefaults.standard.set(value, forKey: "starterOwned")
     }
 
     private func setAdsRemoved(_ value: Bool) {

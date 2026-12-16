@@ -90,7 +90,10 @@ final class PlayModel: ObservableObject {
         freeHints = streakTier >= 1 ? 1 : 0
         if streakTier > 0 { toast = "연승 보너스!" }
         tutorialToast()
-        if level.number == 1 { showTutorialHint() }
+        if level.number == 1 {
+            // 화면이 자리 잡은 뒤에 (힌트 물건 쪽으로 화면을 옮길 수 있게)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.showTutorialHint() }
+        }
     }
 
     var isDaily: Bool { level.daily != nil }

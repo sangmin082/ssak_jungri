@@ -180,6 +180,18 @@ struct PlayView: View {
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { pan = clamp(pan) }
                     }
             )
+            .onChange(of: model.hintItem) { _, id in
+                // 힌트(튜토리얼) 물건이 화면 밖이거나 위아래 부품에 가려 있으면 그쪽으로 옮긴다
+                guard let id else { return }
+                let c = ItemMasks.shared.center(of: model.level.items[id])
+                let sx = origin.x + c.x * s, sy = origin.y + c.y * s
+                let inside = sx > 50 && sx < W - 50 && sy > slackTop + 40 && sy < H - slackBottom - 40
+                guard !inside else { return }
+                let bandMid = (slackTop + H - slackBottom) / 2
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
+                    pan = clamp(CGSize(width: cw / 2 - c.x * s, height: ch / 2 - c.y * s + (bandMid - H / 2)))
+                }
+            }
             .simultaneousGesture(
                 MagnifyGesture()
                     .onChanged { v in
@@ -292,7 +304,8 @@ struct ItemsLayer: View {
             ForEach(model.level.items) { item in
                 if model.game.canTap(item.id) {
                     ItemSprite(item: item, scale: scale, highlighted: model.hintItem == item.id,
-                               dusty: model.game.dusty.contains(item.id))
+                               dusty: model.game.dusty.contains(item.id),
+                               pointing: model.hintItem == item.id && model.isTutorial)
                         .transition(.scale(scale: 0.3).combined(with: .opacity))
                 }
             }
@@ -306,6 +319,8 @@ struct ItemSprite: View {
     let scale: CGFloat
     var highlighted = false
     var dusty = false
+    /// 튜토리얼: 손가락이 톡톡 누르는 시늉
+    var pointing = false
     @State private var pulse = false
 
     var body: some View {
@@ -344,6 +359,9 @@ struct ItemSprite: View {
             }
             .scaleEffect(highlighted && pulse ? 1.08 : 1, anchor: f.anchor)
             .rotationEffect(.degrees(item.rotation), anchor: f.anchor)
+            .overlay {
+                if pointing { TapHand(size: max(44, side * 0.55)).offset(x: side * 0.22, y: side * 0.18) }
+            }
             .position(x: (f.origin.x + item.size / 2) * scale, y: (f.origin.y + item.size / 2) * scale)
     }
 }
@@ -393,6 +411,7 @@ struct OrderBoxView: View {
                         .softShadow(4, y: 2, opacity: 0.35)
                         .padding(.bottom, 26)
                         .transition(.scale.combined(with: .opacity))
+                    StarBurst().padding(.bottom, 30).allowsHitTesting(false)
                 }
             }
             .padding(.top, 16)
@@ -501,6 +520,46 @@ struct ProgressBar: View {
 }
 
 /// 포물선으로 날아가 작아지며 상자/보관함에 쏙
+/// 상자가 닫힐 때 별이 사방으로 튀는 연출
+struct StarBurst: View {
+    @State private var go = false
+    var body: some View {
+        ZStack {
+            ForEach(0..<8, id: \.self) { i in
+                let a = Double(i) / 8 * 2 * .pi + 0.3
+                StarIcon(size: i % 2 == 0 ? 18 : 12)
+                    .offset(x: go ? cos(a) * 58 : 0, y: go ? sin(a) * 46 : 0)
+                    .scaleEffect(go ? 0.6 : 1.1)
+                    .opacity(go ? 0 : 1)
+            }
+        }
+        .onAppear { withAnimation(.easeOut(duration: 0.6)) { go = true } }
+    }
+}
+
+/// 튜토리얼 손가락: 물건을 톡톡 누르는 시늉
+struct TapHand: View {
+    let size: CGFloat
+    @State private var down = false
+    var body: some View {
+        ZStack {
+            Image(systemName: "hand.point.up.left.fill")
+                .font(.system(size: size, weight: .black))
+                .foregroundStyle(Theme.line)
+                .offset(x: 1.5, y: 2)
+            Image(systemName: "hand.point.up.left.fill")
+                .font(.system(size: size * 0.92, weight: .black))
+                .foregroundStyle(.white)
+        }
+        .rotationEffect(.degrees(-12))
+        .scaleEffect(down ? 0.86 : 1, anchor: .topLeading)
+        .offset(x: down ? -4 : 6, y: down ? -4 : 8)
+        .softShadow(4, y: 3, opacity: 0.3)
+        .onAppear { withAnimation(.easeInOut(duration: 0.55).repeatForever()) { down = true } }
+        .allowsHitTesting(false)
+    }
+}
+
 struct FlyerView: View {
     let flyer: Flyer
     let done: () -> Void

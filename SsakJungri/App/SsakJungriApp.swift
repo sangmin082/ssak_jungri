@@ -12,6 +12,7 @@ struct SsakJungriApp: App {
                 .environmentObject(profile)
                 .onAppear {
                     Store.shared.onCoins = { Profile.shared.addCoins($0) }
+                    Store.shared.onUnlimitedHearts = { Profile.shared.grantUnlimitedHearts(minutes: $0) }
                     AdManager.shared.start()
                 }
                 .onChange(of: phase) { _, now in

@@ -32,7 +32,10 @@ struct HomeView: View {
                     roomTitle
                     Spacer(minLength: 0)
                     HStack(alignment: .bottom) {
-                        streakBadge
+                        VStack(alignment: .leading, spacing: 12) {
+                            if store.starterOffered() { starterButton }
+                            streakBadge
+                        }
                         Spacer()
                         sideButtons
                     }
@@ -161,6 +164,25 @@ struct HomeView: View {
         }
     }
 
+    /// 스타터 팩 (처음 3일): 눌러서 상점으로
+    private var starterButton: some View {
+        Button { sheet = .shop } label: {
+            VStack(spacing: 0) {
+                UIIcon(name: "gift", size: 34)
+                Text("스타터 팩").font(Theme.font(12))
+            }
+            .frame(width: 62)
+        }
+        .buttonStyle(.chunky(Theme.pink, Theme.pinkDeep, radius: 18))
+        .overlay(alignment: .topTrailing) {
+            Text("한정").font(Theme.font(10)).foregroundStyle(.white)
+                .padding(.horizontal, 5).padding(.vertical, 1)
+                .background(Capsule().fill(Theme.heart).overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1.5)))
+                .offset(x: 8, y: -8)
+        }
+        .accessibilityIdentifier("starter")
+    }
+
     // MARK: - 도감 · 꾸미기 (오른쪽 세로)
 
     private var sideButtons: some View {
@@ -266,7 +288,10 @@ struct HomeView: View {
     private func afterLevel(won: Bool) {
         guard won else { return }
         let next = {
-            if profile.shouldOfferRemoveAds() {
+            if profile.decorDone == 0 && profile.canDecorate {
+                // 첫 꾸미기: 첫 판을 깨자마자 바로 꾸미기 화면을 연다 (정리하면 방이 예뻐진다는 걸 바로 보여 준다)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { sheet = .decor }
+            } else if profile.shouldOfferRemoveAds() {
                 sheet = .shop
             } else if profile.canDecorate {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.4).repeatCount(3, autoreverses: true)) { bounceDecor = true }

@@ -44,6 +44,12 @@ struct DecorSheet: View {
                 StarIcon(size: 22)
                 Text("\(profile.stars)").font(Theme.font(22)).foregroundStyle(Theme.ink)
             }
+            if profile.decorDone == 0 {
+                Text("첫 별을 받았어요! 가구 하나를 골라 바꿔 봐요")
+                    .font(Theme.font(15)).foregroundStyle(.white)
+                    .padding(.horizontal, 14).padding(.vertical, 7)
+                    .background(Capsule().fill(Theme.pink).overlay(Capsule().strokeBorder(Theme.line, lineWidth: 2)))
+            }
             Text("레벨을 깨고 받은 별로 가구를 하나씩 바꿔요.\n바꾼 가구는 언제든 무료로 다른 스타일로 바꿀 수 있어요.")
                 .font(Theme.font(13, .semibold)).foregroundStyle(Theme.ink.opacity(0.7))
                 .multilineTextAlignment(.center)
@@ -166,6 +172,9 @@ struct ShopSheet: View {
 
     var body: some View {
         SheetFrame(title: "상점", color: Theme.butterDeep) {
+            if store.starterOffered() {
+                StarterCard()
+            }
             if !store.adsRemoved {
                 VStack(spacing: 10) {
                     HStack(spacing: 10) {
@@ -233,6 +242,7 @@ struct ShopSheet: View {
     private var noticeText: String {
         switch store.notice {
         case .purchased: return "광고가 제거되었어요. 고마워요!"
+        case .starter: return "스타터 팩 적용! 광고가 사라지고 코인 \(Store.starterCoins.formatted())개와 하트 무제한 \(Store.starterHeartMinutes)분을 받았어요."
         case .coins(let n): return "코인 \(n.formatted())개를 받았어요!"
         case .restored: return "구매를 복원했어요."
         case .nothingToRestore: return "복원할 구매가 없어요."
@@ -241,6 +251,59 @@ struct ShopSheet: View {
         case .pending: return "구매 승인을 기다리고 있어요."
         case nil: return ""
         }
+    }
+}
+
+/// 스타터 팩 (처음 3일만)
+struct StarterCard: View {
+    @ObservedObject private var store = Store.shared
+
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack {
+                Text("스타터 팩").font(Theme.font(22)).foregroundStyle(.white)
+                Spacer()
+                TimelineView(.periodic(from: .now, by: 60)) { ctx in
+                    let left = Int(store.starterTimeLeft(now: ctx.date) / 60)
+                    Text("\(left / 60)시간 \(left % 60)분 남음").font(Theme.font(12)).foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Capsule().fill(.black.opacity(0.18)))
+                }
+            }
+            HStack(spacing: 14) {
+                perk(UIIcon(name: "noads", size: 40), "광고 제거")
+                perk(CoinIcon(size: 36), "코인 \(Store.starterCoins.formatted())")
+                perk(HeartIcon(size: 36), "하트 무제한\n\(Store.starterHeartMinutes)분")
+            }
+            Button { Task { await store.purchase(Store.starterID) } } label: {
+                HStack(spacing: 6) {
+                    Text(store.price(Store.starterID) ?? "₩2,200")
+                    Text("처음 3일만").font(Theme.font(12))
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Capsule().fill(Theme.heart))
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.chunky(Theme.butter, Theme.butterDeep))
+            .disabled(store.isBusy)
+        }
+        .padding(16)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(LinearGradient(colors: [Theme.pink, Theme.lilac], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.line, lineWidth: 2.5))
+        )
+        .softShadow(8, y: 5, opacity: 0.25)
+    }
+
+    private func perk(_ icon: some View, _ text: String) -> some View {
+        VStack(spacing: 4) {
+            icon.frame(height: 42)
+            Text(text).font(Theme.font(12)).foregroundStyle(.white).multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.22)))
     }
 }
 
