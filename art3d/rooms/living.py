@@ -376,9 +376,9 @@ def build_window(st):
         sphere(r, loc=(x, -0.02, z), m=cloud, scale=(1, 0.08, 0.7))
     bush = mat("#8fd3a0" if st else "#a3b39a", rough=0.85)
     bush2 = mat("#72c08a" if st else "#94a48b", rough=0.85)
-    for (x, z, r, mm) in ((x0 + 0.18, z0 + 0.05, 0.26, bush2), (x0 + 0.5, z0 + 0.0, 0.22, bush), (x1 - 0.32, z0 + 0.05, 0.3, bush2),
-                          (x1 - 0.05, z0 + 0.0, 0.2, bush)):
-        sphere(r, loc=(x, -0.025, z), m=mm, scale=(1, 0.06, 0.75))
+    for (x, z, r, mm) in ((x0 + 0.2, z0 + 0.02, 0.24, bush2), (x0 + 0.5, z0 + 0.0, 0.2, bush), (x1 - 0.34, z0 + 0.03, 0.26, bush2),
+                          (x1 - 0.12, z0 + 0.0, 0.18, bush)):
+        sphere(r, loc=(x, -0.025, z), m=mm, scale=(1, 0.06, 0.4))
     # 바깥 몸체가 창 밖으로 나오지 않게 창틀로 덮는다
     t = 0.09
     box((x1 - x0 + 2 * t, 0.09, t), loc=(cx, -0.045, z1 + t / 2 - 0.01), m=fm, bevel=0.02)
@@ -478,7 +478,7 @@ def build_frame(st):
                   0.01, paint(CREAM, rough=0.4), yb - 0.018, bevel=0.003)
         wall_slab([(x0, z0), (x0, z0 + 0.1), (x0 + 0.2, z0 + 0.04), (x0 + 0.36, z0 + 0.11), (x0 + iw, z0 + 0.02), (x0 + iw, z0)],
                   0.012, paint("#6cbf95", rough=0.5), yb - 0.02, bevel=0.004)
-        wall_slab(ellipse_pts(x0 + 0.1, z0 + ih - 0.1, 0.05, 0.05), 0.016, paint("#ffd36e", rough=0.3, emit=0.0), yb - 0.006, bevel=0.005)
+        wall_slab(ellipse_pts(x0 + 0.1, z0 + ih - 0.1, 0.05, 0.05), 0.016, paint("#ffd36e", rough=0.3), yb - 0.006, bevel=0.005)
     else:
         orange = paint("#ffb648", rough=0.45, coat=0.3)
         hz = cz - 0.03
@@ -563,10 +563,8 @@ def build_lamp(st):
         cyl(0.19, 0.05, loc=(x, y, 0.025), m=w, bevel=0.018)
         cyl(0.022, 1.3, loc=(x, y, 0.7), m=w, bevel=0.006, verts=24)
         lathe([(0.19, 1.22), (0.2, 1.23), (0.2, 1.58), (0.19, 1.59), (0.18, 1.59), (0.185, 1.23)],
-              mat("#fff1d6", rough=0.7, sheen=0.3, emit=0.5))
+              mat("#fff1d6", rough=0.7, sheen=0.3, emit=0.5), loc=(x, y, 0))
         sphere(0.07, loc=(x, y, 1.3), m=mat(warm, emit=6.0))
-        for o in list(bpy.context.collection.objects)[-2:-1]:
-            o.location = (x, y, 0)
         return
     if st == 2:
         w = wood("#d9a46c", rough=0.4)
@@ -596,7 +594,6 @@ def build_lamp(st):
         n = (p - Vector((x, y, 1.12))).normalized()
         s = sphere(r, loc=p, m=dm, scale=(1, 1, 0.35))
         s.rotation_euler = n.to_track_quat("Z", "Y").to_euler()
-    sphere(0.12, loc=(x, y, 0.0), m=mat("#fff3a8", emit=0.0), scale=(0.01, 0.01, 0.01))
 
 
 # ───────────────────────── 소파 ─────────────────────────
@@ -653,7 +650,7 @@ def build_sofa(st):
             for (bx, bz) in ((0.25, 0.8), (0.65, 0.8), (0.45, 0.62), (0.05, 0.62), (0.85, 0.62)):
                 if bx > cw - 0.08:
                     continue
-                sphere(0.022, loc=(sx * (bx - 0.0) - sx * 0.0 + (sx * 0.0), yb - 0.41 + (0.8 - bz) * 0.14 * 0, bz), m=bt)
+                sphere(0.024, loc=(sx * bx, yb - 0.395 + (bz - 0.72) * 0.14, bz), m=bt)
     if st == 1:  # 쿠션 두 개 (구석)
         pm = fab("#fff1d0", sheen=0.6)
         for sx in (-1, 1):
@@ -765,10 +762,8 @@ def build_rug(st):
         n = 9
         for i in range(n):
             R = 0.12 + i * 0.165
-            o = torus(1.0, 0.075 / (0.12 + n * 0.165) * 1.0, loc=(cx, cy, 0.018), m=fab(cols[i % 4], rough=0.9, sheen=0.4))
-            o.scale = (R * 1.0, R * 0.68, 0.24 * 1.0)
-            o.scale = (R, R * 0.68, 1.0)
-            o.data.transform(Matrix.Diagonal((1, 1, 1, 1)))
+            o = torus(R, 0.085, loc=(cx, cy, 0.021), m=fab(cols[i % 4], rough=0.9, sheen=0.4))
+            o.scale = (1.0, 0.68, 0.25)
         cyl(1.0, 0.02, loc=(cx, cy, 0.01), m=fab(cols[0], rough=0.9), bevel=0.006).scale = (0.12 + (n - 1) * 0.165, (0.12 + (n - 1) * 0.165) * 0.68, 1)
         return
     if st == 2:  # 민트 줄무늬 + 술
@@ -862,7 +857,7 @@ def surfaces():
     lines = [
         rk.surface_line([(sx0 + 0.16, -0.16, SHELF_Z), (sx1 - 0.16, -0.16, SHELF_Z)], 0.6, 0.85, "선반 위"),
         rk.surface_line([(x0 + 0.16, -0.1, SILL_Z), (x1 - 0.16, -0.1, SILL_Z)], 0.6, 0.85, "창턱"),
-        rk.surface_line([(-0.78, -0.62, SEAT_Z), (0.78, -0.62, SEAT_Z), (-0.78, -0.78, SEAT_Z), (0.78, -0.78, SEAT_Z)], 2.0, 0.9, "소파 위"),
+        rk.surface_line([(-0.62, -0.62, SEAT_Z), (0.62, -0.62, SEAT_Z), (-0.62, -0.78, SEAT_Z), (0.62, -0.78, SEAT_Z)], 1.8, 0.9, "소파 위"),
         rk.surface_line([(-1.05, -1.32, 0), (1.05, -1.32, 0), (-1.05, -1.6, 0), (1.05, -1.6, 0)], 1.8, 1.0, "소파 앞 바닥"),
         rk.surface_line([(tx - 0.38, ty + 0.12, TABLE_Z), (tx + 0.38, ty + 0.12, TABLE_Z), (tx - 0.38, ty - 0.14, TABLE_Z),
                          (tx + 0.38, ty - 0.14, TABLE_Z)], 1.5, 0.9, "탁자 위"),
