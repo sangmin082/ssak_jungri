@@ -169,6 +169,24 @@ def ensure_iaps(app_id, bundle_id):
         ensure_iap(app_id, bundle_id + suffix, kind, krw, ((("ko", ko_name, ko_desc)), ("en-US", en_name, en_desc)))
 
 
+def fill_iap_localizations(iap, texts):
+    """이미 있는 상품에 빠진 언어 설명만 채운다 (앞선 실행에서 실패한 것)."""
+    try:
+        have = {l["attributes"].get("locale") for l in call(
+            "GET", f"/v2/inAppPurchases/{iap}/inAppPurchaseLocalizations", {"limit": 50}, soft=True)["data"]}
+        for locale, name, description in texts:
+            if locale in have:
+                continue
+            call("POST", "/v1/inAppPurchaseLocalizations", soft=True, body={"data": {
+                "type": "inAppPurchaseLocalizations",
+                "attributes": {"locale": locale, "name": name, "description": description},
+                "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap}}},
+            }})
+            print(f"인앱결제 설명({locale}) 추가: 완료")
+    except ApiError as e:
+        print(f"::warning::인앱결제 설명 채우기 실패: {str(e)[:300]}")
+
+
 def ensure_iap(app_id, product_id, kind, krw, texts):
     """인앱결제 상품이 없으면 만든다: 이름·설명(한/영), 가격, 전 지역 판매.
 
@@ -180,6 +198,7 @@ def ensure_iap(app_id, product_id, kind, krw, texts):
                      {"filter[productId]": product_id, "limit": 10}, soft=True)["data"]
         if found:
             print(f"인앱결제 {product_id}: 이미 있습니다 (상태 {found[0]['attributes'].get('state')})")
+            fill_iap_localizations(found[0]["id"], texts)
             return
         iap = call("POST", "/v2/inAppPurchases", soft=True, body={"data": {
             "type": "inAppPurchases",
