@@ -120,9 +120,9 @@ def v1():  # 분홍 줄 하얀 운동화
     parts.append(o)
     parts.append(sphere(0.09, loc=(0.06, 0, 0.40), m=cream, scale=(1.3, 0.85, 0.45)))
     parts[-1].rotation_euler = (0, -0.5, 0)
-    parts += laces(o, (-0.16, -0.06, 0.04), pink, r=0.022, half=0.12)
-    for x in (0.02, 0.13):
-        parts.append(decal(o, rrect(0.30, 0.055, 0.027), x, 0.25, pink, angle=-0.9))
+    parts += laces(o, (-0.19, -0.10, -0.01), pink, r=0.022, half=0.12)
+    for x in (0.05, 0.16):
+        parts.append(decal(o, rrect(0.24, 0.06, 0.03), x, 0.2, pink, angle=-1.0))
     group(parts, rot=(0, 0, TURN))
 
 
@@ -166,11 +166,11 @@ def v4():  # 갈색 로퍼
     parts.append(o)
     # 새들 띠
     pts = []
-    for y in [i / 8 * 0.36 - 0.18 for i in range(9)]:
+    for y in [i / 8 * 0.28 - 0.14 for i in range(9)]:
         h = top_at(o, -0.06, y)
         if h:
             pts.append((h.x, h.y, h.z + 0.005))
-    parts.append(tube(pts, 0.03, dark))
+    parts.append(tube(pts, 0.04, dark))
     parts.append(box((0.03, 0.1, 0.02), loc=(pts[len(pts) // 2][0], 0, pts[len(pts) // 2][2] + 0.03), m=mat("#2e2320", rough=0.5), bevel=0.008))
     group(parts, rot=(0, 0, TURN))
 
@@ -179,7 +179,7 @@ def v5():  # 리본 민트 플랫슈즈
     mint = mat("#2fcf9f", rough=0.35, coat=0.5)
     parts = sole(mat("#fff0e0", rough=0.5), h=0.05)
     carve = ((0.12, 0, 0.22), (0.33, 0.135, 0.14))
-    o = upper([ell((-0.24, 0, 0.1), (0.27, 0.17, 0.11)), ell((0.18, 0, 0.1), (0.28, 0.16, 0.11))], mint, carve, mat("#ffc2d2", rough=0.6), None, 0.022)
+    o = upper([ell((-0.24, 0, 0.11), (0.27, 0.172, 0.13)), ell((0.18, 0, 0.1), (0.28, 0.162, 0.12))], mint, carve, mat("#ffc2d2", rough=0.6), None, 0.022)
     parts.append(o)
     h = top_at(o, -0.25, 0)
     parts.append(_bow((h.x, 0, h.z + 0.02), mat("#ff5f8f", rough=0.4, coat=0.4), s=1.3))

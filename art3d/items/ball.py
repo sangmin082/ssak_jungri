@@ -79,7 +79,7 @@ def v2():  # 농구공
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         c = math.cos(math.radians(48))
         d = np.minimum.reduce([np.abs(x), np.abs(z), np.abs(np.abs(x) - c) * 1.3])
-        seam = np.clip(1 - (d - 0.012) / 0.006, 0, 1)
+        seam = np.clip(1 - (d - 0.016) / 0.006, 0, 1)
         return np.zeros(len(P), int), seam
     _painted_ball(cl, ["#f2600c"], "#3a2422", groove=0.02, rot=(0.25, 0, -0.45), rough=0.6, coat=0.15)
 

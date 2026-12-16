@@ -28,7 +28,7 @@ def hexcol(h, a=1.0):
     h = h.lstrip("#")
     r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
     hh, ss, vv = colorsys.rgb_to_hsv(r, g, b)
-    r, g, b = colorsys.hsv_to_rgb(hh, min(1.0, ss * 1.3 + 0.03), vv * 0.86)
+    r, g, b = colorsys.hsv_to_rgb(hh, min(1.0, ss * 1.35 + 0.03), vv * 0.81)
     return _hexcol("#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255)), a)
 
 
@@ -325,7 +325,7 @@ def build_floor(st):
     T = 0.06
     items = []
     if st in (0, 1):
-        cols = (["#b8ab96", "#ab9e89", "#c0b4a0", "#a59781"] if st == 0 else
+        cols = (["#a3957f", "#998b75", "#ab9e88", "#928470"] if st == 0 else
                 ["#dba56b", "#d09961", "#e3b47c", "#c98f58"])
         mats = [wood(c, rough=0.7 if st == 0 else 0.42) for c in cols]
         pw = 0.27
@@ -342,9 +342,13 @@ def build_floor(st):
             x += pw
         blocks(items, mats, bevel=0.012 if st == 1 else 0.008)
         if st == 0:
-            stain = mat("#a39680", rough=0.95)
+            stain = mat("#b2a690", rough=0.95)
             for (x, y, rx, ry) in ((0.9, -1.5, 0.22, 0.14), (-1.4, -3.3, 0.3, 0.16), (1.7, -3.8, 0.18, 0.12)):
-                o = cyl(1.0, 0.002, loc=(x, y, 0.001), m=stain, bevel=0, verts=40); o.scale = (rx, ry, 1)
+                slab(ellipse_pts(x, y, rx, ry), 0.002, stain, loc=(0, 0, 0.001), bevel=0)
+            dust = fab("#9d968c", rough=1.0, sheen=1.0)
+            for (x, y) in ((1.55, -1.25), (-0.4, -4.0), (-2.2, -1.6)):   # 먼지 뭉치
+                for (dx, dy, r) in ((0, 0, 0.05), (0.04, 0.02, 0.035), (-0.03, 0.025, 0.03)):
+                    sphere(r, loc=(x + dx, y + dy, r * 0.7), m=dust, scale=(1, 1, 0.75))
             scr = mat("#d6cbb8", rough=0.8)
             for (a, b) in (((-0.6, -3.6), (-0.1, -3.45)), ((0.4, -1.9), (0.95, -2.1)), ((-1.9, -1.5), (-1.55, -1.75))):
                 tube([(a[0], a[1], 0.001), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.03, 0.001), (b[0], b[1], 0.001)], 0.006, scr)
@@ -618,7 +622,7 @@ def build_sofa(st):
     yb, yf = SOFA_Y
     X = SOFA_X
     col, deep, light = [("#a39280", "#8f7e6b", "#b6a693"), ("#9fd0ff", "#7fb6ee", "#c4e3ff"),
-                        ("#ffcc4d", "#f2b42e", "#ffdf85"), ("#f7a0b6", "#e88aa4", "#ffc0d0")][st]
+                        ("#ffb81a", "#e89a00", "#ffc93d"), ("#f7a0b6", "#e88aa4", "#ffc0d0")][st]
     sheen = 0.9 if st == 3 else 0.5
     c, dk, lt = fab(col, sheen=sheen), fab(deep, sheen=sheen), fab(light, sheen=sheen)
     legm = [wood("#6f5a48"), wood("#c98f5a"), wood("#a86d3c"), mat("#e0b85a", metal=1.0, rough=0.25)][st]
@@ -646,7 +650,7 @@ def build_sofa(st):
         if st == 2:
             box((0.3, yb - yf, 0.5), loc=(ax, (yb + yf) / 2, 0.39), m=c, bevel=0.08)
         else:
-            box((0.28, yb - yf - 0.04, 0.42), loc=(ax, (yb + yf) / 2, 0.33), m=c, bevel=0.08)
+            box((0.28, yb - yf - 0.04, 0.46), loc=(ax, (yb + yf) / 2, 0.33), m=c, bevel=0.08)
             cyl(0.16, yb - yf - 0.02, loc=(ax + sx * 0.02, (yb + yf) / 2, 0.58), m=c, rot=(math.pi / 2, 0, 0), bevel=0.08, verts=40)
     # 앉는 쿠션 두 개 (윗면 SEAT_Z, 모든 스타일 같다)
     cw = (2 * (X - 0.3)) / 2
@@ -734,9 +738,9 @@ def build_plant(st):
                                                     (0.12, -0.05, 0.85, -0.5, 0.2), (0.0, 0.08, 0.8, 1.3, 0.05), (-0.13, -0.08, 0.7, 2.0, -0.2))):
             w = 0.085
             pts = [(-w, 0), (-w * 1.1, h * 0.35), (-w * 0.7, h * 0.8), (0, h), (w * 0.7, h * 0.8), (w * 1.1, h * 0.35), (w, 0)]
-            o = slab(pts, 0.03, lm[i % 2], loc=(x + dx, y + dy, 0.38), rot=(math.pi / 2 - lean * 0.0, lean, rz), bevel=0.012)
+            o = slab(pts, 0.05, lm[i % 2], loc=(x + dx, y + dy, 0.38), rot=(math.pi / 2 - lean * 0.0, lean, rz), bevel=0.012)
             o.rotation_euler = (math.pi / 2, lean, rz)
-            e = slab([(p[0] * 1.08, p[1] * 0.99) for p in pts], 0.018, edge, loc=(x + dx, y + dy, 0.381), bevel=0.006)
+            e = slab([(p[0] * 1.08, p[1] * 0.99) for p in pts], 0.03, edge, loc=(x + dx, y + dy, 0.381), bevel=0.006)
             e.rotation_euler = (math.pi / 2, lean, rz)
         return
     # 야자
@@ -788,7 +792,7 @@ def build_rug(st):
         g = nb.N.new("ShaderNodeNewGeometry")
         sx = nb.N.new("ShaderNodeSeparateXYZ"); nb.L.new(g.outputs["Position"], sx.inputs[0])
         f = nb.math("LESS_THAN", nb.math("FRACT", nb.math("MULTIPLY", sx.outputs[0], 2.4)), 0.45)
-        col = nb.mix(f, "#d4f1e2", "#9fdcc2")
+        col = nb.mix(f, "#e6f6ec", "#86d4b2")
         col = grime(nb, col, g.outputs["Position"], "#fff3e3", scale=30, thr=0.6, amt=0.25)
         rm = nb.done(col, rough=0.9); rm.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.6
         box((w, d, 0.03), loc=(cx, cy, 0.015), m=rm, bevel=0.012)
@@ -897,6 +901,7 @@ def main():
     os.environ.setdefault("SAMPLES", "40")
     sc = rk.setup()
     sc.render.resolution_percentage = int(os.environ.get("PCT", "100"))
+    sc.render.use_persistent_data = True
     for sid in LAYERS:
         for st in range(4):
             with slot(sid, st):

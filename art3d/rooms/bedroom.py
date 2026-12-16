@@ -189,8 +189,15 @@ def plastic(color, rough=0.32, coat=0.5, **kw):
     return M(color, rough=rough, coat=coat, **kw)
 
 
-def wood_m(light, dark, rough=0.5, coat=0.15, grime=0.0, scale=5.0):
-    return M(wood=(light, dark), rough=rough, coat=coat, grime=grime, wood_scale=scale)
+def _mixhex(a, b, t):
+    ca, cb = _c(a), _c(b)
+    c = ca + (cb - ca) * t
+    return "#%02x%02x%02x" % tuple(int(round(v * 255)) for v in c)
+
+
+def wood_m(light, dark, rough=0.5, coat=0.15, grime=0.0, scale=5.0, contrast=0.5):
+    """나뭇결 (가구용은 결이 너무 진하지 않게 contrast로 줄인다)."""
+    return M(wood=(light, _mixhex(light, dark, contrast)), rough=rough, coat=coat, grime=grime, wood_scale=scale)
 
 
 def gold():
@@ -368,7 +375,7 @@ def wall_0():
     walls(m, m, base_m=M("#b7ad9c", rough=0.6, grime=0.5))
     # 금 간 자국
     ink = mat("#6f6252", rough=0.8)
-    tube([(-0.6, -0.003, 3.3), (-0.52, -0.003, 3.0), (-0.62, -0.003, 2.8), (-0.5, -0.003, 2.55), (-0.56, -0.003, 2.4)], 0.008, m=ink)
+    tube([(-0.85, -0.003, 3.05), (-0.72, -0.003, 2.98), (-0.66, -0.003, 3.06), (-0.52, -0.003, 2.96), (-0.45, -0.003, 2.85)], 0.007, m=ink)
     tube([(0.95, -0.003, 0.75), (1.03, -0.003, 0.6), (0.97, -0.003, 0.45), (1.05, -0.003, 0.3)], 0.007, m=ink)
     # 누런 물 얼룩 (얇은 판)
     for (x, z, s) in ((-1.0, 2.9, 0.34),):
@@ -377,11 +384,8 @@ def wall_0():
         wall_slab(pts, 0.002, M("#c9bc9f", rough=0.9, grime=0.4, grime_col="#b8a983"), x, z, bevel=0)
     # 테이프 (금 위에 붙인)
     tape = M("#e9d9a8", rough=0.55, coat=0.2)
-    wall_slab(rrect(0.24, 0.07, 0.01), 0.006, tape, -0.56, 2.95, bevel=0.002)
+    wall_slab(rrect(0.24, 0.07, 0.01), 0.006, tape, -0.62, 3.0, bevel=0.002)
     box((0.22, 0.006, 0.065), loc=(1.0, -0.003, 0.5), m=tape, bevel=0.002, rot=(0, 0.5, 0))
-    # 벗겨진 벽지 귀퉁이
-    p = slab([(0, 0), (0.42, 0), (0, 0.36)], 0.008, m=M("#ddd5c6", rough=0.8), loc=(-2.1, -0.05, 2.75),
-             rot=(PI / 2 - 0.55, 0, 0.05), bevel=0.003)
 
 
 def wall_1():
@@ -449,14 +453,14 @@ def floor_0():
 
 
 def floor_1():
-    ms = [wood_m("#eab66c", "#d79a52", coat=0.35, scale=1.6), wood_m("#f0c07a", "#dca35c", coat=0.35, scale=1.6),
-          wood_m("#e3ab62", "#cc8f4a", coat=0.35, scale=1.6)]
+    ms = [wood_m("#eab66c", "#d79a52", coat=0.35, scale=1.6, contrast=1.0), wood_m("#f0c07a", "#dca35c", coat=0.35, scale=1.6, contrast=1.0),
+          wood_m("#e3ab62", "#cc8f4a", coat=0.35, scale=1.6, contrast=1.0)]
     planks(ms, seed=5)
 
 
 def floor_2():
-    ms = [wood_m("#f7efe4", "#ece0cf", coat=0.25, scale=1.6), wood_m("#f3e9dc", "#e6d8c5", coat=0.25, scale=1.6),
-          wood_m("#faf3ea", "#efe5d6", coat=0.25, scale=1.6)]
+    ms = [wood_m("#f7efe4", "#ece0cf", coat=0.25, scale=1.6, contrast=1.0), wood_m("#f3e9dc", "#e6d8c5", coat=0.25, scale=1.6, contrast=1.0),
+          wood_m("#faf3ea", "#efe5d6", coat=0.25, scale=1.6, contrast=1.0)]
     planks(ms, w=0.24, seed=7)
 
 
@@ -738,9 +742,9 @@ def bed_0():
         for i in range(-3, 4):
             off = 0.03 if i == 1 else 0
             tube([(x + i * 0.22, -0.12, 0.62), (x + i * 0.22 + off, -0.12, 0.8), (x + i * 0.22, -0.12, 1.03)], 0.012, m=metal)
-    blanket = cloth("#a3abb0", grime=0.45, sheen=0.25)
+    blanket = cloth("#8d989d", grime=0.7, grime_col="#7a6f5c", sheen=0.2)
     bed(M("#8b9a95", rough=0.5, grime=0.4), M("#d6ccb4", rough=0.85, grime=0.6, grime_col="#b39f74"),
-        blanket, cloth("#ddd4bf", grime=0.55, sheen=0.2), head, wrinkle=0.04, legs_m=metal)
+        blanket, cloth("#d3c9b0", grime=0.7, sheen=0.2), head, wrinkle=0.05, legs_m=metal, fold_m=cloth("#c9c3b4", grime=0.6))
     # 이불에 덧댄 헝겊
     box((0.3, 0.28, 0.02), loc=(0.55, -1.5, 0.605), m=cloth("#b9a48a", grime=0.3), bevel=0.01, rot=(0, 0, 0.2))
 
@@ -896,11 +900,11 @@ def lamp_2():
 def _moon(lx, ly, z):
     wd = wood_m("#e8c08a", "#cf9d62")
     cyl(0.1, 0.04, loc=(lx, ly, z + 0.02), m=wd, bevel=0.015)
-    moon = sphere(0.15, loc=(lx, ly, z + 0.19), m=M("#fff0b8", rough=0.55, emit=1.6, bump=0.6, bump_scale=9))
-    for (az, el, r) in ((-30, 20, 0.035), (20, -15, 0.025), (10, 45, 0.02)):
+    moon = sphere(0.15, loc=(lx, ly, z + 0.19), m=M("#ffe7a0", rough=0.55, emit=1.6, bump=0.6, bump_scale=9))
+    for (az, el, r) in ((35, 30, 0.04), (-40, -25, 0.022), (-75, 40, 0.018), (60, -10, 0.016)):
         a, e = math.radians(az), math.radians(el)
         sphere(r, loc=(lx + 0.145 * math.sin(a) * math.cos(e), ly - 0.145 * math.cos(a) * math.cos(e), z + 0.19 + 0.145 * math.sin(e)),
-               m=M("#f1d98f", rough=0.6, emit=1.0), scale=(1, 0.45, 1)).rotation_euler = (PI / 2 - e, 0, a)
+               m=M("#f3d98a", rough=0.6, emit=1.2), scale=(1, 0.45, 1)).rotation_euler = (PI / 2 - e, 0, a)
     slab(star_pts(0.05, 0.48), 0.02, m=plastic("#ffd45e", emit=0.4), loc=(lx + 0.17, ly - 0.08, z + 0.035),
          rot=(PI / 2 - 0.2, 0, 0.3), bevel=0.006, subsurf=1)
 
@@ -914,11 +918,15 @@ def lamp_3():
 
 def _cloudlamp(lx, ly, z):
     cyl(0.09, 0.04, loc=(lx, ly, z + 0.02), m=plastic(WHITE), bevel=0.015)
-    cyl(0.012, 0.1, loc=(lx, ly, z + 0.09), m=plastic(WHITE), bevel=0.004)
-    cz = z + 0.24
-    metablob([dict(co=(lx - 0.1, ly, cz - 0.02), r=0.1), dict(co=(lx, ly, cz + 0.05), r=0.13),
-              dict(co=(lx + 0.11, ly, cz), r=0.1), dict(co=(lx, ly, cz - 0.04), r=0.1, size=(1.6, 1, 0.7))],
-             m=M("#fffaf0", rough=0.5, emit=1.4, sheen=0.3), res=0.015)
+    cyl(0.012, 0.24, loc=(lx, ly + 0.03, z + 0.14), m=plastic(WHITE), bevel=0.004)
+    cz = z + 0.32
+    metablob([dict(co=(lx - 0.13, ly, cz - 0.01), r=0.09), dict(co=(lx - 0.04, ly, cz + 0.06), r=0.11),
+              dict(co=(lx + 0.08, ly, cz + 0.04), r=0.1), dict(co=(lx + 0.16, ly, cz - 0.01), r=0.08),
+              dict(co=(lx + 0.01, ly, cz - 0.04), r=0.1, size=(2.2, 0.9, 0.6))],
+             m=M("#fff3d6", rough=0.5, emit=1.6, sheen=0.3), res=0.012)
+    for (dx, ln) in ((-0.1, 0.06), (0.03, 0.1), (0.12, 0.05)):
+        tube([(lx + dx, ly - 0.02, cz - 0.08), (lx + dx, ly - 0.02, cz - 0.08 - ln)], 0.003, m=mat("#e8d8b0", rough=0.6))
+        sphere(0.022, loc=(lx + dx, ly - 0.02, cz - 0.1 - ln), m=plastic("#a6d8f4", emit=0.4), scale=(1, 1, 1.3))
 
 
 # ───────────────────────── 창문 + 커튼 ─────────────────────────
@@ -1241,7 +1249,7 @@ def plant_1():
     with scaled((PLANT_C[0], PLANT_C[1], 0), 1.3):
         x, y, top = pot(plastic("#fbefd9", rough=0.35), r=0.24)
         torus(0.25, 0.02, loc=(x, y, 0.18), m=plastic("#d9a07a"))
-        g1, g2 = M("#3f9b6a", rough=0.45, coat=0.3), M("#4fb07a", rough=0.45, coat=0.3)
+        g1, g2 = M("#1f7a4c", rough=0.45, coat=0.3), M("#2c8f57", rough=0.45, coat=0.3)
         specs = ((0.0, 0.55, 0.9, 0.38), (1.5, 0.45, 0.55, 0.32), (2.6, 0.5, 0.7, 0.36), (3.9, 0.52, 0.6, 0.34),
                  (5.1, 0.48, 0.8, 0.33), (0.8, 0.6, 1.15, 0.3))
         for i, (a, ln, ht, sz) in enumerate(specs):

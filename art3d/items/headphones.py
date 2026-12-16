@@ -31,7 +31,7 @@ def _phones(band, cup, pad, r=0.22, depth=0.16, w=0.46, cz=0.26, top=1.0, band_r
 
 
 def v1():  # 하트 분홍 헤드폰
-    pink = mat("#ff7aa6", rough=0.32, coat=0.6)
+    pink = mat("#f24f88", rough=0.32, coat=0.6)
     cream = mat("#fff0df", rough=0.8, sheen=0.2)
     parts = _phones(pink, pink, cream)
     for s, rot in ((1, OUT_R), (-1, OUT_L)):
@@ -41,11 +41,11 @@ def v1():  # 하트 분홍 헤드폰
 
 def v2():  # 고양이 귀 헤드폰
     cream = mat("#fff2e4", rough=0.5, coat=0.3)
-    pink = mat("#ff94ae", rough=0.4, coat=0.4)
+    pink = mat("#ff7096", rough=0.4, coat=0.4)
     fluffy = mat("#ffd8e0", rough=0.85, sheen=0.3)
     parts = _phones(cream, cream, fluffy)
-    ear = [(-0.11, 0), (0.11, 0), (0.02, 0.19), (-0.02, 0.19)]
-    inner = [(-0.065, 0.01), (0.065, 0.01), (0.012, 0.13), (-0.012, 0.13)]
+    ear = [(-0.15, 0), (0.15, 0), (0.025, 0.25), (-0.025, 0.25)]
+    inner = [(-0.09, 0.015), (0.09, 0.015), (0.015, 0.17), (-0.015, 0.17)]
     for s in (1, -1):
         a = math.radians(55)
         x, z = s * 0.47 * math.cos(a), 0.52 + 0.48 * math.sin(a) ** 0.85 - 0.04

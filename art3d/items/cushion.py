@@ -1,7 +1,7 @@
 """쿠션 5종 — 빵빵한 천 쿠션. 앞면이 카메라를 보도록 세우고 살짝 뒤로 기댄다."""
 import math
 import bpy
-from kit import mat, pattern, cyl, sphere, torus, slab, lathe, group, puff, heart_pts, settle, hexcol
+from kit import loop, lathe_mod, mat, pattern, cyl, sphere, torus, slab, lathe, group, puff, heart_pts, settle, hexcol
 
 LEAN = (math.radians(74), 0, math.radians(-24))   # 세운 쿠션: 살짝 뒤로 기대고 3/4로 돈다
 
@@ -78,15 +78,18 @@ def v2():  # 술 달린 민트 쿠션 + 크림 띠
 
 
 def v3():  # 노란 동그란 방석
-    yel = cloth("#f7ac2a")
-    R, H = 0.60, 0.34
+    yel = cloth("#ffc81e")
+    R, H = 0.60, 0.40
     prof = [(0.0, 0.05), (0.2, 0.03), (0.42, 0.0), (R - 0.05, 0.02), (R + 0.03, H * 0.5),
             (R - 0.05, H - 0.02), (0.42, H), (0.2, H - 0.03), (0.08, H - 0.07), (0.0, H - 0.08)]
-    body = lathe(prof, yel, steps=96)
-    pipe = torus(R + 0.015, 0.025, loc=(0, 0, H * 0.5), m=cloth("#e08a2c"))
-    stitch = torus(0.40, 0.008, loc=(0, 0, H + 0.002), m=cloth("#ffe2a8"))
-    btn = button(H - 0.075, "#ef5a6a", r=0.10)
-    group([body, pipe, stitch] + btn, rot=(math.radians(22), 0, 0)); settle()
+    body = lathe_mod(prof, lambda a, z: 1 + 0.022 * math.cos(8 * a), m=yel, steps=128)
+    btn = button(H - 0.055, "#e8405e", r=0.11)
+    rr = lambda a, R0: R0 * (1 + 0.022 * math.cos(8 * a))
+    pipe = loop([(rr(a, R + 0.035) * math.cos(a), rr(a, R + 0.035) * math.sin(a), H * 0.5)
+                 for a in [2 * math.pi * i / 96 for i in range(96)]], 0.03, m=cloth("#f39a1e"))
+    seam = loop([(rr(a, 0.36) * math.cos(a), rr(a, 0.36) * math.sin(a), H - 0.004)
+                 for a in [2 * math.pi * i / 96 for i in range(96)]], 0.012, m=cloth("#f39a1e"))
+    group([body, pipe, seam] + btn, rot=(math.radians(10), 0, 0)); settle()
 
 
 def v4():  # 파란 깅엄 체크 쿠션 + 단추

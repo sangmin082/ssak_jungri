@@ -126,13 +126,13 @@ def v3():  # 분홍 도넛
 
 def v4():  # 쿠키 단지
     glass = mat("#e6f5ff", rough=0.08, coat=1.0, name="jarglass")
-    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.16
+    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.09
     jar = lathe([(0, 0), (0.36, 0), (0.42, 0.06), (0.44, 0.2), (0.44, 0.6), (0.4, 0.68), (0.33, 0.72),
            (0.33, 0.78), (0.31, 0.78), (0.31, 0.72), (0.38, 0.66), (0.415, 0.6), (0.415, 0.2),
            (0.39, 0.07), (0.34, 0.03), (0, 0.03)], glass)
     jar.visible_shadow = False
-    cookie = pattern("#e9b27a", "#6b4430", "dots", scale=22, rough=0.6, coat=0.0)
-    cookie2 = pattern("#f3c890", "#6b4430", "dots", scale=22, rough=0.6, coat=0.0)
+    cookie = pattern("#d0853a", "#5e3a26", "dots", scale=15, rough=0.6, coat=0.0)
+    cookie2 = pattern("#e09a4e", "#5e3a26", "dots", scale=15, rough=0.6, coat=0.0)
     spots = [(-0.16, -0.12, 0.12, 0.3, 0.1), (0.17, -0.1, 0.12, -0.25, -0.2), (0.0, 0.15, 0.12, 0.1, 0.3),
              (-0.02, -0.16, 0.3, -0.5, 0.2), (0.17, 0.12, 0.3, 0.3, -0.4), (-0.18, 0.1, 0.3, 0.4, 0.2),
              (0.06, -0.1, 0.48, 0.45, -0.1), (-0.14, -0.02, 0.48, -0.4, 0.3), (0.16, 0.1, 0.5, -0.2, 0.2)]
@@ -146,8 +146,8 @@ def v4():  # 쿠키 단지
 
 
 def v5():  # 딸기우유 팩
-    pink = mat("#ff8db0", rough=0.35, coat=0.4)
-    cream = mat("#fff1df", rough=0.35, coat=0.4)
+    pink = mat("#ff7ba5", rough=0.35, coat=0.4)
+    cream = mat("#fff3d6", rough=0.35, coat=0.4)
     W, D = 0.44, 0.44
     box((W, D, 0.66), loc=(0, 0, 0.33), m=pink, bevel=0.03)
     box((W + 0.004, D + 0.004, 0.14), loc=(0, 0, 0.72), m=cream, bevel=0.025)

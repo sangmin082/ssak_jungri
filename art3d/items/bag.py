@@ -30,11 +30,11 @@ def finish(o, spin=-16):
 
 
 def v1():  # 노란 에코백(토트) + 하트 패치
-    canvas = mat("#ffbb26", rough=0.72, sheen=0.15)
+    canvas = mat("#ffc81e", rough=0.6, sheen=0.0)
     w, h, t = 0.80, 0.78, 0.26
     o = [body(w, h, t, canvas, k=0.12)]
     for y in (-0.06, 0.06):
-        o.append(handle(-0.20, 0.20, h, 0.42, y, 0.028, mat("#e9a524", rough=0.7, sheen=0.2)))
+        o.append(handle(-0.20, 0.20, h, 0.42, y, 0.028, mat("#f2a516", rough=0.6)))
     o.append(slab(rrect(0.30, 0.28, 0.05), 0.03, m=mat("#fff1dc", rough=0.75, sheen=0.2),
                   loc=(0, -t / 2 + 0.005, 0.36), rot=UP, bevel=0.01))
     o.append(slab(heart_pts(0.17), 0.04, m=mat("#ef4f64", rough=0.5, coat=0.3),

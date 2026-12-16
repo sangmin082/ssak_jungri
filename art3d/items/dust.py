@@ -6,7 +6,7 @@ from kit import mat, sphere, tube, surf
 
 C = (0, 0, 0.44)
 RAD = 0.5
-SC = (1.12, 0.92, 0.88)
+SC = (1.08, 0.92, 0.98)
 
 
 def _fur(o, length, count, col, mat_idx=0):
@@ -14,7 +14,7 @@ def _fur(o, length, count, col, mat_idx=0):
     st = ps.particle_system.settings
     st.type = "HAIR"; st.count = count; st.hair_length = length
     st.use_advanced_hair = True
-    st.normal_factor = length; st.factor_random = length * 0.45
+    st.hair_length = length; st.factor_random = st.normal_factor * 0.45
     st.emit_from = "FACE"; st.use_even_distribution = True
     st.child_type = "INTERPOLATED"; st.rendered_child_count = 18; st.child_percent = 18
     st.child_radius = 0.06; st.child_roundness = 0.6
@@ -39,13 +39,13 @@ def _vgroup_face(o, center, radius):
 
 
 def v1():
-    body = mat("#bdb2a7", rough=0.85, sheen=0.7)
-    furm = mat("#cfc6bc", rough=0.7, sheen=0.5)
+    body = mat("#c4bab0", rough=0.85, sheen=0.7)
+    furm = mat("#d6cdc3", rough=0.7, sheen=0.5)
     random.seed(7)
     # 몸통 + 위쪽 몽글몽글한 혹 몇 개 (하나로 합쳐 털을 고르게)
     parts = [sphere(RAD, loc=C, m=body, scale=SC)]
-    for az, el, r in ((-55, 40, 0.24), (10, 58, 0.27), (65, 38, 0.23), (-95, 5, 0.22), (100, 8, 0.22),
-                      (160, 40, 0.24), (-150, 35, 0.24)):
+    for az, el, r in ((-50, 48, 0.27), (5, 66, 0.3), (60, 45, 0.27), (-100, 10, 0.24), (100, 12, 0.24),
+                      (160, 45, 0.26), (-150, 40, 0.26)):
         p = surf(C, RAD * 0.82, az, el, SC)
         parts.append(sphere(r, loc=p, m=body))
     for o in bpy.context.selected_objects:
@@ -68,7 +68,7 @@ def v1():
     for p in blob.data.polygons:
         p.use_smooth = True
     blob.data.materials.clear(); blob.data.materials.append(body); blob.data.materials.append(furm)
-    face_c = surf(C, RAD, 0, 2, SC)
+    face_c = surf(C, RAD, 0, 12, SC)
     vg = _vgroup_face(blob, face_c, 0.3)
     ps = _fur(blob, 0.11, 2600, furm, mat_idx=1)
     ps.particle_system.vertex_group_length = vg.name
@@ -78,8 +78,8 @@ def v1():
     # 졸린 얼굴: 감은 눈(아래로 휜 선), 볼터치, 작은 입
     ink = mat("#4a3a33", rough=0.4)
     for s in (-1, 1):
-        pts = [surf(C, RAD + 0.03, s * a, el, SC) for a, el in ((8, 4), (14, 2.5), (20, 4))]
-        tube(pts, 0.016, ink)
-        sphere(0.05, loc=surf(C, RAD + 0.02, s * 25, -6, SC), m=mat("#f4a3a8", rough=0.7, sheen=0.4),
+        pts = [surf(C, RAD + 0.03, s * a, el, SC) for a, el in ((9, 15), (16, 12.5), (23, 15))]
+        tube(pts, 0.02, ink)
+        sphere(0.06, loc=surf(C, RAD + 0.02, s * 29, 4, SC), m=mat("#f4a3a8", rough=0.7, sheen=0.4),
                scale=(1.2, 0.35, 0.75)).rotation_euler = (0, 0, math.radians(s * 25))
-    tube([surf(C, RAD + 0.03, a, el, SC) for a, el in ((-3.5, -7), (0, -8.5), (3.5, -7))], 0.012, ink)
+    tube([surf(C, RAD + 0.03, a, el, SC) for a, el in ((-4, 4), (0, 2.5), (4, 4))], 0.014, ink)
