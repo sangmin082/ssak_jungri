@@ -3,7 +3,7 @@ name: iOS
 on:
   push:
     branches: [main, 'claude/**']
-    paths-ignore: ['docs/**', '**.md']
+    paths-ignore: ['docs/**', '**.md', 'art3d/**', 'art/**']
   pull_request:
   workflow_dispatch:
 

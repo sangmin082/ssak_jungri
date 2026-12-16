@@ -112,14 +112,14 @@ def _open(R, H, zc, cm, ribs=8, scallop=0.08, tip_m=None, shaft_m=None, tmax=1.0
 
 
 def v2():  # 빨간 물방울무늬 우산
-    red = pattern("#f2655f", "#fff4e2", "dots", scale=5.5, rough=0.45, coat=0.3)
+    red = pattern("#e8494b", "#fff4e2", "dots", scale=4.2, rough=0.45, coat=0.3)
     _open(0.78, 0.5, 0.8, red)
     j_handle(mat("#a0694a", rough=0.45, coat=0.4), top=0.4, r=0.055, x=0.2)
     _tilt(8, back=22)
 
 
 def v3():  # 노란 오리 어린이 우산
-    yellow = mat("#ffc21e", rough=0.4, coat=0.4)
+    yellow = mat("#ffb800", rough=0.4, coat=0.4)
     hem = _open(0.72, 0.46, 0.86, yellow, scallop=0.1, tip_m=mat("#ff9f5a", rough=0.3, coat=0.5))
     loop(hem[::2], 0.022, mat(CREAM, rough=0.4, coat=0.3))
     # 손잡이: 오리 머리
