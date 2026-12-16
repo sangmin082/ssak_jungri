@@ -59,14 +59,14 @@ public enum Rooms {
             DecorSlot(id: "plant", name: "큰 화분", cost: 3, styleNames: ["고무나무", "산세베리아", "야자"]),
         ],
         surfaces: [
-            Surface(x0: 620, x1: 880, y0: 428, y1: 432, weight: 0.5, scale: 0.85),  // 선반 위
-            Surface(x0: 110, x1: 380, y0: 446, y1: 450, weight: 0.5, scale: 0.85),  // 창턱
-            Surface(x0: 220, x1: 780, y0: 770, y1: 805, weight: 2.2, scale: 1.0),   // 소파 위
-            Surface(x0: 120, x1: 880, y0: 950, y1: 985, weight: 2.0, scale: 1.0),   // 소파 앞 바닥
-            Surface(x0: 300, x1: 700, y0: 990, y1: 1005, weight: 1.6, scale: 0.95), // 탁자 위
-            Surface(x0: 40, x1: 250, y0: 1060, y1: 1330, weight: 1.6, scale: 1.05), // 왼쪽 바닥
-            Surface(x0: 750, x1: 960, y0: 1060, y1: 1330, weight: 1.6, scale: 1.05), // 오른쪽 바닥
-            Surface(x0: 250, x1: 750, y0: 1215, y1: 1335, weight: 1.8, scale: 1.05), // 탁자 앞 바닥
+            Surface(x0: 737, x1: 914, y0: 406, y1: 406, weight: 0.6, scale: 0.85),   // 선반 위
+            Surface(x0: 136, x1: 355, y0: 460, y1: 460, weight: 0.6, scale: 0.85),   // 창턱
+            Surface(x0: 290, x1: 710, y0: 636, y1: 664, weight: 2.0, scale: 0.9),    // 소파 위
+            Surface(x0: 180, x1: 820, y0: 800, y1: 850, weight: 2.0, scale: 1.0),    // 소파 앞 바닥
+            Surface(x0: 409, x1: 591, y0: 905, y1: 950, weight: 1.5, scale: 0.9),    // 탁자 위
+            Surface(x0: 60, x1: 300, y0: 900, y1: 1290, weight: 1.6, scale: 1.05),   // 왼쪽 바닥
+            Surface(x0: 700, x1: 940, y0: 900, y1: 1290, weight: 1.6, scale: 1.05),  // 오른쪽 바닥
+            Surface(x0: 260, x1: 740, y0: 1150, y1: 1300, weight: 1.8, scale: 1.05), // 탁자 앞 바닥
         ]
     )
 
