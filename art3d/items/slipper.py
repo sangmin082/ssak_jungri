@@ -17,10 +17,35 @@ def foot_pts(scale=1.0, n=40):
         pts.append((x * scale, y * scale))
     return pts
 
-def dome(sx, sy, sz, loc, m):
-    prof = [(0, 0)] + [(math.cos(math.pi / 2 * i / 12), math.sin(math.pi / 2 * i / 12)) for i in range(13)]
-    o = lathe(prof, m, loc=loc)
-    o.scale = (sx, sy, sz)
+def dome(sx, sy, sz, loc, m, thick=0.025):
+    """앞쪽 반만 있는 덮개 껍질 (뒤가 뚫려 발 넣는 구멍)."""
+    import bpy, bmesh
+    me = bpy.data.meshes.new("dome"); bm = bmesh.new()
+    nu, nv = 32, 12
+    grid = []
+    for j in range(nv + 1):
+        v = math.pi / 2 * j / nv
+        row = []
+        for i in range(nu + 1):
+            u = math.pi * i / nu
+            if j == nv:
+                u = math.pi / 2
+            row.append(bm.verts.new((sx * math.cos(v) * math.cos(u), -sy * math.cos(v) * math.sin(u), sz * math.sin(v))))
+        grid.append(row)
+    for j in range(nv):
+        for i in range(nu):
+            q = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
+            if len(set(q)) == 4:
+                bm.faces.new(q)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("dome", me); bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.data.materials.append(m)
+    so = o.modifiers.new("solid", "SOLIDIFY"); so.thickness = thick; so.offset = -1
+    sb = o.modifiers.new("sub", "SUBSURF"); sb.levels = sb.render_levels = 1
+    for p in o.data.polygons:
+        p.use_smooth = True
     return o
 
 def one(sole_col, upper_m, insole_col, cuff_m=None, cuff_r=0.035, sole_h=0.07, deco=None, strap=False):
@@ -28,12 +53,13 @@ def one(sole_col, upper_m, insole_col, cuff_m=None, cuff_r=0.035, sole_h=0.07, d
     objs.append(slab(foot_pts(0.9), 0.02, mat(insole_col, rough=0.8, sheen=0.4), loc=(0, 0.01, sole_h), bevel=0.008))
     cy, top = -L / 2 + 0.25, sole_h
     if strap:
-        objs.append(dome(0.19, 0.11, 0.15, (0, cy + 0.02, top - 0.01), upper_m))
+        objs.append(dome(0.19, 0.14, 0.13, (0, cy + 0.1, top - 0.01), upper_m, thick=0.035))
     else:
         objs.append(dome(0.185, 0.30, 0.19, (0, cy, top - 0.01), upper_m))
         if cuff_m:
-            t = torus(1.0, cuff_r / 0.18, loc=(0, cy + 0.0, top - 0.01), m=cuff_m, rot=(math.pi / 2, 0, 0))
-            t.scale = (0.185, 0.18, 0.19)
+            n = 40
+            pts = [(0.185 * math.cos(math.pi * i / n), cy, top - 0.01 + 0.19 * math.sin(math.pi * i / n)) for i in range(n + 1)]
+            objs.append(tube(pts, cuff_r, cuff_m, res=3))
     if deco:
         objs += deco(cy, top) or []
     return objs
