@@ -236,6 +236,14 @@ def screenshots(loc_id):
 
 
 def build(app_id, vid):
+    # 방금 올린 빌드가 아직 처리 중이면 최대 20분 기다린다
+    import time
+    for _ in range(40):
+        latest = call("GET", "/v1/builds", {"filter[app]": app_id, "sort": "-uploadedDate", "limit": 1})["data"]
+        if not latest or latest[0]["attributes"].get("processingState") != "PROCESSING":
+            break
+        print(f"빌드 {latest[0]['attributes']['version']} 처리 중 — 기다립니다")
+        time.sleep(30)
     builds = call("GET", "/v1/builds", {"filter[app]": app_id, "filter[preReleaseVersion.version]": VERSION,
                                         "filter[processingState]": "VALID", "filter[expired]": "false",
                                         "sort": "-uploadedDate", "limit": 1})["data"]
@@ -279,6 +287,25 @@ def iaps(app_id):
         if not have and os.path.exists(shot):
             soft(f"{pid} 심사 스크린샷", lambda iap=iap: upload(
                 "inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", iap["id"], shot))
+        if state == "MISSING_METADATA":
+            missing = []
+            for label, path in (("가격", f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule"),
+                                ("판매 지역", f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability"),
+                                ("심사 스크린샷", f"/v2/inAppPurchases/{iap['id']}/appStoreReviewScreenshot")):
+                try:
+                    if not call("GET", path, soft=True).get("data"):
+                        missing.append(label)
+                except ApiError:
+                    missing.append(label)
+            try:
+                locs = call("GET", f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseLocalizations", soft=True)["data"]
+                missing += [f"설명({l['attributes']['locale']}: {l['attributes'].get('state')})" for l in locs
+                            if l["attributes"].get("state") not in ("PREPARE_FOR_SUBMISSION", "APPROVED", None)]
+                if not locs:
+                    missing.append("설명")
+            except ApiError:
+                missing.append("설명")
+            print(f"  빠진 것: {missing or '알 수 없음 (스크린샷 처리 중일 수 있음)'}")
         print(f"인앱결제 {pid}: 상태 {state}")
 
 
