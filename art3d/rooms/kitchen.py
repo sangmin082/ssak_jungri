@@ -142,7 +142,7 @@ def wood_img(base, dark, n=NPX, seed=5, planks=0, grain=26.0, light=None):
     u, v = uvgrid(n)
     nz = pnoise(4, seed, n, 4)
     nz2 = pnoise(16, seed + 1, n, 2)
-    g = np.sin((v * grain + nz * 3.0 + nz2 * 0.4) * 2 * PI) * 0.5 + 0.5
+    g = np.sin((v * grain + nz * 1.1 + nz2 * 0.25) * 2 * PI) * 0.5 + 0.5
     g = g ** 3
     rgb = lerp(C(base), C(dark), 0.45 * g + 0.25 * (nz2 - 0.5))
     if light is not None:
@@ -171,7 +171,7 @@ def floor_planks(base, dark, n=1024, cols=6, seed=8):
     pos = (v + offs[ci]) / lens[ci]
     seg = np.floor(pos).astype(int); tv = pos - seg
     tone = rng.uniform(-0.08, 0.08, (cols, 8))[ci, seg % 8]
-    g = np.sin((u * cols * 9 + nz * 2.5 + nz2 * 0.5 + seg * 0.37) * 2 * PI) * 0.5 + 0.5
+    g = np.sin((u * cols * 9 + nz * 1.0 + nz2 * 0.3 + seg * 0.37) * 2 * PI) * 0.5 + 0.5
     g = g ** 4
     rgb = lerp(C(base), C(dark), 0.4 * g + 0.3 * (nz2 - 0.5)) * (1 + tone)[..., None]
     du = np.minimum(tu, 1 - tu) / cols; dv = np.minimum(tv, 1 - tv) * lens[ci]
@@ -570,6 +570,15 @@ def front_tape(x, y, z, w, h, rot=0.0, col="#d9cfb2"):
 CHROME = None
 
 
+def glint():
+    """유리창 반사 줄무늬: 반투명 흰색."""
+    m = bpy.data.materials.new("glint"); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (1, 1, 1, 1); b.inputs["Alpha"].default_value = 0.35
+    b.inputs["Roughness"].default_value = 0.2
+    return m
+
+
 def chrome():
     return mat("#dfe3e8", rough=0.18, metal=1.0)
 
@@ -792,8 +801,11 @@ def build_window():
         # 창살 (십자)
         bx(cxw - mun / 2, cxw + mun / 2, -0.02, -0.07, z0, z1, fm, bevel=0.008)
         bx(x0, x1, -0.02, -0.07, (z0 + z1) / 2 + 0.06 - mun / 2, (z0 + z1) / 2 + 0.06 + mun / 2, fm, bevel=0.008)
-        # 유리
-        bx(x0 + w, x1 - w, -0.04, -0.046, z0 + w, z1 - w, glass_m, bevel=0)
+        # 유리 (굴절 없이 빛 반사 줄무늬만)
+        if glass_m is not None:
+            for (dx, ww) in ((0.12, 0.05), (0.2, 0.02)):
+                slab([(-ww / 2, -0.32), (ww / 2, -0.32), (ww / 2, 0.32), (-ww / 2, 0.32)], 0.002, glass_m,
+                     loc=(x0 + 0.25 + dx, -0.045, (z0 + z1) / 2 + 0.15), rot=(PI / 2, 0.6, 0), bevel=0)
         # 창턱 (물건 놓는 면 z = SILL_Z)
         bx(x0 - 0.08, x1 + 0.08, -0.0, -0.21, SILL_Z - 0.06, SILL_Z, sill_m, bevel=0.018)
         bx(x0 - 0.02, x1 + 0.02, -0.0, -0.06, SILL_Z - 0.16, SILL_Z - 0.06, sill_m, bevel=0.012)
@@ -822,7 +834,7 @@ def build_window():
     # 0: 먼지 낀 창, 칠 벗겨진 틀, 처진 누런 커튼, 금 간 유리에 테이프
     with slot("window", 0):
         fm = M("#c9c2b2", rough=0.6, dirt=("#8f8068", 0.5, 7))
-        frame(fm, M("#cfc7b6", rough=0.6, dirt=("#857558", 0.55, 6)), M("#d9d3c0", rough=0.45, trans=0.0))
+        frame(fm, M("#cfc7b6", rough=0.6, dirt=("#857558", 0.55, 6)), None)
         # 유리는 뿌옇게 (반투명 먼지막)
         gm = bpy.data.materials.new("dusty"); gm.use_nodes = True
         bsd = gm.node_tree.nodes["Principled BSDF"]
@@ -839,19 +851,19 @@ def build_window():
 
     # 1: 빨간 깅엄
     with slot("window", 1):
-        frame(M("#fff6ea", rough=0.35, coat=0.4), M("#fff3e2", rough=0.35, coat=0.4), mat("#ffffff", rough=0.03, trans=1.0))
+        frame(M("#fff6ea", rough=0.35, coat=0.4), M("#fff3e2", rough=0.35, coat=0.4), glint())
         g = IM(mkimg("ging_r", gingham("#d93f3f")), 0.16, rough=0.8, sheen=0.5)
         cafe(g, scallop=0.0)
     # 2: 레몬 레이스
     with slot("window", 2):
-        frame(M("#ffd95c", rough=0.35, coat=0.45), M("#fff3c8", rough=0.35, coat=0.4), mat("#ffffff", rough=0.03, trans=1.0))
+        frame(M("#ffd95c", rough=0.35, coat=0.45), M("#fff3c8", rough=0.35, coat=0.4), glint())
         rgb, a = lace("#fffbea")
         lm = IM(mkimg("lace_y", rgb, alpha=a), 0.12, rough=0.75, sheen=0.5, alpha=True)
         cafe(lm, scallop=0.035, vm=IM(mkimg("lace_y2", rgb * C("#fff0a8"), alpha=a), 0.12, rough=0.75, sheen=0.5, alpha=True),
              trim=M("#f2c94c", rough=0.3, coat=0.4))
     # 3: 민트 꽃무늬
     with slot("window", 3):
-        frame(M("#86d3b8", rough=0.35, coat=0.45), M("#e9f8f1", rough=0.35, coat=0.4), mat("#ffffff", rough=0.03, trans=1.0))
+        frame(M("#86d3b8", rough=0.35, coat=0.45), M("#e9f8f1", rough=0.35, coat=0.4), glint())
         fm = IM(mkimg("flor_m", floral("#b9e8d6", "#fff8f0", "#f7a8b8", "#7fc9a5", k=4, R=0.16)), 0.3, rough=0.8, sheen=0.5)
         cafe(fm, scallop=0.0, vm=IM(mkimg("flor_m2", floral("#fff8f0", "#86d3b8", "#f7a8b8", "#7fc9a5", k=4, R=0.16)), 0.3,
                                      rough=0.8, sheen=0.5), trim=M("#fff6ea", rough=0.35, coat=0.4))
