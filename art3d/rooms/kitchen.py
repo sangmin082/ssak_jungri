@@ -787,7 +787,7 @@ def build_window():
     x0, x1 = WIN_X
     z0, z1 = SILL_Z + 0.0, 2.44
     cxw = (x0 + x1) / 2
-    sky = IM(mkimg("sky", sky_img(), deep=False), 1.0, rough=0.9, uv=True, emit=1.4)
+    sky = IM(mkimg("sky", sky_img()), 1.0, rough=0.9, uv=True, emit=0.8)
 
     def frame(fm, sill_m, glass_m, mun=0.035):
         # 하늘 판 (벽 바로 앞)
@@ -864,8 +864,8 @@ def build_window():
     # 3: 민트 꽃무늬
     with slot("window", 3):
         frame(M("#86d3b8", rough=0.35, coat=0.45), M("#e9f8f1", rough=0.35, coat=0.4), glint())
-        fm = IM(mkimg("flor_m", floral("#b9e8d6", "#fff8f0", "#f7a8b8", "#7fc9a5", k=4, R=0.16)), 0.3, rough=0.8, sheen=0.5)
-        cafe(fm, scallop=0.0, vm=IM(mkimg("flor_m2", floral("#fff8f0", "#86d3b8", "#f7a8b8", "#7fc9a5", k=4, R=0.16)), 0.3,
+        fm = IM(mkimg("flor_m", floral("#b9e8d6", "#fff8f0", "#f7a8b8", "#7fc9a5", k=3, R=0.2)), 0.42, rough=0.8, sheen=0.5)
+        cafe(fm, scallop=0.0, vm=IM(mkimg("flor_m2", floral("#fff8f0", "#86d3b8", "#f7a8b8", "#7fc9a5", k=3, R=0.2)), 0.42,
                                      rough=0.8, sheen=0.5), trim=M("#fff6ea", rough=0.35, coat=0.4))
 
 
@@ -1522,6 +1522,72 @@ def build():
     bpy.context.view_layer.update()
 
 
+KEY = Vector((-3.6, -4.5, 4.6))   # roomkit.setup()의 key 빛 자리 (그림자 방향 계산용)
+
+
+def slot_border(sid, margin=0.045):
+    """칸(스타일 0~3 전부)의 물체 + 바닥·벽에 지는 그림자 자리를 덮는 굽기 테두리 (0~1, y는 아래부터)."""
+    pts = []
+    for st in range(4):
+        col = bpy.data.collections.get(f"{sid}_{st}")
+        if not col:
+            continue
+        for o in col.objects:
+            if o.type != "MESH":
+                continue
+            for c in o.bound_box:
+                p = o.matrix_world @ Vector(c)
+                pts.append(p)
+                d = p - KEY
+                for (ax, plane) in ((2, 0.0), (1, 0.0)):   # 바닥 z=0, 뒷벽 y=0
+                    if abs(d[ax]) > 1e-6:
+                        t = (plane - p[ax]) / d[ax]
+                        if t > 0:
+                            q = p + d * t
+                            if -2.5 <= q.x <= 2.5 and q.y <= 0.0 and q.z >= 0.0:
+                                pts.append(q)
+    if not pts:
+        return None
+    xy = [rk.to_room(p) for p in pts]
+    x0 = min(x for x, _ in xy) / 1000 - margin; x1 = max(x for x, _ in xy) / 1000 + margin
+    yt = min(y for _, y in xy) / 1350 - margin; yb = max(y for _, y in xy) / 1350 + margin
+    return (max(0.0, x0), min(1.0, x1), max(0.0, 1 - yb), min(1.0, 1 - yt))
+
+
+def finish_png(path, px=36, shadow=0.45):
+    """칸 PNG 마무리.
+    1) 그림자 받이(벽·바닥)의 그림자는 실제 방(미리보기)보다 훨씬 짙게 나온다 (상자 방의 되비침 빛이 빠지므로).
+       그림자만 있는 픽셀(검정, 반투명)의 알파에 shadow를 곱해 미리보기와 비슷하게 맞춘다.
+    2) 테두리 굽기 가장자리에 남은 옅은 그림자가 칼같이 끊기지 않게, 테두리 안쪽 px만큼 알파를 0으로 서서히 줄인다.
+       화면 끝에 닿은 쪽은 그대로 둔다."""
+    img = bpy.data.images.load(path, check_existing=False)
+    w, h = img.size
+    a = np.empty(w * h * 4, dtype=np.float32); img.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)
+    al = a[..., 3]
+    ys, xs = np.nonzero(al > 0)
+    if len(xs) == 0:
+        bpy.data.images.remove(img); return
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    f = np.ones((h, w), dtype=np.float32)
+    cols = np.arange(w)[None, :]; rows = np.arange(h)[:, None]
+    if x0 > 0:
+        f = np.minimum(f, np.clip((cols - x0) / px, 0, 1))
+    if x1 < w - 1:
+        f = np.minimum(f, np.clip((x1 - cols) / px, 0, 1))
+    if y0 > 0:
+        f = np.minimum(f, np.clip((rows - y0) / px, 0, 1))
+    if y1 < h - 1:
+        f = np.minimum(f, np.clip((y1 - rows) / px, 0, 1))
+    f = f * f * (3 - 2 * f)
+    shadow_only = (a[..., :3].max(-1) < 6 / 255) & (al < 0.999)
+    al = np.where(shadow_only, al * shadow, al)
+    a[..., 3] = al * f
+    img.pixels.foreach_set(a.ravel())
+    img.filepath_raw = path; img.file_format = "PNG"; img.save()
+    bpy.data.images.remove(img)
+
+
 def main():
     argv = sys.argv[1:]
     ap = argparse.ArgumentParser()
@@ -1529,14 +1595,34 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--pct", type=int, default=100)
     ap.add_argument("--styles", default="0,1,2,3")
+    ap.add_argument("--finish", default="", help="굽기 없이, 이미 구운 칸 PNG를 마무리만 (그림자 옅게·테두리 다듬기; 한 번만!)")
     a = ap.parse_args(argv)
+    if a.finish:
+        for sid in a.finish.split(","):
+            for st in range(4):
+                finish_png(os.path.join(rk.OUT, f"room_{ROOM}_{sid}_{st}.png"))
+        return
     build()
     sc = bpy.context.scene
     sc.render.resolution_percentage = a.pct
     only = [s for s in a.only.split(",") if s] or None
     slots = LAYERS
     if not a.preview:
-        rk.render_room(ROOM, slots, only=only)
+        # 칸마다 그 칸이 보이는 자리만 굽는다 (나머지는 투명) — 같은 기계를 나눠 쓰므로 시간 절약
+        for sid in slots:
+            if only and sid not in only:
+                continue
+            b = None if sid in ("wall", "floor") else slot_border(sid)
+            sc.render.use_border = b is not None
+            sc.render.use_crop_to_border = False
+            if b:
+                sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = b
+                print("border", sid, ["%.2f" % v for v in b], flush=True)
+            rk.render_room(ROOM, [sid])
+            if b:
+                for st in range(4):
+                    finish_png(os.path.join(rk.OUT, f"room_{ROOM}_{sid}_{st}.png"))
+        sc.render.use_border = False
     if not only or a.preview:
         for st in [int(s) for s in a.styles.split(",")]:
             rk.render_preview(ROOM, LAYERS, st, os.path.join(rk.OUT, f"preview_{ROOM}_{st}.png"))

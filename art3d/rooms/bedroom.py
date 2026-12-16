@@ -448,8 +448,6 @@ def floor_0():
     sc = mat("#c9c0b2", rough=0.8)
     for (x, y, a) in ((-1.0, -2.6, 0.3), (0.9, -3.6, -0.4), (-0.2, -1.2, 0.1), (1.6, -2.4, 0.8)):
         box((0.35, 0.012, 0.004), loc=(x, y, 0.001), m=sc, bevel=0, rot=(0, 0, a))
-    for (x, y, s) in ((0.55, -3.0, 0.2),):
-        cyl(s, 0.003, loc=(x, y, 0.0015), m=M("#8f8473", rough=0.4, coat=0.2), bevel=0, verts=32).scale = (1.4, 1, 1)
 
 
 def floor_1():
@@ -1301,12 +1299,23 @@ def plant_3():
 
     # ───────────────────────── 장면 ─────────────────────────
 
+def catchers():
+    """그림자 받이: 이음매 없는 평평한 벽·바닥 (나무판 틈·걸레받이가 다른 칸 그림에 줄로 찍히지 않게)."""
+    m = mat("#f4ede4", rough=0.8)
+    box((5.0, 6.0, 0.02), loc=(0, -3.0, -0.01), m=m, bevel=0)
+    box((5.0, 0.02, 5.0), loc=(0, 0.01, 2.5), m=m, bevel=0)
+    for sx in (-1, 1):
+        box((0.02, 6.0, 5.0), loc=(sx * 2.51, -3.0, 2.5), m=m, bevel=0)
+
+
 def build():
     roomkit.setup()
     sc = bpy.context.scene
     sc.cycles.samples = int(os.environ.get("SAMPLES", "40"))
     sc.render.resolution_percentage = int(os.environ.get("PCT", "100"))
     g = globals()
+    with slot("catch", 0):
+        catchers()
     for sid in SLOTS:
         for st in range(4):
             fn = g.get(f"{sid}_{st}")
@@ -1332,6 +1341,91 @@ def surfaces():
     return S
 
 
+def slot_border(sid, pad=(0.08, 0.15, 0.08, 0.10)):
+    """칸 sid(스타일 0~3 전부)가 화면에서 차지하는 사각형 + 그림자 여백 (왼, 오른, 위, 아래 / 화면 비율).
+    그 밖은 굽지 않는다 (투명) → 빠르고, 그림자 받이의 먼 곳 잡티도 안 생긴다."""
+    from mathutils import Vector
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; bpy.context.view_layer.update()
+    xs, ys = [], []
+    for st in range(4):
+        col = bpy.data.collections.get(f"{sid}_{st}")
+        if not col:
+            continue
+        for o in col.objects:
+            if o.type != "MESH":
+                continue
+            for c in o.bound_box:
+                v = world_to_camera_view(sc, sc.camera, o.matrix_world @ Vector(c))
+                xs.append(v.x); ys.append(v.y)
+    if not xs:
+        return None
+    cl = lambda v: max(0.0, min(1.0, v))
+    return (cl(min(xs) - pad[0]), cl(max(xs) + pad[1]), cl(min(ys) - pad[3]), cl(max(ys) + pad[2]))
+
+
+def clean_alpha(path, border=None, t=0.025, band=5):
+    """그림자 받이의 아주 옅은 잡티(알파 < t)와 굽는 사각형 가장자리 줄을 지운다."""
+    im = bpy.data.images.load(path)
+    w, h = im.size
+    a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)            # 0번 줄 = 아래
+    a[..., 3] = np.clip((a[..., 3] - t) / (1 - t), 0, 1)
+    if border:
+        x0, x1, y0, y1 = border
+        px0, px1, py0, py1 = int(x0 * w), int(round(x1 * w)), int(y0 * h), int(round(y1 * h))
+        if x0 > 0: a[:, max(0, px0 - 1):px0 + band, 3] = 0
+        if x1 < 1: a[:, px1 - band:px1 + 1, 3] = 0
+        if y0 > 0: a[max(0, py0 - 1):py0 + band, :, 3] = 0
+        if y1 < 1: a[py1 - band:py1 + 1, :, 3] = 0
+    im.pixels.foreach_set(a.ravel())
+    im.filepath_raw = path; im.file_format = "PNG"; im.save()
+    bpy.data.images.remove(im)
+
+
+def feather_alpha(path, border, ramp=80):
+    """굽는 사각형 가장자리로 갈수록 알파를 0으로 부드럽게 줄인다 (넓고 옅은 그림자가 칼같이 잘린 줄이 안 보이게).
+    그림 끝에 닿은 변은 건드리지 않는다."""
+    im = bpy.data.images.load(path)
+    w, h = im.size
+    a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a)
+    a = a.reshape(h, w, 4)
+    x0, x1, y0, y1 = border
+    X = np.arange(w, dtype=np.float32); Y = np.arange(h, dtype=np.float32)
+    fx = np.ones(w, np.float32); fy = np.ones(h, np.float32)
+    if x0 > 0: fx = np.minimum(fx, np.clip((X - x0 * w) / ramp, 0, 1))
+    if x1 < 1: fx = np.minimum(fx, np.clip((x1 * w - X) / ramp, 0, 1))
+    if y0 > 0: fy = np.minimum(fy, np.clip((Y - y0 * h) / ramp, 0, 1))
+    if y1 < 1: fy = np.minimum(fy, np.clip((y1 * h - Y) / ramp, 0, 1))
+    f = fy[:, None] * fx[None, :]
+    f = f * f * (3 - 2 * f)
+    a[..., 3] *= f
+    im.pixels.foreach_set(a.ravel())
+    im.filepath_raw = path; im.file_format = "PNG"; im.save()
+    bpy.data.images.remove(im)
+
+
+def render_slots(only=None):
+    """roomkit.render_room을 칸마다 부르되, 벽·바닥이 아닌 칸은 그 칸 둘레만 굽는다 (그림 크기는 그대로)."""
+    sc = bpy.context.scene
+    for sid in SLOTS:
+        if only and sid not in only:
+            continue
+        b = None if sid in ("wall", "floor") else slot_border(sid)
+        sc.render.use_border = b is not None
+        sc.render.use_crop_to_border = False
+        if b:
+            sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = b
+        roomkit.render_room(ROOM, SLOTS, only={sid}, catchers=("catch_0",))
+        if sid not in ("wall", "floor"):
+            for st in range(4):
+                p = os.path.join(roomkit.OUT, f"room_{ROOM}_{sid}_{st}.png")
+                if os.path.exists(p):
+                    clean_alpha(p, b)
+                    feather_alpha(p, b)
+    sc.render.use_border = False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", action="store_true")
@@ -1342,8 +1436,10 @@ def main():
     only = set(filter(None, args.only.split(",")))
     styles = [int(s) for s in args.styles.split(",")]
     if not args.preview:
-        roomkit.render_room(ROOM, SLOTS, only=only or None)
+        render_slots(only or None)
     if args.preview or not only:
+        if not args.preview and os.environ.get("PREVIEW_SAMPLES"):
+            bpy.context.scene.cycles.samples = int(os.environ["PREVIEW_SAMPLES"])
         for st in styles:
             roomkit.render_preview(ROOM, LAYERS, st, os.path.join(roomkit.OUT, f"preview_{ROOM}_{st}.png"))
             print("ok preview", st, flush=True)

@@ -3,9 +3,9 @@
   python3 install.py            # item_*, room_*, ui_* 전부
   python3 install.py ui_ item_mug
 
-방 그림은 용량을 줄인다: 벽(불투명)은 JPEG, 나머지는 PNG 그대로 (최적화).
+용량을 줄인다: 벽(불투명)은 JPEG, 물건은 256px로 줄이고, 나머지 PNG는 pngquant(85-99)로 색을 줄인다.
 """
-import glob, json, os, re, sys
+import glob, json, os, re, subprocess, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +33,10 @@ for f in sorted(glob.glob(os.path.join(HERE, "out", "*.png"))):
         im.convert("RGB").save(dst, quality=88, optimize=True, progressive=True)
     else:
         dst = imageset(name, name + ".png")
+        if name.startswith("item_") and im.width > 256:
+            im = im.resize((256, round(im.height * 256 / im.width)), Image.LANCZOS)
         im.save(dst, optimize=True)
+        subprocess.run(["pngquant", "--quality", "85-99", "--speed", "1", "-f", "--ext", ".png", dst],
+                       check=False)
     n += 1; total += os.path.getsize(dst)
 print(f"{n}개, {total / 1e6:.1f} MB")

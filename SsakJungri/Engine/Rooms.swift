@@ -88,14 +88,14 @@ public enum Rooms {
             DecorSlot(id: "plant", name: "화분", cost: 2, styleNames: ["몬스테라", "선인장", "튤립"]),
         ],
         surfaces: [
-            Surface(x0: 45, x1: 180, y0: 158, y1: 162, weight: 0.5, scale: 0.85),    // 옷장 위
-            Surface(x0: 745, x1: 925, y0: 396, y1: 400, weight: 0.5, scale: 0.85),   // 창턱
-            Surface(x0: 770, x1: 950, y0: 548, y1: 553, weight: 1.2, scale: 0.9),    // 책상 위
-            Surface(x0: 292, x1: 326, y0: 578, y1: 582, weight: 0.5, scale: 0.85),   // 협탁 위
-            Surface(x0: 370, x1: 690, y0: 785, y1: 880, weight: 2.3, scale: 1.0),    // 침대 이불 위
-            Surface(x0: 45, x1: 250, y0: 765, y1: 860, weight: 1.4, scale: 1.0),     // 옷장·협탁 앞 바닥
-            Surface(x0: 800, x1: 940, y0: 920, y1: 1320, weight: 2.0, scale: 1.05),  // 오른쪽 바닥
-            Surface(x0: 290, x1: 740, y0: 1060, y1: 1320, weight: 3.2, scale: 1.05), // 침대 앞 바닥
+            Surface(x0: 40, x1: 141, y0: 319, y1: 338, weight: 0.5, scale: 0.85),    // 옷장 위
+            Surface(x0: 783, x1: 925, y0: 450, y1: 450, weight: 0.5, scale: 0.85),   // 창턱
+            Surface(x0: 773, x1: 955, y0: 558, y1: 582, weight: 1.1, scale: 0.9),    // 책상 위
+            Surface(x0: 237, x1: 310, y0: 600, y1: 600, weight: 0.4, scale: 0.85),   // 협탁 위
+            Surface(x0: 393, x1: 674, y0: 671, y1: 791, weight: 2.3, scale: 1.0),    // 침대 이불 위
+            Surface(x0: 52, x1: 275, y0: 755, y1: 919, weight: 1.4, scale: 1.0),     // 옷장·협탁 앞 바닥
+            Surface(x0: 792, x1: 920, y0: 851, y1: 1076, weight: 1.8, scale: 1.05),  // 책상 앞 오른쪽 바닥
+            Surface(x0: 288, x1: 791, y0: 985, y1: 1256, weight: 3.0, scale: 1.05),  // 침대 앞 바닥 (러그)
         ]
     )
 
