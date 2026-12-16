@@ -6,7 +6,7 @@
 용량을 줄인다: 벽(불투명)은 JPEG, 물건은 256px로 줄이고, 나머지 PNG는 pngquant(85-99)로 색을 줄인다.
 """
 import glob, json, os, re, subprocess, sys
-from PIL import Image, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "SsakJungri", "Assets.xcassets")
@@ -31,12 +31,21 @@ def outline(im, r=5, color=(255, 249, 238)):
     base.alpha_composite(im)
     return base
 
+def punch(im, color=1.4, contrast=1.08):
+    """방 그림 색을 진하게 (카툰 스타일 물건과 맞춤)"""
+    a = im.getchannel("A")
+    rgb = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(color)).enhance(contrast)
+    rgb.putalpha(a)
+    return rgb
+
 n = total = 0
 for f in sorted(glob.glob(os.path.join(HERE, "out", "*.png"))):
     name = os.path.basename(f)[:-4]
     if not re.match(r"^(item|room|ui)_", name) or not any(name.startswith(p) for p in prefixes):
         continue
     im = Image.open(f)
+    if name.startswith("room_"):
+        im = punch(im.convert("RGBA"))
     if re.match(r"^room_.*_wall_\d$", name):
         dst = imageset(name, name + ".jpg")
         im.convert("RGB").save(dst, quality=88, optimize=True, progressive=True)

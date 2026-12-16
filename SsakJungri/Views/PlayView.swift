@@ -153,7 +153,6 @@ struct PlayView: View {
             let origin = CGPoint(x: (W - cw) / 2 + off.width, y: (H - ch) / 2 + off.height)
             ZStack(alignment: .topLeading) {
                 RoomView(room: profile.room, styles: profile.data.decor[profile.room.id] ?? [:])
-                    .saturation(0.86)
                     .frame(width: cw, height: ch)
                 ItemsLayer(model: model, scale: s)
                     .frame(width: cw, height: ch)

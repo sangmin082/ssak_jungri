@@ -3,7 +3,7 @@
 물건 하나 = 함수 하나. 함수는 원점(바닥 가운데)에 물건을 만든다. 높이는 대략 1.0 단위.
 render_item()이 조명·카메라·그림자 받는 바닥을 깔고 투명 배경 PNG로 굽는다.
 """
-import math
+import math, os
 import bpy
 import bmesh
 from mathutils import Vector
@@ -21,6 +21,23 @@ def reset():
     sc.render.film_transparent = True
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Punchy"
+    if TOON:
+        # 카툰 스타일: 진한 색 + 외곽선
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.render.use_freestyle = True
+        sc.render.line_thickness_mode = "RELATIVE"
+        vl = sc.view_layers[0]
+        vl.use_freestyle = True
+        fs = vl.freestyle_settings
+        fs.crease_angle = math.radians(120)
+        ls = fs.linesets[0] if fs.linesets else fs.linesets.new("lines")
+        ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False
+        ls.select_contour = True; ls.select_external_contour = True
+        st = ls.linestyle or bpy.data.linestyles.new("ink")
+        ls.linestyle = st
+        st.color = (0.16, 0.08, 0.05)
+        st.thickness = float(os.environ.get("TOON_LINE", "2.2"))
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
     w = bpy.data.worlds.new("w"); sc.world = w
@@ -31,9 +48,23 @@ def reset():
     return sc
 
 
+TOON = os.environ.get("TOON", "1") == "1"
+TOON_SAT = float(os.environ.get("TOON_SAT", "1.35"))
+
+def _punch(r, g, b):
+    """카툰 스타일: 채도를 올리고 살짝 진하게"""
+    import colorsys
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    s = min(1.0, s * TOON_SAT)
+    l = l * 0.94 if l > 0.35 else l
+    return colorsys.hls_to_rgb(h, l, s)
+
+
 def hexcol(h, a=1.0):
     h = h.lstrip("#")
     r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    if TOON:
+        r, g, b = _punch(r, g, b)
     lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
     return (lin(r), lin(g), lin(b), a)
 
