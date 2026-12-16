@@ -1,0 +1,33 @@
+name: Store
+
+# App Store 심사 준비: 문구·분류·연령 등급·가격·스크린샷·빌드 연결 (docs/store를 바꾸면 실행)
+# docs/store/SUBMIT 파일이 있으면 심사에 제출한다 (출시는 승인 후 수동)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['docs/store/**', 'scripts/store.py', '.github/workflows/store.yml']
+
+concurrency:
+  group: store
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: App Store Connect
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          export ASC_KEY_PATH="$key_path"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
+          "$RUNNER_TEMP/venv/bin/python" scripts/store.py "$bundle_id"
