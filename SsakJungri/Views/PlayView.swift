@@ -15,14 +15,20 @@ struct PlayView: View {
     var body: some View {
         ZStack {
             Backdrop()
-            VStack(spacing: 10) {
+            // 방 그림이 화면을 꽉 채우고, 끌어서 옮기거나 두 손가락으로 확대할 수 있다
+            roomCanvas
+            // 방 위에 떠 있는 화면 부품
+            VStack(spacing: 6) {
                 topBar
                 boxesRow
+                toastView
+                Spacer(minLength: 0)
+                HStack { Spacer(); boosterButton }
                 trayRow
-                roomArea
             }
             .padding(.horizontal, 10)
             .padding(.top, 4)
+            .padding(.bottom, 4)
 
             flyersLayer
             comboLayer
@@ -58,6 +64,9 @@ struct PlayView: View {
             Spacer(minLength: 4)
             Pill(icon: CoinIcon(size: 20), text: "\(profile.coins)") { shop = true }
         }
+        .padding(.horizontal, 8).padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.cream.opacity(0.88)))
+        .softShadow(8, y: 4, opacity: 0.18)
     }
 
     // MARK: - 상자
@@ -79,7 +88,7 @@ struct PlayView: View {
                 .reportFrame { model.boxFrames[slot] = $0 }
             }
         }
-        .frame(height: 112)
+        .frame(height: 100)
     }
 
     // MARK: - 보관함
@@ -119,31 +128,75 @@ struct PlayView: View {
 
     // MARK: - 방
 
-    private var roomArea: some View {
+    /// 확대 배율 (1 = 화면 높이를 꽉 채움)과 옮긴 거리
+    @State private var zoom: CGFloat = 1
+    @State private var pan: CGSize = .zero
+    @State private var zoomStart: CGFloat?
+    @State private var panStart: CGSize?
+
+    private var roomCanvas: some View {
         GeometryReader { geo in
-            let scale = min(geo.size.width / Room.width, geo.size.height / Room.height)
-            let w = Room.width * scale, h = Room.height * scale
+            let W = geo.size.width, H = geo.size.height
+            let fill = max(W / Room.width, H / Room.height)
+            let minZoom = min(W / Room.width, H / Room.height) / fill
+            let s = fill * zoom
+            let cw = Room.width * s, ch = Room.height * s
+            // 위·아래 화면 부품에 가린 곳도 볼 수 있게 조금 더 옮길 수 있다
+            let slackTop: CGFloat = 170, slackBottom: CGFloat = 110
+            let maxX = max(0, (cw - W) / 2)
+            let maxY = max(0, (ch - H) / 2)
+            let clamp: (CGSize) -> CGSize = { o in
+                CGSize(width: min(maxX, max(-maxX, o.width)),
+                       height: min(maxY + slackTop, max(-maxY - slackBottom, o.height)))
+            }
+            let off = clamp(pan)
+            let origin = CGPoint(x: (W - cw) / 2 + off.width, y: (H - ch) / 2 + off.height)
             ZStack(alignment: .topLeading) {
                 RoomView(room: profile.room, styles: profile.data.decor[profile.room.id] ?? [:])
-                    .frame(width: w, height: h)
-                ItemsLayer(model: model, scale: scale)
-                    .frame(width: w, height: h)
-                if model.phase == .won { Sparkles().frame(width: w, height: h).allowsHitTesting(false) }
+                    .saturation(0.86)
+                    .frame(width: cw, height: ch)
+                ItemsLayer(model: model, scale: s)
+                    .frame(width: cw, height: ch)
+                if model.phase == .won { Sparkles().frame(width: cw, height: ch).allowsHitTesting(false) }
             }
-            .frame(width: w, height: h)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white.opacity(0.7), lineWidth: 3))
-            .softShadow(14, y: 8, opacity: 0.28)
-            .contentShape(Rectangle())
-            .gesture(SpatialTapGesture().onEnded { value in
-                model.tap(at: CGPoint(x: value.location.x / scale, y: value.location.y / scale))
-            })
+            .frame(width: cw, height: ch)
             .reportFrame { model.roomFrame = $0 }
-            .overlay(alignment: .bottomTrailing) { boosterButton.padding(10) }
-            .overlay(alignment: .top) { toastView.padding(.top, 10) }
-            .position(x: geo.size.width / 2, y: h / 2)
+            .position(x: origin.x + cw / 2, y: origin.y + ch / 2)
+            .frame(width: W, height: H)
+            .contentShape(Rectangle())
+            .gesture(
+                SpatialTapGesture().onEnded { value in
+                    model.tap(at: CGPoint(x: (value.location.x - origin.x) / s, y: (value.location.y - origin.y) / s))
+                }
+            )
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 10)
+                    .onChanged { v in
+                        let start = panStart ?? clamp(pan)
+                        if panStart == nil { panStart = start }
+                        pan = CGSize(width: start.width + v.translation.width, height: start.height + v.translation.height)
+                    }
+                    .onEnded { _ in
+                        panStart = nil
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { pan = clamp(pan) }
+                    }
+            )
+            .simultaneousGesture(
+                MagnifyGesture()
+                    .onChanged { v in
+                        let start = zoomStart ?? zoom
+                        if zoomStart == nil { zoomStart = start }
+                        zoom = min(2.2, max(minZoom * 0.9, start * v.magnification))
+                    }
+                    .onEnded { _ in
+                        zoomStart = nil
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                            zoom = min(2.2, max(minZoom, zoom))
+                        }
+                    }
+            )
         }
-        .padding(.bottom, 6)
+        .ignoresSafeArea()
     }
 
     private var boosterButton: some View {
@@ -276,7 +329,7 @@ struct ItemSprite: View {
             .background(alignment: .bottom) {
                 // 바닥에 닿는 부드러운 그림자 (그림 바닥선 기준)
                 Ellipse()
-                    .fill(Theme.shade.opacity(0.32))
+                    .fill(Theme.shade.opacity(0.45))
                     .frame(width: side * 0.62, height: side * 0.13)
                     .blur(radius: side * 0.05)
                     .offset(y: -side * (1 - f.anchor.y) + side * 0.03)

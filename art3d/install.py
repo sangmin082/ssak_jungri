@@ -6,7 +6,7 @@
 용량을 줄인다: 벽(불투명)은 JPEG, 물건은 256px로 줄이고, 나머지 PNG는 pngquant(85-99)로 색을 줄인다.
 """
 import glob, json, os, re, subprocess, sys
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "SsakJungri", "Assets.xcassets")
@@ -22,6 +22,15 @@ def imageset(name, filename):
               open(os.path.join(d, "Contents.json"), "w"), indent=2)
     return os.path.join(d, filename)
 
+def outline(im, r=5, color=(255, 249, 238)):
+    """물건 둘레에 크림색 테두리 (방 그림과 구분되게)"""
+    a = im.getchannel("A").point(lambda v: 255 if v > 60 else 0)
+    ring = a.filter(ImageFilter.MaxFilter(2 * r + 1)).filter(ImageFilter.GaussianBlur(1.2))
+    base = Image.new("RGBA", im.size, color + (0,))
+    base.putalpha(ring)
+    base.alpha_composite(im)
+    return base
+
 n = total = 0
 for f in sorted(glob.glob(os.path.join(HERE, "out", "*.png"))):
     name = os.path.basename(f)[:-4]
@@ -35,6 +44,8 @@ for f in sorted(glob.glob(os.path.join(HERE, "out", "*.png"))):
         dst = imageset(name, name + ".png")
         if name.startswith("item_") and im.width > 256:
             im = im.resize((256, round(im.height * 256 / im.width)), Image.LANCZOS)
+        if name.startswith("item_"):
+            im = outline(im.convert("RGBA"))
         im.save(dst, optimize=True)
         subprocess.run(["pngquant", "--quality", "85-99", "--speed", "1", "-f", "--ext", ".png", dst],
                        check=False)
