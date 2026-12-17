@@ -22,6 +22,14 @@ jobs:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
     steps:
       - uses: actions/checkout@v4
+      - name: 심사 연락처 (비공개 저장소)
+        env:
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+        run: |
+          git -c http.extraheader="AUTHORIZATION: basic $MATCH_GIT_BASIC_AUTHORIZATION" clone -q --depth 1 \
+            --branch claude/gracious-lamport-216ajb https://github.com/sangmin082/ios-certificates.git "$RUNNER_TEMP/certs" \
+            && echo "REVIEW_CONTACT_PATH=$RUNNER_TEMP/certs/ssak_jungri/review_contact.json" >> "$GITHUB_ENV" \
+            || echo "::warning::심사 연락처를 못 읽었습니다"
       - name: App Store Connect
         run: |
           key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"

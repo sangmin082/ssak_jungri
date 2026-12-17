@@ -21,7 +21,7 @@ from asc import ApiError, call, find_app, summary  # noqa: E402
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 STORE = os.path.join(ROOT, "docs", "store")
 VERSION = "1.0.0"
-COPYRIGHT = "2026 립시스튜디오"
+COPYRIGHT = "2026 Lipsy Studio"
 todo = []
 problems = []
 
@@ -262,6 +262,11 @@ def review_detail(vid, meta):
     except ApiError:
         d = None
     attrs = {"notes": meta["reviewNotes"], "demoAccountRequired": False}
+    # 심사 연락처: 공개 저장소에 두지 않고 비공개 저장소(ios-certificates)에서 읽음
+    contact_path = os.environ.get("REVIEW_CONTACT_PATH")
+    if contact_path and os.path.exists(contact_path):
+        attrs.update(json.load(open(contact_path)))
+        print("심사 연락처: 비공개 저장소에서 읽음")
     if d:
         soft("심사 메모", lambda: patch("appStoreReviewDetails", d["id"], attrs))
         a = d["attributes"]
