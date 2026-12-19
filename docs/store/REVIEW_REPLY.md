@@ -3,7 +3,7 @@ Hello App Review team,
 Thank you for reviewing Ssak Jungri. Here is the information you requested. The same text is in the Notes field of App Review Information.
 
 1. Screen recording
-Attached. It was recorded on a physical iPhone running the latest iOS. It starts at app launch and shows: the ad consent and tracking prompts, playing and winning a level, panning and zooming the room, decorating the room with earned stars, the daily puzzle, and the Shop with a sandbox purchase. The app has no accounts, login or user-generated content.
+Attached. It was recorded on a physical iPhone running the latest iOS. It starts at app launch and shows: the iOS tracking permission prompt, the first level with the tutorial hint, winning the level, decorating the room with the earned stars, the home screen with a test banner ad, and the Shop with a sandbox purchase of 1,000 coins (the coin balance goes from 350 to 1,350). The app has no accounts, login or user-generated content.
 
 2. Purpose and target audience
 Ssak Jungri ("Tidy Up Rooms") is a casual, offline puzzle game for all ages (rated 4+). The player finds items scattered around a messy room and sorts them into matching boxes. Winning levels earns stars, which the player uses to redecorate the room (sofa, bed, lamp, wallpaper and so on) and unlock new rooms. It offers short, relaxing sessions and the satisfying feeling of tidying up.
